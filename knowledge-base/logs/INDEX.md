@@ -1,5 +1,9 @@
 # Logs index — newest first
 
+## 2026-11-22 — [session_2026-11-22.md](session_2026-11-22.md)
+
+- 📈 38 impressions, 1 click in 7 days; first blog impressions (WooCommerce post, position 4.5).
+
 ## 2026-11-21 — [session_2026-11-21.md](session_2026-11-21.md)
 
 - 🔎 Two posts indexed, one pending Request indexing; KB records which profiles link the site.
