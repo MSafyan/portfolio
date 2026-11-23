@@ -24,7 +24,8 @@ How the site is found and measured, as of 2026-11-16. Rewrite in place when it c
 - Blog (`/blog`, `lib/blog.ts`, posts in `content/blog/*.md`): `BlogPosting` + `BreadcrumbList`,
   per-post OG image, sitemap entries with lastmod; posts go live on their `published` date via hourly
   revalidation. Details and schedule: `../plans/blog-plan.md`.
-- IndexNow: key file in `public/<key>.txt`; all sitemap URLs submitted 2026-11-16 (HTTP 202).
+- IndexNow: key file in `public/<key>.txt`; all sitemap URLs submitted 2026-11-16 (HTTP 202); the five
+  21 Nov posts and three corrected posts submitted 2026-11-21 (HTTP 200).
 
 ## Search engines
 
@@ -37,6 +38,9 @@ How the site is found and measured, as of 2026-11-16. Rewrite in place when it c
 - Index status 2026-11-21 (URL inspection of every sitemap URL): **all 24 pages "Submitted and
   indexed"**, last crawled 17–20 Nov. The "Crawled – currently not indexed" page report (dated
   16 Nov) was stale. First searches: "muhammad safyan" → `/about`, position 2.
+- 2026-11-22 (data to 20 Nov): sitemap 29 URLs. The five 21 Nov posts "unknown to Google" (Request
+  indexing pending); the other 24 indexed. 7 days: 38 impressions, 1 click, 12 pages; first blog
+  impressions (woocommerce-product-save-slow, position 4.5). Only visible query "muhammad safyan".
 - **Two views, two speeds.** Search Console → Pages (the Page indexing report) is a periodic
   snapshot: on 21 Nov its chart still had a single bar (~16 Nov) with 18 pages under "Crawled –
   currently not indexed", validation "Started". URL inspection (the API, the dashboard's step 1,
