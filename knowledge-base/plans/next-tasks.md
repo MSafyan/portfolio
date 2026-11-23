@@ -27,7 +27,13 @@ Plan, researched topic list and on-page checklist: **[blog-plan.md](blog-plan.md
 
 - [x] Build `/blog` (index, post page, BlogPosting + BreadcrumbList schema, sitemap with lastmod, OG images) — 2026-11-17. RSS still to do.
 - [ ] Confirm with each named client that a deeper write-up is fine, or write it anonymously.
-- [~] First batch of eight scheduled 17 Nov – 8 Dec (see blog-plan.md); two Gala posts held.
+- [~] 15 posts written: 8 live (17–21 Nov), 5 scheduled 24 Nov – 8 Dec, 2 Gala posts held (see blog-plan.md).
+- [x] Research folder per post and per idea (`drafts/blog/sources/`, git-ignored); 36 ideas, 31 unwritten
+      (18 strong) — `sources/ideas/IDEAS.md` — 2026-11-21.
+- [ ] Confirm the proposed schedule from 11 Dec in blog-plan.md, then draft that batch.
+- [ ] Request indexing for the five 21 Nov posts; add their targets to SE Ranking Rank Tracker.
+- [ ] Open questions in each post's `sources/<slug>/README.md` (UKG Premium Pay before 27 Nov; Shopify
+      diagram shows a real order number; "95% cheaper" on the Wesion case study is unbacked).
 - [ ] Weekly: Search Console → which posts get impressions; Request indexing on each release day.
       `/blog/beaver-builder-to-custom-theme` indexed 2026-11-20. Index state per page: the dashboard, step 1.
 
