@@ -70,6 +70,19 @@ git-ignored `drafts/blog/sources/ideas/IDEAS.md`, with keyword lists for SE Rank
 - **Keepa 10-page limit** — Keepa's Product Finder docs allow 10,000 ASINs, so the claim reads wrong
   unless the post names the exact endpoint that caps at 10 pages. Check before writing; low priority.
 
+## Picking a post with SE Ranking (2026-11-21)
+
+Full method: `~/dev/coverage/knowledge-base/refined/seo-post-selection.md`. In short:
+- Long hand-written phrasings were 98% unmeasurable; short, typed wording (1–4 words) was 39% measurable.
+  Check candidates in **one bulk lookup** (~100 credits); open-ended "similar keywords" searches are the
+  expensive part (~9,000 credits on 21 Nov).
+- `seo_title` starts with the measured query word for word; the first-hand story goes in the body.
+- Write only when Reddit, forums, Stack Overflow, Medium/dev.to or 3+-year-old posts hold 3+ of the top 10.
+  Skip when vendors, brands or law firms do, or when the searcher wants a plugin or a list.
+- "X vs Y" queries are the easiest wins. No volume isn't a no for error-message posts — judge them by
+  Search Console impressions after 4–6 weeks.
+- Add every post's target to SE Ranking's Rank Tracker on publish day.
+
 ## Writing rules (adapted from BrickDistrict's guides)
 
 BrickDistrict's guides are 88% of that store's search impressions; the rules that made them work,
@@ -102,12 +115,13 @@ from `~/dev/brickdistrict/bd-theme/knowledge-base/refined/guides.md` and the "Co
   of the same shape. Internal figures (hours, row counts, amounts) → rounded approximations.
   Headline results already published in a case study may stay as published.
 
-## Release schedule (first batch)
+## Release schedule
 
 | Date (UTC) | Post |
 |---|---|
 | 17 Nov 2026 | shopify-sales-dont-match-warehouse, woocommerce-product-save-slow |
 | 20 Nov | beaver-builder-to-custom-theme |
+| 21 Nov | react-js-seo-empty-page, nvarchar-max-azure-data-factory, conversions-api-vs-meta-pixel, laravel-generate-migrations-existing-database, shopify-inventory-api-incoming (picked with SE Ranking) |
 | 24 Nov | complementary-matching-embeddings |
 | 27 Nov | ukg-hours-dont-match-power-bi |
 | 1 Dec | llm-moderation-false-positives |
@@ -116,6 +130,27 @@ from `~/dev/brickdistrict/bd-theme/knowledge-base/refined/guides.md` and the "Co
 
 Held (`status: held`, git-ignored): tabby-tamara-myfatoorah-laravel, taking-over-a-laravel-app —
 revisit ~1 Dec (client security details; Tabby/Tamara code by another developer).
+
+### Proposed next (not scheduled yet — confirm before drafting)
+
+Monday/Thursday, skipping 25 Dec and 1 Jan. Groups and evidence: `drafts/blog/sources/ideas/IDEAS.md`;
+SE Ranking verdicts: `drafts/blog/sources/ideas/SE-RANKING-RESULTS.md`.
+
+| Date | Post | Target query (/mo, KD) |
+|---|---|---|
+| Thu 11 Dec | gpt-4o-mini retirement → GPT-6 Luna (merges the reasoning-model idea); must precede 14 Jan 2027 | unmeasured |
+| Mon 15 Dec | AI location pages QC | location pages seo (90, 20) |
+| Thu 18 Dec | Vector DB post (whole-profile embeddings + Pinecone namespaces) | pgvector vs pinecone (110, 16) |
+| Mon 22 Dec | This site's indexing story | why is my website not showing up on google (480, 11) |
+| Mon 29 Dec | n8n credentials could not be decrypted | n8n credentials (90, 7) |
+| ~29 Dec | **Review** Search Console after 6 weeks; reorder the rest | — |
+| Mon 5 Jan | Azure Data Factory pricing (absorbs alert cost; needs real rule numbers) | azure data factory pricing (390, 0) |
+| Thu 8 Jan | NestJS cron (after the client's Sunday/Monday bug is fixed) | nestjs cron (50, 13) |
+| From 12 Jan, weekly | Error-message bets: Supabase, Vercel 413, Smush, Laravel cache, Laravel tests, npm ignore-scripts, wpdb `%`, lead forms, WooCommerce weights | unmeasured |
+
+Also: a "vibe code cleanup" **service page** (50, 15), not a post. Rework wording first: cookie banner,
+Square, Audience Network, member matching, generic MERGE, Next.js speed, analytics loading. Parked: Swish,
+Prisma (archive not read), NetSuite.
 
 On each release day: Search Console → URL Inspection → Request indexing for that post. IndexNow is
 not sent automatically for scheduled posts (Bing finds them through the sitemap).
