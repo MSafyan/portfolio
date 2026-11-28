@@ -120,7 +120,7 @@ Dates need care too:
 
 Documents also contain lists inside each record. An invoice holds its line items and its sales commissions. A customer holds contacts, salespeople and ship-to locations. Flatten each list into its own child table, keyed on the parent ID, rather than storing JSON in one text column.
 
-> **Tip:** ADF creates text columns as `nvarchar(max)`, and SQL Server can't index those. Resize each column to fit the longest value it really holds, then index it.
+> **Tip:** ADF creates text columns as `nvarchar(max)`, and SQL Server can't index those. Resize each column to fit the longest value it really holds, then index it. How to do that safely: [nvarchar(max) and the Data Factory trap](/blog/nvarchar-max-azure-data-factory).
 
 ## ApparelMagic sales rules to settle before Power BI
 

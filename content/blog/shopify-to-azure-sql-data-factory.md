@@ -16,7 +16,7 @@ published: 2026-12-08
 > - Data Factory creates text columns as `nvarchar(max)`, which you can't index. Resize them to the lengths you measure, and give product tags their own table.
 > - Split long load procedures into logged steps (ours went from 4 hours to about 30 minutes), and alert on one thing: failed runs. That took monitoring from about $1,000 a month to $0.10.
 
-I built this pipeline for a US children's clothing brand that sells through 10+ shops, online and wholesale. Shopify ran the shops and the website. Apparel Magic ran the warehouse. Neither system agreed with the other, and the team was putting reports together by hand. This post covers the Shopify half: how the data gets into Azure SQL, where the REST API falls short, and what I would set up the same way again.
+I built this pipeline for a US children's clothing brand that sells through 10+ shops, online and wholesale. Shopify ran the shops and the website. Apparel Magic ran the warehouse. Neither system agreed with the other, and the team was putting reports together by hand. This post covers the Shopify half (the warehouse half is in [ApparelMagic API to SQL](/blog/apparelmagic-api-to-sql)): how the data gets into Azure SQL, where the REST API falls short, and what I would set up the same way again.
 
 ## What does a Shopify to Azure SQL pipeline look like?
 
@@ -112,7 +112,7 @@ GraphQL pages with a cursor in the response body, not in a header, so the REST p
 
 ## Why do Data Factory's nvarchar(max) columns slow down Shopify reports?
 
-When the copy activity creates the target table for you, every text column becomes `nvarchar(max)`. SQL Server can't use those as index keys, so every filter on vendor, product type or size scans the whole table.
+When the copy activity creates the target table for you, every text column becomes `nvarchar(max)`. SQL Server can't use those as index keys, so every filter on vendor, product type or size scans the whole table. The type's limits, and how a pipeline can quietly undo a resize, are in [nvarchar(max) can't be an index key](/blog/nvarchar-max-azure-data-factory).
 
 Before adding indexes to the main product view, I checked every column it used. Almost half were `max` types and couldn't be indexed. The fix is to measure what each column actually holds and resize it with headroom. If a column's longest value today is 40 characters, `nvarchar(128)` is plenty and indexable:
 
