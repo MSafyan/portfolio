@@ -31,7 +31,11 @@ Plan, researched topic list and on-page checklist: **[blog-plan.md](blog-plan.md
 - [x] Research folder per post and per idea (`drafts/blog/sources/`, git-ignored); 36 ideas, 31 unwritten
       (18 strong) — `sources/ideas/IDEAS.md` — 2026-11-21.
 - [ ] Confirm the proposed schedule from 11 Dec in blog-plan.md, then draft that batch.
-- [ ] Request indexing for the five 21 Nov posts; add their targets to SE Ranking Rank Tracker.
+- [ ] 8 Dec, once `shopify-to-azure-sql-data-factory` is live: link it from the nvarchar post's
+      "Why Azure Data Factory creates nvarchar(max) columns" section (the other ADF links were added 2026-11-28).
+- [x] The five 21 Nov posts indexed (URL inspection, 2026-11-28).
+- [ ] Add the 21 Nov posts' targets to SE Ranking Rank Tracker.
+- [ ] Request indexing for the 24 and 27 Nov posts (missing from the sitemap until 2026-11-28).
 - [ ] Open questions in each post's `sources/<slug>/README.md` (UKG Premium Pay before 27 Nov; Shopify
       diagram shows a real order number; "95% cheaper" on the Wesion case study is unbacked).
 - [ ] Weekly: Search Console → which posts get impressions; Request indexing on each release day.
