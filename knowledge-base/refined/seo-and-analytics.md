@@ -23,9 +23,12 @@ How the site is found and measured, as of 2026-11-16. Rewrite in place when it c
   outside Vercel production.
 - Blog (`/blog`, `lib/blog.ts`, posts in `content/blog/*.md`): `BlogPosting` + `BreadcrumbList`,
   per-post OG image, sitemap entries with lastmod; posts go live on their `published` date via hourly
-  revalidation. Details and schedule: `../plans/blog-plan.md`.
+  revalidation of the pages. `sitemap.xml` is rendered per request (`force-dynamic`): with `revalidate`
+  Vercel never regenerated it and it missed scheduled posts (fixed 2026-11-28). Details and schedule:
+  `../plans/blog-plan.md`.
 - IndexNow: key file in `public/<key>.txt`; all sitemap URLs submitted 2026-11-16 (HTTP 202); the five
-  21 Nov posts and three corrected posts submitted 2026-11-21 (HTTP 200).
+  21 Nov posts and three corrected posts submitted 2026-11-21 (HTTP 200); sitemap, nvarchar post and the
+  24/27 Nov posts 2026-11-28 (HTTP 200).
 
 ## Search engines
 
@@ -41,6 +44,8 @@ How the site is found and measured, as of 2026-11-16. Rewrite in place when it c
 - 2026-11-22 (data to 20 Nov): sitemap 29 URLs. The five 21 Nov posts "unknown to Google" (Request
   indexing pending); the other 24 indexed. 7 days: 38 impressions, 1 click, 12 pages; first blog
   impressions (woocommerce-product-save-slow, position 4.5). Only visible query "muhammad safyan".
+- 2026-11-28 (data to 26 Nov): 29/29 indexed. 7 days: 662 impressions (week before: 13), 3 clicks, 83
+  searches. Top page nvarchar-max-azure-data-factory (position ~9, top query "nvarchar max length").
 - **Two views, two speeds.** Search Console → Pages (the Page indexing report) is a periodic
   snapshot: on 21 Nov its chart still had a single bar (~16 Nov) with 18 pages under "Crawled –
   currently not indexed", validation "Started". URL inspection (the API, the dashboard's step 1,
