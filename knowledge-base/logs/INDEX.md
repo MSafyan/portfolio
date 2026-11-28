@@ -5,6 +5,7 @@
 - 📈 662 impressions, 3 clicks in 7 days (was 13); all 29 sitemap URLs indexed.
 - 🐛 Sitemap never revalidated on Vercel, missed two scheduled posts; now rendered per request.
 - ✍️ nvarchar post retitled around "max length", its top query.
+- 💡 8 new blog ideas mined from the week's sessions (research folders, git-ignored).
 
 ## 2026-11-22 — [session_2026-11-22.md](session_2026-11-22.md)
 
