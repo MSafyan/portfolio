@@ -1,5 +1,11 @@
 # Logs index — newest first
 
+## 2026-11-28 — [session_2026-11-28.md](session_2026-11-28.md)
+
+- 📈 662 impressions, 3 clicks in 7 days (was 13); all 29 sitemap URLs indexed.
+- 🐛 Sitemap never revalidated on Vercel, missed two scheduled posts; now rendered per request.
+- ✍️ nvarchar post retitled around "max length", its top query.
+
 ## 2026-11-22 — [session_2026-11-22.md](session_2026-11-22.md)
 
 - 📈 38 impressions, 1 click in 7 days; first blog impressions (WooCommerce post, position 4.5).
