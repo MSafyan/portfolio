@@ -1,23 +1,23 @@
 ---
 title: "nvarchar(max) Can't Be an Index Key. Data Factory Used It Everywhere"
-seo_title: "nvarchar(max): Limits, Indexing and the Data Factory Trap"
-seo_description: "nvarchar(max) holds up to 2 GB of Unicode text but can't be an index key. When to use it, nvarchar vs varchar, and how Data Factory can quietly undo a resize."
+seo_title: "nvarchar(max) Length, Size Limit and Indexing Rules"
+seo_description: "nvarchar(max) holds up to 2 GB, about 1 billion characters; nvarchar(n) stops at 4,000. Why max can't be an index key, and when to use it instead of varchar."
 slug: nvarchar-max-azure-data-factory
 target_query: nvarchar max
 service: data-engineering
 case_study: pink-chicken-retail-data
 status: published
 published: 2026-11-21
-updated: null
+updated: 2026-11-28
 ---
 
 > **Short answer**
-> - `nvarchar(max)` stores variable-length Unicode text up to **2 GB** per value. Use it only when a value might pass 4,000 byte-pairs, the most `nvarchar(n)` allows.
+> - **Max length:** `nvarchar(max)` holds up to **2 GB** per value (2^31-1 bytes), about **1 billion characters**. The largest sized type, `nvarchar(4000)`, holds 4,000 byte-pairs. Use `max` only when a value might pass that.
 > - It **can't be an index key column**. SQL Server allows it only in an index's `INCLUDE` list. Bounded columns can be keys, up to **900 bytes** for a clustered index and **1,700 bytes** for a nonclustered one.
 > - Azure Data Factory's auto-create table option made every text column `nvarchar(max)`. In one reporting view, **16 of 37** columns couldn't be indexed. The fix was to measure each column and resize it to about **2x** its longest value.
 > - The resize only lasts if the pipeline stops rebuilding the table. **4 of our 13** auto-create pipelines dropped their table before every run, so a resize there would be gone by the next load.
 
-`nvarchar(max)` is SQL Server's type for Unicode text of any length, up to 2 GB per value. That size comes at a price: it can't be the key column of an index, so a filter on an `nvarchar(max)` column scans the whole table. Most `nvarchar(max)` columns in real databases were never chosen by anyone. A tool created them. This post covers the type's limits, when it is the right choice, how it compares with `varchar`, and what happened when Azure Data Factory made every text column in a reporting database `nvarchar(max)`.
+`nvarchar(max)` is SQL Server's type for Unicode text of any length: up to 2 GB per value, which is about 1 billion characters. That size comes at a price: it can't be the key column of an index, so a filter on an `nvarchar(max)` column scans the whole table. Most `nvarchar(max)` columns in real databases were never chosen by anyone. A tool created them. This post covers the type's limits, when it is the right choice, how it compares with `varchar`, and what happened when Azure Data Factory made every text column in a reporting database `nvarchar(max)`.
 
 ## What is nvarchar(max)?
 
@@ -29,13 +29,15 @@ updated: null
 
 Microsoft's own guidance is short. Use `nvarchar` when values vary in length, and use **`nvarchar(max)` when they vary a lot and might exceed 4,000 byte-pairs**. Article bodies, JSON documents and long notes are good examples. A product type, a size or a warehouse name is not.
 
-## nvarchar(max) limits: 2 GB, indexes and the row size
+## nvarchar(max) max length and other limits
 
 The 2 GB ceiling is rarely the problem. These are the limits that actually affect a database:
 
 | Limit | Value | What it means |
 |---|---|---|
 | Size per value | 2 GB (2^31-1 bytes) | More than any text column needs |
+| Length per value | 2^30-1 characters, about 1 billion | Fewer if values use characters that take two byte-pairs |
+| Largest sized type | `nvarchar(4000)` | Above 4,000 byte-pairs there is only `max` |
 | Index key column | **Not allowed** | `varchar(max)`, `nvarchar(max)`, `varbinary(max)`, `xml`, `text`, `ntext` and `image` can't be key columns |
 | Index `INCLUDE` column | Allowed | It can be stored in a nonclustered index as a non-key column |
 | Clustered index key | 900 bytes | That is `nvarchar(450)` if the key is one column |
