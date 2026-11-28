@@ -7,8 +7,10 @@ import { WORK } from "@/lib/work";
 // Built from the same data as the routes, so a page can't exist without a
 // sitemap entry or the other way round. No lastmod: we have no real per-page
 // timestamp, and a fake one teaches search engines to ignore it.
-// Re-rendered hourly, so a scheduled post appears on its date without a deploy.
-export const revalidate = 3600;
+// Rendered per request, so a scheduled post appears on its date without a deploy.
+// Not `revalidate`: on Vercel this route handler never regenerated (the build's copy
+// was served for days while hourly pages refreshed), and the posts are cached in memory.
+export const dynamic = "force-dynamic";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
