@@ -1,6 +1,6 @@
 ---
 title: "nvarchar(max) Can't Be an Index Key. Data Factory Used It Everywhere"
-seo_title: "nvarchar(max) Length, Size Limit and Indexing Rules"
+seo_title: "nvarchar(max) Length, Limits and the Data Factory Trap"
 seo_description: "nvarchar(max) holds up to 2 GB, about 1 billion characters; nvarchar(n) stops at 4,000. Why max can't be an index key, and when to use it instead of varchar."
 slug: nvarchar-max-azure-data-factory
 target_query: nvarchar max
