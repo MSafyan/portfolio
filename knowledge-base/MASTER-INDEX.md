@@ -9,6 +9,8 @@
 - [refined/seo-and-analytics.md](refined/seo-and-analytics.md) — current truth: domain and DNS,
   on-page SEO, search engines and index status, profiles linking the site, GA4/Clarity,
   contact form, latest Lighthouse.
+- [KNOWN_DEFECTS.md](KNOWN_DEFECTS.md) — bugs found and left for later (e.g. bot form submissions
+  counted as enquiries).
 - [logs/INDEX.md](logs/INDEX.md) — one line per significant change, newest first; session logs in `logs/`.
 
 Credentials are never stored here — they live in `keys/CREDENTIALS.md` (git-ignored; the repo is public).
