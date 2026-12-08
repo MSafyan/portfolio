@@ -1,5 +1,11 @@
 # Logs index — newest first
 
+## 2026-12-09 — [session_2026-12-09.md](session_2026-12-09.md)
+
+- 💡 9 new blog ideas mined from 28 Nov – 9 Dec sessions; 14 existing ideas updated.
+- ✍️ ADF pricing post committed for 11 Dec; "$12,000 saved" → "avoided" (caught before billing).
+- ⏭️ Four more drafted posts (15–29 Dec) await review.
+
 ## 2026-11-28 — [session_2026-11-28.md](session_2026-11-28.md)
 
 - 📈 662 impressions, 3 clicks in 7 days (was 13); all 29 sitemap URLs indexed.
