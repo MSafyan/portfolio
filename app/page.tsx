@@ -58,10 +58,10 @@ export default function Home() {
               behind, and I set up the hosting, payments and deploys so it keeps running after launch.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <ButtonLink href="/contact">
+              <ButtonLink href="/contact" data-cta="hero">
                 Start a project <Arrow />
               </ButtonLink>
-              <ButtonLink href="/work" variant="secondary">
+              <ButtonLink href="/work" variant="secondary" data-cta="hero-work">
                 See the work
               </ButtonLink>
             </div>

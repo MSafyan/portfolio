@@ -53,9 +53,16 @@ export function Analytics({ enabled }: { enabled: boolean }) {
 
     // Email links anywhere on the site. Outbound links (Upwork, LinkedIn,
     // GitHub) are already counted by GA's enhanced measurement.
+    // cta_click: buttons marked data-cta, and any other link to /contact,
+    // named by where it sits — which call to action brings enquiries.
     const onClick = (e: MouseEvent) => {
-      const a = (e.target as Element | null)?.closest?.("a[href^='mailto:']");
-      if (a) track("contact_email_click", { link_location: window.location.pathname });
+      const target = e.target as Element | null;
+      if (target?.closest?.("a[href^='mailto:']")) track("contact_email_click", { link_location: window.location.pathname });
+      const cta = target?.closest?.<HTMLAnchorElement>("a[data-cta], a[href='/contact']");
+      if (cta) {
+        const where = cta.dataset.cta ?? (cta.closest("header") ? "header-nav" : cta.closest("footer") ? "footer" : "inline");
+        track("cta_click", { cta: where, link_url: cta.getAttribute("href") ?? "", page_path: window.location.pathname });
+      }
     };
     document.addEventListener("click", onClick);
 

@@ -57,8 +57,10 @@ export default async function ServicePage({ params }: Props) {
       />
       <PageHeader crumbs={crumbs} eyebrow={service.name} title={service.h1} intro={service.intro}>
         <div className="mt-8 flex flex-wrap gap-3">
-          <ButtonLink href="/contact">Discuss your project</ButtonLink>
-          <ButtonLink href="#work" variant="secondary">
+          <ButtonLink href="/contact" data-cta="service">
+            Discuss your project
+          </ButtonLink>
+          <ButtonLink href="#work" variant="secondary" data-cta="service-work">
             See related work
           </ButtonLink>
         </div>

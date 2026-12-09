@@ -16,12 +16,14 @@ export function ContactCta({ title = "Have a project in mind?" }: { title?: stri
           <div className="mt-8 flex flex-wrap gap-3">
             <a
               href={`mailto:${SITE.email}?subject=Project%20enquiry`}
+              data-cta="footer-panel"
               className="inline-flex min-h-11 items-center rounded-full bg-accent px-5 text-sm font-semibold text-accent-ink transition-opacity hover:opacity-90"
             >
               Email {SITE.email}
             </a>
             <Link
               href="/work"
+              data-cta="footer-panel-work"
               className="inline-flex min-h-11 items-center rounded-full border border-bg/30 px-5 text-sm font-semibold text-bg transition-colors hover:border-bg"
             >
               See case studies

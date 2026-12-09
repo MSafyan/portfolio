@@ -30,6 +30,7 @@ export function Header() {
           <ThemeToggle />
           <Link
             href="/contact"
+            data-cta="header"
             className="ml-2 inline-flex min-h-10 items-center rounded-full bg-ink px-4 text-sm font-semibold text-bg transition-colors hover:bg-accent hover:text-accent-ink"
           >
             Hire me
