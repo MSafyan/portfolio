@@ -17,24 +17,39 @@ function addScript(src: string) {
   document.head.appendChild(s);
 }
 
-// Google Analytics and Microsoft Clarity. Neither is needed to show the page,
-// so both load on the visitor's first interaction; that keeps them out of
-// page-load metrics and off visits that never interact. Events are queued
-// from the start, so nothing fired before the scripts arrive is lost.
+// Google Analytics and Microsoft Clarity. Neither is needed to show the page.
+// GA loads once the page has loaded and the browser is idle (or on the first
+// interaction, if sooner), so visits that leave without interacting, and the
+// UTM tags on the landing page, are still counted. Clarity loads only on the
+// first interaction. Events are queued from the start, so nothing fired before
+// the scripts arrive is lost.
 export function Analytics({ enabled }: { enabled: boolean }) {
   useEffect(() => {
     if (!enabled) return;
     gtag("js", new Date());
 
+    let gaLoaded = false;
+    const loadGa = () => {
+      if (gaLoaded) return;
+      gaLoaded = true;
+      addScript(`https://www.googletagmanager.com/gtm.js?id=${GOOGLE_TAG_ID}`);
+    };
     const load = () => {
       TRIGGERS.forEach((t) => window.removeEventListener(t, load));
-      addScript(`https://www.googletagmanager.com/gtm.js?id=${GOOGLE_TAG_ID}`);
+      loadGa();
       const w = window as unknown as { clarity?: ClarityFn };
       // Clarity's tag throws if its command queue doesn't exist yet.
       w.clarity ||= Object.assign((...args: unknown[]) => (w.clarity!.q ||= []).push(args), { q: [] });
       addScript(`https://www.clarity.ms/tag/${CLARITY_ID}`);
     };
     TRIGGERS.forEach((t) => window.addEventListener(t, load, { once: true, passive: true }));
+
+    let idle: number | undefined;
+    const whenIdle = () => {
+      idle = window.requestIdleCallback ? window.requestIdleCallback(loadGa, { timeout: 4000 }) : window.setTimeout(loadGa, 2000);
+    };
+    if (document.readyState === "complete") whenIdle();
+    else window.addEventListener("load", whenIdle, { once: true });
 
     // Email links anywhere on the site. Outbound links (Upwork, LinkedIn,
     // GitHub) are already counted by GA's enhanced measurement.
@@ -46,6 +61,8 @@ export function Analytics({ enabled }: { enabled: boolean }) {
 
     return () => {
       TRIGGERS.forEach((t) => window.removeEventListener(t, load));
+      window.removeEventListener("load", whenIdle);
+      if (idle !== undefined) (window.cancelIdleCallback ?? window.clearTimeout)(idle);
       document.removeEventListener("click", onClick);
     };
   }, [enabled]);
