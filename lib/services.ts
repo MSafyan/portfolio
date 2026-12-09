@@ -160,6 +160,72 @@ export const SERVICES: Service[] = [
     ],
   },
   {
+    slug: "woocommerce-seo-speed",
+    parent: "technical-seo",
+    name: "WooCommerce SEO and speed",
+    title: "WooCommerce SEO and Speed for Large Catalogues",
+    description:
+      "WooCommerce SEO and speed for stores with big catalogues: fast mobile pages, quick product saves, product data and buying guides. One store: 137 to 16,931.",
+    h1: "WooCommerce SEO and speed for stores with big catalogues",
+    summary: "Fast mobile pages, quick product saves, clean product data and buying guides for WooCommerce stores with large catalogues.",
+    intro:
+      "A big WooCommerce catalogue is slow in two places: on a shopper's phone and in your own admin. I fix both in the code, give Google clean data for every product, and add the buying guides that bring searchers in. One LEGO store went from 137 to 16,931 weekly Google impressions.",
+    forYouIf: [
+      "Your store has hundreds or thousands of products and pages feel heavy on a phone.",
+      "Saving or bulk-editing products is slow enough that your team puts it off.",
+      "You pay for ads, but product pages load slowly or the conversion numbers look wrong.",
+      "Google has indexed only part of your catalogue, or shows your products without price or stock.",
+      "A page builder is slowing the site down and you're worried a rebuild will cost you rankings.",
+    ],
+    deliverables: [
+      {
+        title: "Mobile speed on every template",
+        body: "Home, category and product pages that load fast on a phone. On one store the home page went from 60 to 98 on Google's mobile test, and category and product pages score 99–100.",
+      },
+      {
+        title: "Fast product saves and bulk edits",
+        body: "Find what runs on every save and stop it. One store's product save went from about 34 s to 1.87 s, so a two-hour catalogue pass now takes about eleven minutes.",
+      },
+      {
+        title: "Product data Google can use",
+        body: "Brand, barcode, price and return policy in structured data, a Google Shopping feed, and search titles that answer what buyers check first.",
+      },
+      {
+        title: "Catalogue content at scale",
+        body: "Product descriptions generated from your own data and checked before they go live, plus buying guides for what customers search. On one store the guides earn most of its impressions.",
+      },
+      {
+        title: "Moving off a page builder safely",
+        body: "A custom theme, with every old URL redirected and every page compared before launch. BrickDistrict moved with all 519 pages checked.",
+      },
+      {
+        title: "Tracking you can trust",
+        body: "Search Console, GA4 sales tracking, and Meta's pixel with the Conversions API, set up so your ad numbers reflect real shoppers.",
+      },
+    ],
+    stack: ["WooCommerce", "WordPress", "PHP", "Schema.org", "Search Console", "Lighthouse", "GA4", "Merchant Center"],
+    work: ["brickdistrict-seo-ecommerce"],
+    posts: ["woocommerce-product-save-slow", "beaver-builder-to-custom-theme", "conversions-api-vs-meta-pixel"],
+    faqs: [
+      {
+        q: "Isn't this just a caching plugin?",
+        a: "No. A caching plugin can make a big store slower: on one store, the caching plugin's save hooks were why each product save took about 34 seconds. I fix the theme, the templates and what runs on save, and use caching only where it helps.",
+      },
+      {
+        q: "Can you speed up WooCommerce without rebuilding the site?",
+        a: "Often, yes. I measure each template and the admin save first, then fix the biggest causes. A new theme is worth it when a page builder is the bottleneck, as it was on BrickDistrict.",
+      },
+      {
+        q: "Will a new theme lose my rankings?",
+        a: "Not if every old URL redirects to its new page and each page is compared before launch. BrickDistrict switched themes on 13 October 2026 with all 519 pages checked; weekly Google impressions went from 154 the week before to 16,931 by early December.",
+      },
+      {
+        q: "How long until I see results?",
+        a: "Speed and indexing fixes show up in Search Console within weeks. Content takes longer: on BrickDistrict, impressions grew most once the buying guides were live, and weekly clicks went from 9 to 280. Click-through is the next thing being improved.",
+      },
+    ],
+  },
+  {
     slug: "ai-integration",
     name: "AI integration",
     title: "AI Integration Developer — OpenAI, LangChain, RAG",
