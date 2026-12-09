@@ -8,7 +8,7 @@ service: full-stack-development
 case_study: the-gala-events-marketplace
 status: published
 published: 2026-11-21
-updated: null
+updated: 2026-12-09
 ---
 
 > **Short answer**
@@ -78,6 +78,34 @@ php artisan schema:dump --prune
 
 It works on MySQL, MariaDB, PostgreSQL and SQLite, and it shells out to the database's command-line
 client, so `mysqldump` (or `pg_dump`) has to be installed wherever you run it.
+
+## How do you convert SQL to a Laravel migration, and back?
+
+**SQL file to migrations.** The generator reads a live database, not a file. Load the SQL into a scratch
+database first, point a connection at it, and generate from there:
+
+```bash
+mysql -u root scratch_db < legacy_schema.sql
+php artisan migrate:generate --connection=scratch --tables="customers,orders"
+```
+
+If you only need the SQL to run once, as it is, a migration can execute it directly. You get the change in
+version control without translating every column into Schema builder calls:
+
+```php
+public function up(): void
+{
+    DB::unprepared(file_get_contents(database_path('sql/legacy_reports.sql')));
+}
+```
+
+**Migrations to SQL.** `php artisan migrate --pretend` prints the SQL each pending migration would run, without
+running it. That is the quickest way to see what a migration does on a given database, or to hand a DBA a
+script to review. For the whole schema as SQL, use `schema:dump` from the previous section.
+
+**Running them.** The command people search for as "artisan db migrate" is `php artisan migrate`. Two
+companions are worth knowing before you run it on a server: `php artisan migrate:status` lists which files
+have run, and `--pretend` shows what will change.
 
 ## When generating migrations is the wrong fix
 
