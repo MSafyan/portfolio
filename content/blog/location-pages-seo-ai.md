@@ -38,7 +38,7 @@ Fixing this required a **validate-and-correct loop** that checks content rules o
 3. If validation fails, send the model its own output with the exact faults named and allow a bounded number of correction retries.
 4. If retries are exhausted, **throw an error and write nothing**—never save a `null` or half-broken section.
 
-We also allowed truly optional fields to remain blank rather than forcing the model to invent filler, which cut wasted correction round trips with the model.
+We also allowed truly optional fields to remain blank rather than forcing the model to invent filler, which cut wasted correction round trips on the self-hosted open-weight model that generated some of the pages.
 
 The same day, we relaxed the length ceilings to what that model could actually hit: titles to 70 characters, descriptions to 240 with no floor, because it almost never landed in 140–160 and every rejection cost another slow round trip. The 247-character description still fails.
 
