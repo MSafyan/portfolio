@@ -4,7 +4,7 @@
 
 - 💡 9 new blog ideas mined from 28 Nov – 9 Dec sessions; 14 existing ideas updated.
 - ✍️ ADF pricing post committed for 11 Dec; "$12,000 saved" → "avoided" (caught before billing).
-- ⏭️ Four more drafted posts (15–29 Dec) await review.
+- 🔍 Four more posts (15–29 Dec) fact-checked, corrected and scheduled.
 
 ## 2026-11-28 — [session_2026-11-28.md](session_2026-11-28.md)
 
