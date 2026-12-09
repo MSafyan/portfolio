@@ -44,7 +44,7 @@ Even a modest factory with 50 pipelines, 20 activity names, and 3 failure types 
 
 ## How we cut ADF alert estimates from ~$1,000/month to $0.10/month
 
-On this retail warehouse, excessive Azure Monitor alert rules were generating redundant metric signals across the factory's pipelines. Instead of paying to track every pipeline-by-activity-by-failure permutation inside Azure Monitor, we stripped the alerting layer back to one job: **tell us immediately when anything in the factory fails**.
+On this retail warehouse, the failure alerts were set up to watch every task and activity group in every pipeline, so each one became its own monitored signal. Instead of paying to track every pipeline-by-activity-by-failure permutation inside Azure Monitor, we moved the alert from the individual tasks to the final outcome: **tell us immediately when anything in the factory fails**.
 
 We replaced the pile of per-dimension rules with a single factory-wide metric alert:
 
