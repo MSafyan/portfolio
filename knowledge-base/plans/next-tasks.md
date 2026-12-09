@@ -46,11 +46,11 @@ Plan, researched topic list and on-page checklist: **[blog-plan.md](blog-plan.md
 Today: GA4 page views + enhanced measurement, `generate_lead`, `contact_email_click`, `video_play`;
 Clarity recordings/heatmaps; Search Console. Missing:
 
-- [ ] **Count non-interacting visits.** GA loads on first interaction, so visitors who leave without
-      scrolling/tapping are never counted (traffic and bounce rate read too good). Load GA after
-      page load + idle instead; keep Clarity on first interaction. Measure the Lighthouse cost first
-      (expected 1–3 mobile points).
-- [ ] `cta_click` with `cta` (hero / header / footer-panel / service) and page — which button converts.
+- [x] **Count non-interacting visits.** Done 2026-12-09: GA loads on page load + idle, Clarity still on
+      first interaction; Lighthouse mobile 96 → 95–96.
+- [x] `cta_click` with `cta` (hero / header / footer-panel / service) and page — done 2026-12-09.
+- [ ] GA (Safyan's login): Admin → Custom definitions → register `cta` as an event-scoped custom
+      dimension, or `cta_click` can't be broken down by button in reports.
 - [ ] Scroll depth 25/50/75% on case studies and articles (GA only records 90%).
 - [ ] Contact form: `form_error` (which field) and `form_abandon` (started, left without sending).
 - [ ] Video progress (25/50/75/complete) via YouTube player messages (`enablejsapi=1`), loaded only after play.
@@ -65,6 +65,17 @@ GA settings (Safyan's login, ~5 min):
 - [ ] Admin → Product links → link **Search Console**.
 - [x] GA4 Data API access for the dashboard (service account as Viewer) — 2026-11-21.
 
+## Outreach readiness (from the client-acquisition handoff, 2026-12-09)
+
+Cold email to large-catalogue WooCommerce stores starts in January; replies land here.
+
+- [ ] LinkedIn Featured text (manual): BrickDistrict "137 → 16,931 weekly Google impressions",
+      "120x". GitHub README updated 2026-12-09.
+- [ ] Refresh the BrickDistrict figures monthly while outreach runs, in the chart's convention
+      (7 days ending the label date; `scripts/search_console_probe.py` in legobrick). `lib/work.ts` is
+      the source; then services, home, the Beaver Builder post and the GitHub README.
+- [ ] After the first outreach batch: check `utm_campaign` and `cta_click` in GA for the landing pages.
+
 ## 4. Later
 
 - [ ] ~28 Nov: Search Console → Pages should show the 18 "Crawled – currently not indexed" pages as
@@ -72,7 +83,8 @@ GA settings (Safyan's login, ~5 min):
 - [ ] Remove `stats.muhammadsafyan.com` from the Vercel project `site-stats` (Settings → Domains).
 
 - [ ] Narrow service pages, only where a case study backs them: Shopify data warehouse (Pink
-      Chicken), Azure Data Factory consultant (Palmetto), WooCommerce SEO & speed (BrickDistrict).
+      Chicken), Azure Data Factory consultant (Palmetto). WooCommerce SEO & speed (BrickDistrict) done
+      2026-12-09: `/services/woocommerce-seo-speed`, a child of technical-seo (`parent` in `lib/services.ts`).
 - [ ] Weekly: Search Console queries at positions 8–20 → improve those pages first.
 - [ ] Email on the domain (e.g. hello@ via Zoho / ImprovMX) — then update SPF from `-all` to
       include the provider, or own mail will be rejected.
