@@ -8,7 +8,7 @@ service: data-engineering
 case_study: pink-chicken-retail-data
 status: published
 published: 2026-11-21
-updated: 2026-11-28
+updated: 2026-12-09
 ---
 
 > **Short answer**
@@ -28,6 +28,13 @@ updated: 2026-11-28
 - **Storage**: two bytes per byte-pair, plus 2 bytes of overhead. A 10-character value costs about the same in `nvarchar(50)` as in `nvarchar(max)`. The declared size is a limit, not space that gets reserved.
 
 Microsoft's own guidance is short. Use `nvarchar` when values vary in length, and use **`nvarchar(max)` when they vary a lot and might exceed 4,000 byte-pairs**. Article bodies, JSON documents and long notes are good examples. A product type, a size or a warehouse name is not.
+
+## How big is nvarchar(max)? Size, length and character limit
+
+- **Size:** 2^31-1 bytes, 2,147,483,647 bytes, which is 2 GB per value.
+- **Character limit:** 2^30-1, which is **1,073,741,823 characters** of ordinary text. Characters that take two byte-pairs (many emoji, some Chinese, Japanese and Korean characters) count double, so fewer of those fit.
+- **Next size down:** `nvarchar(4000)`. You can't declare `nvarchar(5000)` or `nvarchar(8000)`: past 4,000 byte-pairs the only option is `max`. (`varchar` goes to 8,000 because it counts bytes, not byte-pairs.)
+- **Storage:** only what the value uses, so a short value costs the same in `max` as in a sized column. By default SQL Server keeps a `max` value in the row while it fits and moves longer ones to separate pages.
 
 ## nvarchar(max) max length and other limits
 
