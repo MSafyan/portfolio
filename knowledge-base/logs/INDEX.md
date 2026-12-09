@@ -6,6 +6,7 @@
 - ✍️ ADF pricing post committed for 11 Dec; "$12,000 saved" → "avoided" (caught before billing).
 - 🔍 Four more posts (15–29 Dec) fact-checked, corrected and scheduled.
 - ✍️ nvarchar and Laravel posts expanded for the searches they already show for; no merges.
+- 🧭 Outreach readiness: BrickDistrict 137 → 16,931 (120x); WooCommerce service page; GA counts non-interacting visits; `cta_click`.
 
 ## 2026-11-28 — [session_2026-11-28.md](session_2026-11-28.md)
 
