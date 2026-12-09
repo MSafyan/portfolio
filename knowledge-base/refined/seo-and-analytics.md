@@ -84,11 +84,20 @@ change — GitHub caches raw files for 5 minutes). Figures on every profile must
 
 - **GA4**: Google tag `GTM-WCJM6JNH` → stream `G-DQ2H393P77`. Production only.
 - **Clarity**: project `zenl4evg02`. Data Export API token is in `keys/CREDENTIALS.md` (git-ignored).
-- Both load on the visitor's **first interaction** (scroll/tap/key) to keep Lighthouse at 100; events
-  queue on `dataLayer` from page load so nothing is lost. Side effect: GA does not count visits with
-  no interaction — see next-tasks §3.
+- **GA loads after the page's `load` event, once the browser is idle** (`requestIdleCallback`, 4 s
+  timeout), or on the first interaction if that comes sooner. Since 2026-12-09, so visits with no
+  interaction and the landing page's UTM tags are counted. **Clarity still loads on the first
+  interaction** (scroll/tap/key). Events queue on `dataLayer` from page load, so nothing is lost.
+  Lighthouse mobile, local production build with analytics on: 96 before, 95–96 after
+  (TBT under 15 ms before, 17–67 ms after).
 - Custom events: `generate_lead` (contact form sent), `contact_email_click` (`link_location`),
-  `video_play` (`video_id`, `video_title`, `start_seconds`).
+  `video_play` (`video_id`, `video_title`, `start_seconds`), `cta_click` (`cta`, `link_url`,
+  `page_path`). `cta` comes from the link's `data-cta` (`hero`, `hero-work`, `header`, `service`,
+  `service-work`, `footer-panel`, `footer-panel-work`); other links to `/contact` report
+  `header-nav`, `footer` or `inline`.
+- Outreach links carry `utm_source=outreach&utm_medium=email&utm_campaign=<track>-<batch>`
+  (e.g. `woo-a1`). Checked 2026-12-09 in a headed browser with GA's requests intercepted: the
+  landing page_view keeps the UTM tags without any interaction.
 - Tag Manager container `GTM-TL5JJF7X` exists but is empty and **not installed** (kept for future ad pixels).
 
 ## Contact form
