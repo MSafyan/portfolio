@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CaseStudyCard } from "@/components/CaseStudyCard";
 import { ContactCta } from "@/components/ContactCta";
@@ -9,7 +10,7 @@ import { VideoBlock } from "@/components/VideoBlock";
 import { breadcrumbs, faqNode, graph, serviceNode, videoNode } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 import { postsFor } from "@/lib/blog";
-import { SERVICES, getService } from "@/lib/services";
+import { MAIN_SERVICES, SERVICES, getService } from "@/lib/services";
 import { midSentence } from "@/lib/text";
 import { videoForService } from "@/lib/videos";
 import { workForService } from "@/lib/work";
@@ -35,14 +36,17 @@ export default async function ServicePage({ params }: Props) {
   const service = getService((await params).slug);
   if (!service) notFound();
 
+  const parent = service.parent ? getService(service.parent) : undefined;
   const crumbs = [
     { name: "Home", path: "/" },
     { name: "Services", path: "/services" },
+    ...(parent ? [{ name: parent.name, path: `/services/${parent.slug}` }] : []),
     { name: service.name, path: `/services/${service.slug}` },
   ];
   const work = workForService(service.work);
-  const posts = postsFor({ service: service.slug });
-  const others = SERVICES.filter((s) => s.slug !== service.slug);
+  const posts = postsFor({ service: service.slug, slugs: service.posts });
+  const children = SERVICES.filter((s) => s.parent === service.slug);
+  const others = MAIN_SERVICES.filter((s) => s.slug !== service.slug);
   const video = videoForService(service.slug);
   const path = `/services/${service.slug}`;
 
@@ -87,6 +91,18 @@ export default async function ServicePage({ params }: Props) {
               </div>
             ))}
           </div>
+          {children.length > 0 && (
+            <ul className="mt-10 grid gap-2 text-lg">
+              {children.map((c) => (
+                <li key={c.slug}>
+                  More specific:{" "}
+                  <Link href={`/services/${c.slug}`} className="font-semibold text-accent underline underline-offset-4">
+                    {c.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
           <h3 className="mt-12 text-sm font-semibold">Tools I use for this</h3>
           <ul className="mt-3 flex flex-wrap gap-2">
             {service.stack.map((t) => (

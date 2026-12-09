@@ -132,9 +132,11 @@ export const getPost = (slug: string) => getPosts().find((p) => p.slug === slug)
 /** Posts a search engine may see: live ones only. */
 export const publishedPosts = () => allPosts().filter(isLive);
 
-/** Published posts for a service page or case study, newest first. */
-export const postsFor = ({ service, caseStudy }: { service?: string; caseStudy?: string }) =>
-  publishedPosts().filter((p) => (service && p.service === service) || (caseStudy && p.caseStudy === caseStudy));
+/** Published posts for a service page or case study, plus any named by slug, newest first. */
+export const postsFor = ({ service, caseStudy, slugs = [] }: { service?: string; caseStudy?: string; slugs?: string[] }) =>
+  publishedPosts().filter(
+    (p) => (service && p.service === service) || (caseStudy && p.caseStudy === caseStudy) || slugs.includes(p.slug),
+  );
 
 /** Up to three other published posts: same case study first, then same service. */
 export function relatedPosts(post: Post) {

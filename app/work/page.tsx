@@ -5,7 +5,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { BAND, Container } from "@/components/ui";
 import { breadcrumbs, graph } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
-import { SERVICES } from "@/lib/services";
+import { MAIN_SERVICES } from "@/lib/services";
 import { absoluteUrl } from "@/lib/site";
 import Image from "next/image";
 import { MORE_PROJECTS, WORK } from "@/lib/work";
@@ -43,7 +43,7 @@ export default function WorkPage() {
         title="Production work, with the results measured"
         intro={`${WORK.length} case studies from projects that shipped to real users — the problem, what I built, the hard parts and what changed, in numbers — plus ${MORE_PROJECTS.length} earlier builds.`}
       />
-      {SERVICES.map((s, i) => {
+      {MAIN_SERVICES.map((s, i) => {
         const items = WORK.filter((w) => w.service === s.slug);
         return (
           <section key={s.slug} aria-labelledby={`${s.slug}-heading`} className={i % 2 ? `mt-20 ${BAND}` : "mt-20"}>

@@ -16,6 +16,10 @@ export type Service = {
   stack: string[];
   work: string[];
   faqs: Faq[];
+  /** A narrower page under a main service: kept off the home page and the Work page, linked from its parent. */
+  parent?: string;
+  /** Posts to list besides the ones whose `service` is this page. */
+  posts?: string[];
 };
 
 export const SERVICES: Service[] = [
@@ -266,6 +270,9 @@ export const SERVICES: Service[] = [
     ],
   },
 ];
+
+/** The four main services; narrower pages hang off one of them. */
+export const MAIN_SERVICES = SERVICES.filter((s) => !s.parent);
 
 export function getService(slug: string) {
   return SERVICES.find((s) => s.slug === slug);
