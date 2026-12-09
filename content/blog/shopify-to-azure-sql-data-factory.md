@@ -166,7 +166,7 @@ The whole load now runs in about 30 minutes. When it does slow down, the log sho
 
 ## Cutting Azure Monitor from $1,000 to $0.10 a month
 
-The factory had a pile of alert rules watching overlapping pipeline metrics. Azure Monitor bills metric alerts per time series monitored, after a small free allowance, so duplicate rules add up. The estimated bill was about $1,000 a month. I replaced them with one alert: `ActivityFailedRuns > 0`. The estimate dropped to $0.10 a month, about $12,000 a year, and the team still hears about every failure. Before adding an alert, ask what you would do differently when it fires. If the answer is "nothing", don't add it.
+The factory had a pile of alert rules watching overlapping pipeline metrics. Azure Monitor bills metric alerts per time series monitored, after a small free allowance, so duplicate rules add up. The estimated bill was about $1,000 a month. I replaced them with one alert: `PipelineFailedRuns > 0`. The estimate dropped to $0.10 a month, about $12,000 a year, and the team still hears about every failure. Before adding an alert, ask what you would do differently when it fires. If the answer is "nothing", don't add it.
 
 ## When is a paid Shopify to Azure SQL connector enough?
 

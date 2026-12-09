@@ -14,7 +14,7 @@ updated: null
 > **Short answer**
 > - On a retail data factory I worked on, Azure Monitor's estimated bill for pipeline failure alerts reached about **$1,000 a month**—far more than the pipelines themselves. We caught the misconfigured alert rules early, before they ran up a real bill.
 > - Azure Monitor charges **$0.10 per monitored metric time series per month** after 10 free series. Splitting an alert rule across dimensions (pipeline name, activity name, failure type) multiplies the series count silently.
-> - Consolidating duplicate per-pipeline rules into **one factory-wide `ActivityFailedRuns > 0` alert** brought the estimate down to **$0.10 a month** (~$12,000 a year avoided) with no loss in failure visibility.
+> - Consolidating duplicate per-pipeline rules into **one factory-wide `PipelineFailedRuns > 0` alert** brought the estimate down to **$0.10 a month** (~$12,000 a year avoided) with no loss in failure visibility.
 > - For detailed context (which table failed, row counts, or stale data), use a lightweight **freshness check or SQL sync log + Logic App email** instead of per-dimension metric alerts.
 
 Most teams estimating **Azure Data Factory pricing** look at pipeline runs, Data Integration Units (DIUs), and data movement hours—and conclude the factory will cost a few dozen dollars a month. Then the Azure Monitor estimate lands, and alerting costs ten times more than the ETL work.
@@ -51,7 +51,7 @@ We replaced the pile of per-dimension rules with a single factory-wide metric al
 | Setting | Value |
 |---|---|
 | Scope | The Data Factory resource (not per pipeline) |
-| Signal | `ActivityFailedRuns` |
+| Signal | `PipelineFailedRuns` |
 | Aggregation | Total, greater than `0` |
 | Dimensions split | **None** (1 time series total) |
 | Estimated monthly cost | **$0.10/month** (single series; within or right at the free tier) |
@@ -64,7 +64,7 @@ The result: estimated Azure Monitor spend dropped from **~$1,000/month to $0.10/
 
 The obvious objection is: *"If I don't split by pipeline name, the alert email won't tell me which pipeline broke."*
 
-That is true—and it rarely matters, because the alert email is a pager, not a debugger. When `ActivityFailedRuns > 0` fires, you open ADF Monitor and see the failed run and exact error message in ten seconds.
+That is true—and it rarely matters, because the alert email is a pager, not a debugger. When `PipelineFailedRuns > 0` fires, you open ADF Monitor and see the failed run and exact error message in ten seconds.
 
 What a failure-only alert *cannot* catch is a **silent failure**: a pipeline that never triggered, or one that finished with status `Succeeded` while loading zero rows. For example, in a pipeline where `views_update` runs on `Completed` (so one failed table doesn't block the rest of the refresh), the top-level run can still look healthy while one source is stale.
 
@@ -75,7 +75,7 @@ We solved that without adding Azure Monitor time series, using two patterns acro
 On the retail factory, we added a lightweight scheduled pipeline (`Check_Inventory_Snapshots_Notification`, running at 08:00 Eastern). It queries the warehouse for today's ERP and Shopify snapshot row counts. If either source has fewer than 10 rows for the day, a Web activity posts a JSON payload to an Azure Logic App that emails the team.
 
 - **Cost**: pennies per month (one Lookup + one If Condition + one Logic App trigger per day).
-- **What it catches**: missed triggers, empty API responses, and silent partial loads that `ActivityFailedRuns` never sees.
+- **What it catches**: missed triggers, empty API responses, and silent partial loads that `PipelineFailedRuns` never sees.
 
 ### Pattern 2: A SQL SyncLog table + end-of-run summary email
 
@@ -109,7 +109,7 @@ If your Azure Data Factory bill is higher than expected, check monitoring before
 
 1. **Open Cost Management → Cost analysis** and group by **Meter**. Look specifically for `Alerts Metric Monitored`.
 2. **List every Azure Monitor alert rule** scoped to your Data Factory. Check how many dimensions each rule splits on (`PipelineName`, `ActivityName`, `ActivityType`, `FailureType`).
-3. **Collapse failure alerts into one factory-wide rule** (`ActivityFailedRuns > 0`, no dimension splits) and test it with a dummy failing pipeline.
+3. **Collapse failure alerts into one factory-wide rule** (`PipelineFailedRuns > 0`, no dimension splits) and test it with a dummy failing pipeline.
 4. **Move table-level and freshness checks into SQL + Logic Apps**, where one daily check costs fractions of a cent regardless of how many tables you sync.
 5. **Check pipeline design next**: avoid unnecessary Data Flows (Spark clusters) when a simple Copy Activity + SQL stored procedure does the job, and watch out for auto-created `nvarchar(max)` columns that bloat Azure SQL storage and prevent indexing (covered in [nvarchar(max) and the Data Factory trap](/blog/nvarchar-max-azure-data-factory)).
 
