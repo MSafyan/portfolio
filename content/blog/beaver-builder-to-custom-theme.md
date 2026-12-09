@@ -8,13 +8,14 @@ service: technical-seo
 case_study: brickdistrict-seo-ecommerce
 status: published
 published: 2026-11-20
+updated: 2026-12-09
 ---
 
 > **Short answer**
 > - Replacing Beaver Builder with a custom WordPress theme took a LEGO resale store's home page from **60 to 98** on mobile Lighthouse, and the time to show its main content from **9.1 s to 2.2 s**.
 > - Search held because no URL changed, Yoast kept writing the titles, descriptions and schema, and a script compared **all 519 pages** before and after the switch.
 > - That comparison caught a real fault before visitors saw the new theme: product pages with no H1.
-> - Weekly Google impressions went from **137 to 8,020** a month after the switch, mostly from buying guides the new theme made possible.
+> - Weekly Google impressions went from **137 to 8,020** a month after the switch, and to **16,931** by early December, mostly from buying guides the new theme made possible.
 
 Most results for this question are lists of "the best Beaver Builder themes". They answer a different
 question. If your site is slow because of the page builder, a different theme under the same builder
@@ -174,6 +175,8 @@ at once.
 | 12 Oct 2026 (the day before the switch) | 154 |
 | 2 Nov 2026 | 5,280 |
 | 13 Nov 2026 | 8,020 |
+| 23 Nov 2026 | 14,178 |
+| 7 Dec 2026 | 16,931 |
 
 Be clear about what caused this. **A theme switch alone does not multiply impressions.** The faster pages
 and clean structured data helped pages get indexed, but nearly nine in ten impressions came from the
