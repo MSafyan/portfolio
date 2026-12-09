@@ -51,7 +51,7 @@ export const SERVICES: Service[] = [
       },
       {
         title: "Technical SEO and Core Web Vitals",
-        body: "Pages Google can read and rank, with speed scores in the high 90s — one store went from 137 to 8,020 weekly views in Google search.",
+        body: "Pages Google can read and rank, with speed scores in the high 90s — one store went from 137 to 16,931 weekly views in Google search.",
       },
       {
         title: "Cloud, CI/CD and DevOps",
@@ -96,11 +96,11 @@ export const SERVICES: Service[] = [
     name: "Technical SEO",
     title: "Technical SEO Developer for Hire — Speed, Schema, Indexing",
     description:
-      "Technical SEO from a developer: faster pages, structured data, indexing fixes and content people want. One store went from 137 to 8,020 weekly impressions.",
+      "Technical SEO from a developer: faster pages, structured data, indexing fixes and content people want. One store went from 137 to 16,931 weekly impressions.",
     h1: "Technical SEO, fixed in the code",
     summary: "Faster pages, structured data and indexing fixed in the code, then content people actually search for.",
     intro:
-      "Most SEO problems are code problems: slow pages, pages Google won't index, product details it can't read. I fix them where they live, then help you publish what people actually search for. One LEGO store went from 137 to 8,020 weekly Google impressions.",
+      "Most SEO problems are code problems: slow pages, pages Google won't index, product details it can't read. I fix them where they live, then help you publish what people actually search for. One LEGO store went from 137 to 16,931 weekly Google impressions.",
     forYouIf: [
       "Google has indexed only part of your site.",
       "Your pages are slow on mobile and your speed scores are in the red.",
