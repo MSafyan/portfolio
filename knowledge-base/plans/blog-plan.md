@@ -127,24 +127,24 @@ from `~/dev/brickdistrict/bd-theme/knowledge-base/refined/guides.md` and the "Co
 | 1 Dec | llm-moderation-false-positives |
 | 4 Dec | apparelmagic-api-to-sql |
 | 8 Dec | shopify-to-azure-sql-data-factory |
+| 11 Dec | azure-data-factory-pricing |
+| 15 Dec | location-pages-seo-ai |
+| 18 Dec | pgvector-vs-pinecone |
+| 22 Dec | why-is-my-website-not-showing-up-on-google |
+| 29 Dec | gpt-4o-mini-retirement-migration |
 
 Held (`status: held`, git-ignored): tabby-tamara-myfatoorah-laravel, taking-over-a-laravel-app —
-revisit ~1 Dec (client security details; Tabby/Tamara code by another developer).
+still held (confirmed 2026-12-07).
 
-### Proposed next (not scheduled yet — confirm before drafting)
+### Proposed next (after 29 Dec — confirm before drafting)
 
-Monday/Thursday, skipping 25 Dec and 1 Jan. Groups and evidence: `drafts/blog/sources/ideas/IDEAS.md`;
+Monday/Thursday, skipping 1 Jan. Groups and evidence: `drafts/blog/sources/ideas/IDEAS.md`;
 SE Ranking verdicts: `drafts/blog/sources/ideas/SE-RANKING-RESULTS.md`.
 
 | Date | Post | Target query (/mo, KD) |
 |---|---|---|
-| Thu 11 Dec | gpt-4o-mini retirement → GPT-6 Luna (merges the reasoning-model idea); must precede 14 Jan 2027 | unmeasured |
-| Mon 15 Dec | AI location pages QC | location pages seo (90, 20) |
-| Thu 18 Dec | Vector DB post (whole-profile embeddings + Pinecone namespaces) | pgvector vs pinecone (110, 16) |
-| Mon 22 Dec | This site's indexing story | why is my website not showing up on google (480, 11) |
-| Mon 29 Dec | n8n credentials could not be decrypted | n8n credentials (90, 7) |
 | ~29 Dec | **Review** Search Console after 6 weeks; reorder the rest | — |
-| Mon 5 Jan | Azure Data Factory pricing (absorbs alert cost; needs real rule numbers) | azure data factory pricing (390, 0) |
+| Mon 5 Jan | n8n credentials could not be decrypted | n8n credentials (90, 7) |
 | Thu 8 Jan | NestJS cron (after the client's Sunday/Monday bug is fixed) | nestjs cron (50, 13) |
 | From 12 Jan, weekly | Error-message bets: Supabase, Vercel 413, Smush, Laravel cache, Laravel tests, npm ignore-scripts, wpdb `%`, lead forms, WooCommerce weights | unmeasured |
 
