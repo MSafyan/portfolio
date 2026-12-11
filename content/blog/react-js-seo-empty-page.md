@@ -7,7 +7,7 @@ target_query: react js seo
 service: technical-seo
 status: published
 published: 2026-11-21
-updated: null
+updated: 2026-12-12
 ---
 
 > **Short answer**
@@ -140,7 +140,7 @@ A few details that are easy to get wrong:
 | 17–20 Nov | Google's last crawl dates for the pages |
 | 21 Nov | URL inspection of every sitemap URL: **all 24 "Submitted and indexed"** |
 
-The sitemap grew from 17 to 24 URLs as pages were added after launch, and all 24 were indexed by 21 November 2026, five days after launch. The first search to show up was my own name, "muhammad safyan", with the about page at position 2. Rankings for service queries take longer, and I have no numbers for those yet.
+The sitemap grew from 17 to 24 URLs as pages were added after launch, and all 24 were indexed by 21 November 2026, five days after launch. The first search to show up was my own name, "muhammad safyan", with the about page at position 2. Rankings for service queries take longer, and on 21 November 2026 I had no numbers for those.
 
 > **Tip:** On 21 November, Search Console's Page indexing report still showed 18 pages as "Crawled – currently not indexed". That report is a snapshot, and it was dated 16 November. URL inspection is live, and it showed every page indexed. Check a page with URL inspection before you start fixing a problem the report shows.
 

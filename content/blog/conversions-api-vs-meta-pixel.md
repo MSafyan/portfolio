@@ -8,7 +8,7 @@ service: full-stack-development
 case_study: brickdistrict-seo-ecommerce
 status: published
 published: 2026-11-21
-updated: null
+updated: 2026-12-12
 ---
 
 > **Short answer**
@@ -195,9 +195,17 @@ hour after. Events Manager's daily AddToCart count went like this:
 What can't be fixed is the past. **Meta has no way to delete events it has already received.** The
 fake carts from 15–17 November stay in the dataset. They did no damage because no campaign was
 optimising for AddToCart or the value event yet; both sales campaigns were optimising for a
-custom engaged-visit event. The plan is to wait at least 14 clean days before moving a campaign to
-AddToCart or value. A move on about 2 December also keeps the learning reset away from Black Friday,
-27 November.
+custom engaged-visit event. At first I planned to wait 14 clean days before moving a campaign to
+AddToCart or value. That turned out to be more caution than needed: Meta trains an ad on conversions
+attributed to its own clicks and views, and a bot arriving with no ad click isn't attributed to any ad.
+A campaign optimising for the value event went live on 30 November 2026, still clear of Black Friday
+(27 November).
+
+> **Note:** Gating on `_fbp` stops bots that never run JavaScript. From 20 November 2026 a second bot did
+> run the page, so the browser pixel fired for it: about 630 browser AddToCart events on its busiest day,
+> against 3–5 on a normal one. The server gate held, at 1–9 server AddToCart a day. The browser events
+> now wait until the visit has had 3 seconds on screen and a real scroll, tap, click or key press, and
+> from 24 November the daily browser count was back to 4–16.
 
 ## Conversions API vs Meta Pixel: the verdict
 

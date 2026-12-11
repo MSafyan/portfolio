@@ -8,7 +8,7 @@ service: technical-seo
 case_study: brickdistrict-seo-ecommerce
 status: published
 published: 2026-11-20
-updated: 2026-12-09
+updated: 2026-12-12
 ---
 
 > **Short answer**
@@ -161,7 +161,9 @@ Two things mattered as much as the templates:
 > **Note:** By 31 October the home page scored 84–87. Most of the drop came from a new version of Chrome
 > scoring the same page differently: with the older Chrome, the home page still scored 98. Part of it was
 > real: product pages had grown to about 5 MB from a payment plugin's express checkout scripts. Compare
-> Lighthouse runs on the same browser version, and keep the raw reports.
+> Lighthouse runs on the same browser version, and keep the raw reports. On 11 December 2026 PageSpeed
+> Insights scored the home page 96 on mobile, and real phone visitors over the previous 28 days saw the
+> main content within 1.6 s on 3 of 4 visits.
 
 ## Search Console after the switch
 
@@ -193,9 +195,9 @@ single `rollback` command restores all of it, and then the old theme is reactiva
 
 Removing a builder is mostly careful measuring before and after. The templates are the easy part. My
 [technical SEO service](/services/technical-seo) covers this kind of rebuild: baseline, URL plan,
-before-and-after comparison, and Search Console work after launch. The full results for this store,
-including a WooCommerce save that went from 34 s to 1.87 s, are in the
-[LEGO store case study](/work/brickdistrict-seo-ecommerce).
+before-and-after comparison, and Search Console work after launch. The full results for this store are in the
+[LEGO store case study](/work/brickdistrict-seo-ecommerce), and its WooCommerce save that went from 34 s to
+1.87 s has its own post: [WooCommerce product save took 34s](/blog/woocommerce-product-save-slow).
 
 If your WordPress site runs on Beaver Builder and is slow or not being found,
 [get in touch](/contact) and send me the address.

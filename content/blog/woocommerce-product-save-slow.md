@@ -8,6 +8,7 @@ service: technical-seo
 case_study: brickdistrict-seo-ecommerce
 status: published
 published: 2026-11-17
+updated: 2026-12-12
 ---
 
 > **Short answer**
@@ -167,9 +168,9 @@ that day: WP Rocket and the three unused ones.
 
 A slow save is a technical SEO problem as much as a speed one: it decides how often a store owner can
 afford to fix titles, prices and descriptions. My [technical SEO service](/services/technical-seo) starts
-with measurements like the ones above, then fixes what they show. The full story of this store,
-including a theme rebuild that took mobile Lighthouse from 60 to 98, is in the
-[LEGO store case study](/work/brickdistrict-seo-ecommerce).
+with measurements like the ones above, then fixes what they show. The full story of this store is in the
+[LEGO store case study](/work/brickdistrict-seo-ecommerce). Its theme rebuild, which took mobile Lighthouse
+from 60 to 98, has its own post: [Beaver Builder to custom theme](/blog/beaver-builder-to-custom-theme).
 
 If your WooCommerce store is slow to save, slow to load or not getting found, [get in touch](/contact) and
 tell me what you are seeing.

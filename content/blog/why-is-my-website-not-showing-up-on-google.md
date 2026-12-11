@@ -14,7 +14,7 @@ updated: null
 > - Four days after launching this site (`muhammadsafyan.com`) on 16 November 2026, Google Search Console's **Page Indexing** report showed **18 pages as "Crawled – currently not indexed"**.
 > - Running Google's **URL Inspection API** against every URL in our sitemap the next day (21 November) showed the opposite: **all 24 of 24 pages were already "Submitted and indexed"**.
 > - Search Console has two views running at two different speeds: the **Page Indexing report is a delayed snapshot** (ours was still dated 16 November), while **URL Inspection reads Google's current index**.
-> - Once indexed, weekly impressions climbed from **13** (13–19 Nov) to **662** (20–26 Nov), then levelled off at about 1,000 a week (**958** for 29 Nov – 5 Dec), and the two December posts were indexed within a day or two.
+> - Once indexed, weekly impressions climbed from **13** (13–19 Nov) to **662** (20–26 Nov), then levelled off at about 1,000 a week (**958** for 29 Nov – 5 Dec), and the posts published on 1 and 4 December were indexed within a day or two.
 
 If you just launched a new website, submitted your sitemap, and Google Search Console greets you with a wall of **"Crawled – currently not indexed"**, the standard advice online is to wait 4–8 weeks, rewrite your copy, or add more internal links.
 
@@ -87,7 +87,7 @@ If **URL Inspection** (not just the delayed report) says your page is *not* inde
 
 Getting indexed and getting clicks are two separate milestones:
 
-- **Indexing**: On this static site with a valid sitemap, Google indexed every page within **5 days** of launch, and the December posts within **a day or two**. The 21 November posts took longer: five were still "unknown to Google" the next day.
+- **Indexing**: On this static site with a valid sitemap, Google indexed every page within **5 days** of launch, and the posts of 1 and 4 December within **a day or two**. The 21 November posts took longer: five were still "unknown to Google" the next day.
 - **Impressions**: Weeks 2–4. Ours jumped in week 2 and then levelled off, at an average position around 30.
 - **Clicks and leads**: Later. By 8 December this site had about 2,150 impressions but only 8 clicks in 28 days. Ranking on pages 2–5 generates impressions (and occasionally bot spam through your contact form) long before it generates steady client clicks.
 
