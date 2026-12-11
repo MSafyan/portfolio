@@ -16,7 +16,7 @@ next-env.d.ts
 keys/
 
 # Blog sources: real client IDs and figures behind the disguised drafts
-knowledge-base/drafts/blog/sources/
+knowledge-base/drafts/blog/sources
 
 # Held back pending the client decision (security details, authorship)
 content/blog/tabby-tamara-myfatoorah-laravel.md
