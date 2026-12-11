@@ -8,6 +8,7 @@ service: ai-integration
 case_study: helpicon-marketplace
 status: published
 published: 2026-12-01
+updated: 2026-12-12
 ---
 
 > **Short answer**
@@ -117,7 +118,7 @@ Better prompts reduce false positives, but they never get them to zero. The rest
 
 - **Don't make the user wait.** Task checks ran in the background, but screening questions were checked while the poster waited, one model call per question, one after another. Check them in a single call, or after saving.
 - **A backup job.** An hourly cron re-checks any task from the last 24 hours that still has no verdict, and logs a warning, because that means the background check failed.
-- **Fail open.** If the AI service is down, the task counts as valid. An outage shouldn't cancel real posts.
+- **Fail open, but make it loud.** If the AI service is down, the task counts as valid. An outage shouldn't cancel real posts. But a fallback that only writes a log line can hide a dead model for weeks: OpenAI shut down `o1-mini` on 27 October 2025, and this validator stayed on it until 24 November 2025. Alert whenever the fallback fires.
 - **Record why.** A rejected task is cancelled with `cancel_reason = "Rejected by AI"` and the model's own explanation stored next to it. Before December 2025 that reason only went out in email and team-chat notifications, so you couldn't search past rejections.
 - **Tell people politely.** The poster gets an email in English or Swedish saying the task doesn't meet the content guidelines, with a way to contact support if they think it's a mistake. It doesn't accuse them of anything.
 - **One-click revert.** The admin dashboard lists every AI-cancelled task with a "Mark valid" button. A request for help with small chores around the house was cancelled this way and had to be restored by hand. That's exactly the case the button exists for.
@@ -136,4 +137,4 @@ What I recommend:
 
 ## Need moderation that doesn't fight your users?
 
-I add LLM features like this to marketplaces and community apps: moderation, task enhancement, matching, and the pipeline around them that keeps mistakes cheap. See [AI integration services](/services/ai-integration) for how I work, or read the [marketplace case study](/work/helpicon-marketplace) for the rest of this marketplace's back end, payments and infrastructure, serving 10,000+ users. If your moderator is rejecting good posts, [send me the prompt](/contact) and I'll tell you where it's guessing.
+I add LLM features like this to marketplaces and community apps: moderation, task enhancement, matching, and the pipeline around them that keeps mistakes cheap. See [AI integration services](/services/ai-integration) for how I work, or read the [marketplace case study](/work/helpicon-marketplace) for the rest of this marketplace's back end, payments and infrastructure. If your moderator is rejecting good posts, [send me the prompt](/contact) and I'll tell you where it's guessing.

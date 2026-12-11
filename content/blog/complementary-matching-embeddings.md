@@ -8,6 +8,7 @@ service: ai-integration
 case_study: wesion-ai-matching
 status: published
 published: 2026-11-24
+updated: 2026-12-12
 ---
 
 > **Short answer**
@@ -159,4 +160,4 @@ The engagement scores are loaded in one query before phase 2 and passed in as a 
 
 ## Want matching like this in your app?
 
-I build AI features like this for community, mentoring and learning products: matching, recommendations, and the cost control that keeps them affordable. See [AI integration services](/services/ai-integration) for what I offer, or read the [full case study](/work/wesion-ai-matching) to see how this matching fits into a platform of 11 AI services, and how LLM spend was cut by 95%. If you want members matched on what they can give each other, [get in touch](/contact).
+I build AI features like this for community, mentoring and learning products: matching, recommendations, and the cost control that keeps them affordable. See [AI integration services](/services/ai-integration) for what I offer, or read the [full case study](/work/wesion-ai-matching) to see how this matching fits into a platform of 11 AI services, and how model spend was cut sharply by choosing the model per feature and capping tokens. If you want members matched on what they can give each other, [get in touch](/contact).

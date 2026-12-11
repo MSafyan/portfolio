@@ -1,7 +1,7 @@
 ---
 title: "gpt-4o-mini Retires 14 Jan 2027: What Breaks and What to Move To"
 seo_title: "gpt-4o-mini Deprecated (14 Jan 2027): Migration Checklist"
-seo_description: "gpt-4o-mini shuts down 14 Jan 2027. Two real cases where a retired model could fail silently, and how to audit hidden defaults, and cheaper replacements."
+seo_description: "gpt-4o-mini shuts down 14 Jan 2027. Two real cases where a retired model could fail silently, how to audit hidden defaults, and cheaper replacements."
 slug: gpt-4o-mini-retirement-migration
 target_query: gpt-4o-mini deprecated
 service: ai-integration
@@ -53,7 +53,7 @@ When teams hear a cheap model is retiring, they worry their bill will jump. In p
 
 On the community app, all 9 AI use cases (personality extraction, matching, content analysis, goal recommendations, semantic search, chat, action items and more) run on a fast non-reasoning model with per-feature `maxTokens` caps (300–2,000 tokens) and low temperatures (0.1–0.4). Even better, we saw how risky unmeasured cost math can be: an early internal pricing table mislabeled per-1K vs per-1M rates and underestimated `gpt-4o-mini` spend by 1,000×—which is why real test bills beat spreadsheet estimates.
 
-In October 2026, on a separate multi-site publishing platform (21 writer agents, anonymous agency), we ran a **blind quality and cost A/B test** comparing three models on live prompts, swapping only the model:
+In October 2026, on a separate multi-site publishing platform for a US marketing agency (21 writer agents), we ran a **blind quality and cost A/B test** comparing three models on live prompts, swapping only the model:
 
 | Model | Public price (in / out per 1M) | Blind quality score (/175) | Cost for 3 test pieces | Time per piece |
 |---|---|---|---|---|
