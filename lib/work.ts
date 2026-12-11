@@ -1176,10 +1176,6 @@ export const WORK: CaseStudy[] = [
     slug: "carlister-pricing-platform",
     hardParts: [
       {
-        title: "An unlimited API needs your own limits",
-        body: "The listings provider allowed unlimited calls, so a bug could loop millions of times and run up thousands of dollars. The system has its own circuit breakers: a cap on calls per run, a stop after repeated failures, and an email alert when either trips.",
-      },
-      {
         title: "Cron jobs that took the database down",
         body: "Scheduled refreshes opened more connections than the managed PostgreSQL allowed, and queries started timing out. One shared Prisma client behind PgBouncer, with a fixed connection limit, fixed it.",
         figure: {
@@ -1214,6 +1210,58 @@ export const WORK: CaseStudy[] = [
       "Turned saved searches into scheduled jobs: fetch new listings, add prices, score each deal and email the good ones.",
       "Added four layers of caching so the same paid data isn't fetched twice, and fixed the database running out of connections.",
     ],
+    summary:
+      "CarLister (TheCarSniper) helps US car dealers find cars priced below what they're worth. Dealers used to check MarketCheck, vAuto, MMR, Carfax and others by hand, one search at a time. We built one platform that pulls them together, scores every listing, and emails the good deals.",
+    situation: [
+      "To decide whether a used car is a good buy, a dealer compares its asking price with valuations from several paid services. Doing that by hand for every listing meant most good deals were gone before anyone checked them.",
+      "Every lookup against those services costs money, and some of them had no limit on calls, so a bug in a loop could run up a large bill.",
+    ],
+    steps: [
+      {
+        when: "First",
+        title: "Six data providers, one search",
+        body: "We joined MarketCheck, vAuto, AccuTrade, MMR and Carfax into one search, valuation and alert flow in Next.js and Express, with SendGrid for email. A dealer searches once and sees listings with their valuations side by side.",
+        result: "One screen replaces a morning of tabs and spreadsheets.",
+      },
+      {
+        when: "Then",
+        title: "A deal finder the client can tune",
+        body: "Which valuation counts (vAuto or MMR) and how far below it a car must be priced are settings in the database, not code.",
+        result: "The client changes what counts as a good deal without waiting for a release.",
+      },
+      {
+        when: "Then",
+        title: "Saved searches that run themselves",
+        body: "A saved search becomes a scheduled job: fetch new listings, add valuations, score each one, and email the good deals.",
+        result: "Dealers hear about a good car when it is listed, not when they next think to look.",
+      },
+      {
+        when: "Alongside",
+        title: "Don't pay for the same data twice",
+        body: "Four caches (searches, listings, valuations and price predictions) keep paid results until they expire, including empty results. Our own circuit breakers cap calls per run and stop after repeated failures, and a daily probe checks each valuation provider and emails when one starts failing.",
+        result: "Lower API bills, and no runaway loop against an unlimited API.",
+      },
+    ],
+    results: [
+      {
+        value: "6",
+        label: "Data providers in one workflow",
+        meaning: "Search, valuation and alerts happen in one place instead of five websites.",
+      },
+      {
+        value: "4",
+        label: "Cache layers",
+        meaning: "The same paid lookup isn't bought twice.",
+      },
+      {
+        value: "21",
+        label: "API endpoints",
+        meaning: "A complete back end for search, deals, saved searches and alerts.",
+      },
+    ],
+    continued:
+      "The platform was built in 2025, including provider health monitoring so the client knows when an upstream service is failing.",
+    fit: "If your team checks several paid data sources by hand to make a decision, that's the kind of workflow I automate.",
     stack: ["Next.js 15", "React 19", "TypeScript", "TanStack Query", "Express 5", "Prisma", "PostgreSQL", "SendGrid"],
     shots: [
       {
