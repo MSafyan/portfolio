@@ -299,26 +299,84 @@ export const WORK: CaseStudy[] = [
       "Built booking rules for real events: one confirmed booking per offer and time slot, provider unavailable days, home-visit addresses and reminders the day before.",
       "Redesigned the provider and admin dashboards in React, served the two mobile apps from the same back end, and added 867 automated tests that run on every change.",
     ],
+    summary:
+      "The Gala is a Saudi marketplace where customers book singers, decorators and event managers, and it was already taking real payments when we took it over. We moved it onto a proper AWS setup, closed security holes the previous team left, and added the payments, payouts and refunds a marketplace needs.",
+    team: "Two engineers (back end and infrastructure; the mobile apps), plus the product owner and operations staff",
+    situation: [
+      "A previous team had built the platform: a Laravel back end with an admin panel, a provider app and a customer app, in English and Arabic. The core worked, but it ran on a single server, was deployed by uploading zip files, and its database had been changed by hand so often that no one could rebuild it from the code.",
+      "The owners wanted it hardened and extended for a full operations launch: reliable checkout with card and pay-later options, payouts to providers, and an admin panel the operations team could run the business from.",
+    ],
+    steps: [
+      {
+        when: "May – Jun 2026",
+        title: "Off one server and onto AWS",
+        body: "We copied the database to Amazon RDS and verified every table, moved the app to Elastic Beanstalk with automatic deploys, and found 22 files that existed only on the old server, including the job that cancels unpaid bookings, and brought them into the code.",
+        result: "Deploys stopped being manual uploads, and the oversized server was replaced by one that costs about $116 a month less.",
+      },
+      {
+        when: "Jun – Aug 2026",
+        title: "Payments the server confirms",
+        body: "We rebuilt checkout for card payments through MyFatoorah and pay-later plans through Tabby and Tamara. The server, never the app, sets the price and checks with the provider that a payment really went through, and a signature that had only been logged is now enforced.",
+        result: "A paid order can't be replayed or faked from the app.",
+      },
+      {
+        when: "Aug – Sep 2026",
+        title: "Closing the holes we found",
+        body: "Testing the admin panel end to end showed that suspended providers could still log in and use all 42 provider endpoints. Invoices and signed contracts sat in a public storage bucket that anyone with the link could open. Both are fixed: suspended accounts get no token, and private files sit behind a permission check and an audit log.",
+        result: "Customer documents are private, and suspending a provider actually stops them.",
+        post: "taking-over-a-laravel-app",
+      },
+      {
+        when: "Sep 2026",
+        title: "A database you can rebuild",
+        body: "We wrote the missing migration files and checked them against production, so a new copy of the system matches the live one exactly. A release of 9 migrations and 62 commits then went to production with zero downtime, after every migration was tried against production's own rows first.",
+        result: "Staging and production can be rebuilt and compared, and releases no longer risk the live data.",
+        post: "laravel-generate-migrations-existing-database",
+      },
+      {
+        when: "Oct – Nov 2026",
+        title: "The money side of a marketplace",
+        body: "Provider payouts are now calculated per booking and held while a complaint is under review or for three days after a provider changes bank account. Bank numbers are encrypted, with a separate lookup that spots two providers sharing one account. Refunds are records with a status and a full history.",
+        result: "Every payment, payout and refund can be traced, and a common payout-fraud pattern is flagged.",
+      },
+      {
+        when: "Nov 2026",
+        title: "Tests you can trust",
+        body: "The test suite used to take 15–22 minutes and fail with 27 known errors. Each test now runs in its own rolled-back transaction against a dedicated database.",
+        result: "867 tests pass in about a minute on every change.",
+      },
+    ],
+    results: [
+      {
+        value: "42",
+        label: "Provider endpoints closed to suspended accounts",
+        meaning: "A live security hole in a payment-taking app, found by testing and closed on both environments.",
+      },
+      {
+        value: "3",
+        label: "Payment providers",
+        meaning: "Card payments and two pay-later options, each confirmed by the server before an order counts as paid.",
+      },
+      {
+        value: "0",
+        label: "Downtime on the big release",
+        meaning: "Nine migrations reached production without an outage or a lost record.",
+      },
+      {
+        value: "867",
+        label: "Automated tests, about a minute",
+        meaning: "Changes are checked on every push instead of by hand.",
+      },
+    ],
+    continued:
+      "The work is ongoing, leading up to the launch of the full operations control panel in December 2026.",
+    fit: "If you've inherited a Laravel app that works but nobody dares to change, that's the kind of takeover I do.",
     stack: ["Laravel", "PHP", "React", "Inertia.js", "MySQL", "Flutter", "MyFatoorah", "Tabby", "Tamara", "AWS"],
     video: { id: "3rp6xjwwaK0", start: 648 },
     hardParts: [
       {
-        title: "A database nobody could rebuild",
-        body: "Previous developers had changed the database by hand, so the migration files no longer described it. A new environment could come out with missing tables or different column limits from production. Writing the missing migrations made every environment reproducible again.",
-      },
-      {
         title: "Money that has to add up",
         body: "Between the customer's payment and the provider's payout sit service fees, refunds, complaints and changed bank details. Each payout and refund is a record with a status and history, and a payout is held while a complaint is under review or for three days after a bank account change.",
-      },
-      {
-        title: "Files anyone with the link could open",
-        body: "Invoices, identity documents and bank details sat in a public bucket. Now the bucket is private: the app checks the signed-in user may see a file, writes an audit row, then streams it. Bank numbers are encrypted, and personal fields never reach the logs.",
-        figure: {
-          src: "/images/work/diagrams/takeover-data.webp",
-          alt: "Diagram: before, a public bucket served invoices and identity documents to anyone with the link; after, a private bucket behind a permission check and an audit row",
-          width: 1600,
-          height: 900,
-        },
       },
     ],
     shots: [
