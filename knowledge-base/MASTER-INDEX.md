@@ -4,7 +4,7 @@
   gaps, GA settings, later work.
 - [plans/blog-plan.md](plans/blog-plan.md) — release schedule (live, scheduled, proposed), picking posts
   with SE Ranking, writing rules, and how each post is built to rank.
-- `drafts/blog/sources/` (git-ignored, local only) — one research folder per post and per idea; start at
+- `drafts/blog/sources/` (a link to `~/dev/_me/portfolio/source/research/`, the private single source; git-ignored) — one research folder per post and per idea; start at
   `sources/ideas/IDEAS.md` (all ideas, grouped) and `sources/ideas/SE-RANKING-RESULTS.md`.
 - [refined/seo-and-analytics.md](refined/seo-and-analytics.md) — current truth: domain and DNS,
   on-page SEO, search engines and index status, profiles linking the site, GA4/Clarity,
