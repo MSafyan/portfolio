@@ -992,10 +992,6 @@ export const WORK: CaseStudy[] = [
         title: "Is this seller legitimate?",
         body: "For each product the platform lists who is selling it, then checks each seller against Google results and a verified address (ScaleSERP and SmartyStreets) and ranks them — helping brands find unauthorised sellers.",
       },
-      {
-        title: "Debugging code you can't step into",
-        body: "Python running inside a Snowflake procedure has no console. Every procedure writes its progress — started, 10% done, rows loaded, finished — to a log table, which made failures traceable.",
-      },
     ],
     video: { id: "qYOXeFOOdjY", start: 684 },
     client: "E-commerce intelligence platform",
@@ -1021,6 +1017,58 @@ export const WORK: CaseStudy[] = [
       "Stored the API's loosely structured data in one consistent shape, and kept within the API's usage limits.",
       "Made every run safe to repeat without creating duplicates, and kept the database structure in version control.",
     ],
+    summary:
+      "A US e-commerce intelligence platform helps brands see who sells their products on Amazon and whether those sellers are legitimate. Its pipeline only saw about 15% of each brand's catalogue and loaded data one row at a time. We rebuilt it on Snowflake and Snowpark to see over 75% per run and load 10–20x faster.",
+    situation: [
+      "The platform pulls product, price and seller data for 50,000 to 100,000+ products per run from Keepa, ScaleSERP and other APIs, then ranks each seller so a brand can find unauthorised ones.",
+      "Keepa returns at most ten pages per search, so one search only ever saw a fraction of a brand's products. And every row was saved on its own, which made each run slow.",
+    ],
+    steps: [
+      {
+        when: "First",
+        title: "Seeing the whole catalogue",
+        body: "Each search now runs six ways, sorted differently (by sales rank, price, newest and so on), and the results are merged with duplicates removed.",
+        result: "Catalogue coverage per run went from about 15% to over 75%.",
+      },
+      {
+        when: "Then",
+        title: "Loads in batches, not rows",
+        body: "Rows are written in batches of 20 to 100 per statement, and per-product cleanup became a few set-based queries instead of many small ones.",
+        result: "Database loads became 10–20x faster.",
+      },
+      {
+        when: "Then",
+        title: "Runs you can repeat safely",
+        body: "Every procedure can be re-run without creating duplicates: old records are closed and current ones reactivated, so the data always reflects the last successful run. Keepa calls are paced by its token allowance, so long runs don't hit rate limits.",
+        result: "A failed or interrupted run is simply run again.",
+      },
+      {
+        when: "Alongside",
+        title: "Code you can trace",
+        body: "Python inside a Snowflake procedure has no console, so every procedure writes its progress to a log table. A schema sync tool exports tables, views and procedures to version control.",
+        result: "Failures can be traced to the step that broke, and the database structure matches the code in every environment.",
+      },
+    ],
+    results: [
+      {
+        value: "15% → 75%+",
+        label: "Catalogue coverage per run",
+        meaning: "Brands see most of the sellers offering their products, not a small sample.",
+      },
+      {
+        value: "10–20x",
+        label: "Faster database loads",
+        meaning: "Runs over 100,000 products finish in a practical time.",
+      },
+      {
+        value: "100k+",
+        label: "Products per run",
+        meaning: "The pipeline covers large brands' full catalogues.",
+      },
+    ],
+    continued:
+      "The project ran in 2025, and the pipeline was left with tests, run logs and its schema in version control.",
+    fit: "If an API only gives you part of the data, or your loads crawl one row at a time, that's the kind of pipeline problem I fix.",
     stack: ["Snowflake", "Snowpark", "Python", "Keepa API", "ScaleSERP", "pytest"],
     shots: [],
   },
