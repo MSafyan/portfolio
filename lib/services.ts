@@ -30,7 +30,7 @@ export const SERVICES: Service[] = [
     description:
       "Hire a senior full-stack developer to build or rescue your product: Next.js and Node.js apps, technical SEO and Core Web Vitals, payments and AWS deployment.",
     h1: "Full-stack development for SaaS products",
-    summary: "Next.js front ends, Node.js and NestJS APIs, payments and the AWS they run on — built or rescued.",
+    summary: "Next.js front ends, Node.js, Laravel and FastAPI back ends, payments and the AWS they run on — built or rescued.",
     intro:
       "I design, build and ship complete web products — the interface, the API, the database and the cloud it runs on. Greenfield builds or taking over a codebase that has stalled, I own it end to end and leave it documented.",
     forYouIf: [
@@ -47,11 +47,19 @@ export const SERVICES: Service[] = [
       },
       {
         title: "APIs and back ends",
-        body: "Node.js, NestJS and Express back ends on PostgreSQL, with user roles and a record of who changed what.",
+        body: "Node.js, NestJS, Laravel and FastAPI back ends on PostgreSQL, MySQL or DynamoDB, with user roles, automated tests and a record of who changed what.",
       },
       {
         title: "Payments and integrations",
-        body: "Stripe, Swish and PayPal checkouts with subscriptions and commission splits, plus chat, email and partner integrations.",
+        body: "Stripe, Swish and PayPal checkouts with subscriptions and commission splits, Tabby, Tamara and MyFatoorah for the Gulf, plus chat, email and partner integrations.",
+      },
+      {
+        title: "Mobile apps in Flutter",
+        body: "Flutter apps on the same back end as your website — like the barcode-scanning app a LEGO store uses to receive, list and sell stock straight into WooCommerce.",
+      },
+      {
+        title: "WordPress and WooCommerce",
+        body: "Custom themes instead of page builders, and WooCommerce stores kept in sync with your stock and pricing systems.",
       },
       {
         title: "Technical SEO and Core Web Vitals",
@@ -67,9 +75,14 @@ export const SERVICES: Service[] = [
       "Next.js",
       "React",
       "Node.js",
+      "Laravel",
       "NestJS",
+      "FastAPI",
+      "Flutter",
       "PostgreSQL",
+      "Supabase",
       "Prisma",
+      "WordPress",
       "AWS",
       "Terraform",
       "Docker",
@@ -87,7 +100,7 @@ export const SERVICES: Service[] = [
       },
       {
         q: "How do we work together across time zones?",
-        a: "I work remotely with clients in the US, UK, Europe and Australia, with regular written updates and overlap hours for calls. You get access to the repository and the board from day one.",
+        a: "I work remotely with clients in the US, Canada, the UK, Sweden, Saudi Arabia and Australia, with regular written updates and overlap hours for calls. You get access to the repository and the board from day one.",
       },
       {
         q: "Do you work through Upwork or directly?",
@@ -234,7 +247,7 @@ export const SERVICES: Service[] = [
     h1: "AI integration for products that need to stay affordable",
     summary: "OpenAI and LangChain features — matching, search, summaries — with the cost per user kept in check.",
     intro:
-      "I add AI features to real products — matching, recommendations, summarisation and search — and keep the bill under control. On one platform I cut LLM spend by 95% without losing output quality.",
+      "I add AI features to real products — matching, recommendations, summarisation, search and content written by AI — and keep the bill under control. On one platform I cut model spend sharply by choosing the model per feature and capping tokens, with output quality held.",
     forYouIf: [
       "You want AI features in an existing product, not a demo that breaks in production.",
       "Your OpenAI bill is growing faster than your users.",
@@ -255,19 +268,23 @@ export const SERVICES: Service[] = [
         body: "Model selection, token limits and per-feature cost tracking so every AI feature has a known price per user.",
       },
       {
+        title: "AI content you can publish",
+        body: "Pages and product descriptions generated from your own data one section at a time, each section checked and corrected before it is saved.",
+      },
+      {
         title: "Automation pipelines",
         body: "Scheduled jobs that summarise conversations, classify content and generate reports from your data.",
       },
     ],
-    stack: ["OpenAI", "LangChain", "Pinecone", "Embeddings", "RAG", "NestJS", "Python", "PostgreSQL"],
-    work: ["wesion-ai-matching", "helpicon-marketplace"],
+    stack: ["OpenAI", "LangChain", "Pinecone", "Embeddings", "RAG", "AI agents", "NestJS", "Python", "PostgreSQL"],
+    work: ["wesion-ai-matching", "insurance-lead-gen-sites", "helpicon-marketplace"],
     faqs: [
       {
         q: "Which AI models do you work with?",
         a: "Mostly OpenAI's GPT models through the API, orchestrated with LangChain, and vector databases such as Pinecone. I pick the cheapest model that meets the quality bar for each feature.",
       },
       {
-        q: "How did you cut LLM costs by 95%?",
+        q: "How do you keep LLM costs down?",
         a: "By measuring each feature separately, moving tasks that did not need a reasoning model to a smaller one, limiting tokens per use case and tuning temperature — then checking output quality against the old results.",
       },
       {
@@ -310,8 +327,8 @@ export const SERVICES: Service[] = [
         body: "Shopify (REST and GraphQL), NetSuite, UKG, Apparel Magic, Keepa and other APIs reconciled into one model.",
       },
       {
-        title: "Dashboards and reporting",
-        body: "Power BI dashboards for revenue, backlog, inventory and utilisation with automated weekly snapshots.",
+        title: "Reporting views and snapshots",
+        body: "The SQL views and automated weekly and monthly snapshots that Power BI reads for revenue, backlog, inventory and hours.",
       },
     ],
     stack: ["Azure Data Factory", "Azure SQL", "T-SQL", "Snowflake", "Snowpark", "Python", "Power BI", "Databricks"],
@@ -319,7 +336,7 @@ export const SERVICES: Service[] = [
     faqs: [
       {
         q: "Which data platforms do you use?",
-        a: "Azure Data Factory with Azure SQL for most warehouse builds, Snowflake with Snowpark (Python) for large catalogue and enrichment pipelines, and Power BI for reporting.",
+        a: "Azure Data Factory with Azure SQL for most warehouse builds, Snowflake with Snowpark (Python) for large catalogue and enrichment pipelines, and SQL views shaped for Power BI reports.",
       },
       {
         q: "Can you fix numbers that do not match between systems?",
@@ -331,7 +348,7 @@ export const SERVICES: Service[] = [
       },
       {
         q: "Will it be expensive to run?",
-        a: "Cost is part of the design. On one Azure project I cut monitoring costs from about $1,000 a month to $0.10 by removing redundant alert rules.",
+        a: "Cost is part of the design. On one Azure project I caught a failure-alert rule split by every pipeline and activity before it ever billed; split by pipeline only, it costs about $5 a month and still names the pipeline that failed.",
       },
     ],
   },
