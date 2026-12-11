@@ -83,7 +83,7 @@ export const VIDEOS: Video[] = [
     slug: "data-pipelines",
     title: "Data pipelines: three platforms and what went wrong in each",
     description:
-      "Azure Data Factory and Snowflake pipelines in production: schema changes without downtime, incremental loads, a four-hour job split into small procedures, and a 1–3% sales gap tracked down.",
+      "Azure Data Factory and Snowflake pipelines in production: schema changes without downtime, incremental loads, a slow load procedure split into small ones, and a Shopify sales gap tracked down.",
     duration: 917,
     uploadDate: "2026-10-05T09:24:05-07:00",
     service: "data-engineering",

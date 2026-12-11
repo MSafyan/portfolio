@@ -323,7 +323,7 @@ export const SERVICES: Service[] = [
       },
       {
         q: "Can you fix numbers that do not match between systems?",
-        a: "Yes. On one retail project I traced a 1–3% monthly sales gap to gift-card refunds that Shopify's two APIs report differently, and rebuilt the pipeline so the numbers match.",
+        a: "Yes. On one retail project I traced a persistent gap between Shopify's reports and the warehouse to how Shopify dates each line of edited and refunded orders, and rebuilt the pipeline on GraphQL so the numbers matched to the cent.",
       },
       {
         q: "How long does a data warehouse take?",

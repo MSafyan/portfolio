@@ -4,7 +4,7 @@ export const EXPERIENCE = [
     region: "USA",
     role: "Data engineer",
     period: "Mar 2025 – Jan 2026",
-    summary: "50+ Data Factory pipelines unifying Shopify and Apparel Magic; closed a 1–3% monthly sales gap.",
+    summary: "About 45 Data Factory pipelines unifying Shopify and Apparel Magic; matched Shopify sales to the cent.",
   },
   {
     company: "US mechanical contractor",
