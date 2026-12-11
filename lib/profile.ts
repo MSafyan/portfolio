@@ -1,5 +1,26 @@
 export const EXPERIENCE = [
   {
+    company: "US marketing agency",
+    region: "USA",
+    role: "Full-stack and AI engineer",
+    period: "Sep 2026 – present",
+    summary: "Next.js and Supabase platform that builds client sites and writes their pages with AI; 19 insurance lead-gen sites from one codebase.",
+  },
+  {
+    company: "BrickDistrict",
+    region: "Canada",
+    role: "Full-stack developer",
+    period: "Jul 2026 – present",
+    summary: "FastAPI back end and Flutter scanner app keeping a WooCommerce shop's stock right; custom theme took mobile Lighthouse from 60 to 98.",
+  },
+  {
+    company: "The Gala",
+    region: "Saudi Arabia",
+    role: "Back-end and DevOps engineer",
+    period: "May 2026 – present",
+    summary: "Took over a live events marketplace: Laravel on AWS Elastic Beanstalk, three payment providers, and a closed login bypass.",
+  },
+  {
     company: "Pink Chicken",
     region: "USA",
     role: "Data engineer",
