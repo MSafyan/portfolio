@@ -26,7 +26,26 @@ export type CaseStudy = {
   stack: string[];
   shots: Shot[];
   /** The hard problems, in the order they came up: what went wrong and what fixed it. */
-  hardParts?: { title: string; body: string; figure?: Shot }[];
+  hardParts?: { title: string; body: string; figure?: Shot; /** Blog slug that goes deeper. */ post?: string }[];
+  /*
+   * Story layout (optional). When `steps` is set, the page reads as a story for a buyer:
+   * in short → situation → steps → results → hard parts → how it continued → is this you.
+   * Case studies without it keep the original problem / what I built layout.
+   */
+  /** Two or three sentences: who, what was wrong, what changed. Shown first. */
+  summary?: string;
+  /** Who did the work, e.g. "Two developers, plus the agency's Power BI developer". */
+  team?: string;
+  /** The situation in business terms, one paragraph per entry. Replaces `challenge` when set. */
+  situation?: string[];
+  /** What was done, in order. `result` is what that step changed. */
+  steps?: { when: string; title: string; body: string; result?: string; post?: string }[];
+  /** Before/after numbers with what each meant to the client. */
+  results?: { value: string; label: string; meaning: string }[];
+  /** How the engagement continued or ended. */
+  continued?: string;
+  /** One line on who should get in touch about similar work. */
+  fit?: string;
   charts?: Chart[];
   /** Walkthrough video and the second its section starts. */
   video?: { id: string; start: number };

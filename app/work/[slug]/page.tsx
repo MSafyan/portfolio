@@ -11,7 +11,7 @@ import { Arrow, BAND, Container, Tag } from "@/components/ui";
 import { YouTube } from "@/components/YouTube";
 import { breadcrumbs, caseStudyNode, graph, videoNode } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
-import { postsFor } from "@/lib/blog";
+import { postsFor, publishedPosts } from "@/lib/blog";
 import { getService } from "@/lib/services";
 import { midSentence } from "@/lib/text";
 import { fmt, getVideo } from "@/lib/videos";
@@ -48,6 +48,10 @@ export default async function CaseStudyPage({ params }: Props) {
   const portrait = study.shots.every((s) => s.height > s.width);
   const video = study.video && getVideo(study.video.id);
   const posts = postsFor({ caseStudy: study.slug });
+  const live = publishedPosts();
+  const postLink = (slug?: string) => (slug ? live.find((p) => p.slug === slug) : undefined);
+  const story = !!study.steps;
+  const H2 = "mt-14 font-serif text-3xl font-medium tracking-tight";
 
   return (
     <>
@@ -83,18 +87,81 @@ export default async function CaseStudyPage({ params }: Props) {
 
       <Container className="mt-16 grid gap-14 lg:grid-cols-[1fr_18rem]">
         <article className="max-w-2xl">
-          <h2 className="font-serif text-3xl font-medium tracking-tight">The problem</h2>
-          <p className="mt-4 text-lg leading-relaxed text-muted">{study.challenge}</p>
+          {story ? (
+            <>
+              {study.summary && (
+                <div className="rounded-3xl border border-line bg-surface p-6">
+                  <h2 className="text-sm font-semibold tracking-wide text-accent uppercase">In short</h2>
+                  <p className="mt-2 text-lg leading-relaxed">{study.summary}</p>
+                </div>
+              )}
 
-          <h2 className="mt-14 font-serif text-3xl font-medium tracking-tight">What I built</h2>
-          <ol className="mt-6 space-y-5">
-            {study.approach.map((step, i) => (
-              <li key={step} className="flex gap-4 text-lg leading-relaxed">
-                <span className="mt-0.5 font-serif text-accent tabular-nums">{String(i + 1).padStart(2, "0")}</span>
-                <span>{step}</span>
-              </li>
-            ))}
-          </ol>
+              <h2 className={study.summary ? H2 : "font-serif text-3xl font-medium tracking-tight"}>The situation</h2>
+              <div className="mt-4 space-y-4 text-lg leading-relaxed text-muted">
+                {(study.situation ?? [study.challenge]).map((para) => (
+                  <p key={para}>{para}</p>
+                ))}
+              </div>
+
+              <h2 className={H2}>What we did, step by step</h2>
+              <ol className="mt-8 space-y-8 border-l border-line pl-6">
+                {study.steps!.map((step) => {
+                  const post = postLink(step.post);
+                  return (
+                    <li key={step.title} className="relative">
+                      <span className="absolute top-2 -left-[1.95rem] size-3 rounded-full border-2 border-accent bg-bg" aria-hidden />
+                      <p className="text-sm font-semibold text-accent tabular-nums">{step.when}</p>
+                      <h3 className="mt-1 text-xl font-semibold">{step.title}</h3>
+                      <p className="mt-2 leading-relaxed text-muted">{step.body}</p>
+                      {step.result && (
+                        <p className="mt-2 leading-relaxed">
+                          <span className="font-semibold">Result: </span>
+                          {step.result}
+                        </p>
+                      )}
+                      {post && (
+                        <Link href={`/blog/${post.slug}`} className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-accent">
+                          Read the full story: {post.title} <Arrow />
+                        </Link>
+                      )}
+                    </li>
+                  );
+                })}
+              </ol>
+
+              {study.results && (
+                <>
+                  <h2 className={H2}>Results</h2>
+                  <dl className="mt-6 divide-y divide-line border-y border-line">
+                    {study.results.map((r) => (
+                      <div key={r.label} className="grid gap-1 py-5 sm:grid-cols-[11rem_1fr] sm:gap-6">
+                        <dt className="font-serif text-2xl font-medium text-accent tabular-nums">{r.value}</dt>
+                        <dd>
+                          <p className="font-semibold">{r.label}</p>
+                          <p className="mt-1 leading-relaxed text-muted">{r.meaning}</p>
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </>
+              )}
+            </>
+          ) : (
+            <>
+              <h2 className="font-serif text-3xl font-medium tracking-tight">The problem</h2>
+              <p className="mt-4 text-lg leading-relaxed text-muted">{study.challenge}</p>
+
+              <h2 className={H2}>What I built</h2>
+              <ol className="mt-6 space-y-5">
+                {study.approach.map((step, i) => (
+                  <li key={step} className="flex gap-4 text-lg leading-relaxed">
+                    <span className="mt-0.5 font-serif text-accent tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                    <span>{step}</span>
+                  </li>
+                ))}
+              </ol>
+            </>
+          )}
 
           {study.hardParts && (
             <>
@@ -104,6 +171,11 @@ export default async function CaseStudyPage({ params }: Props) {
                   <div key={h.title} className="rounded-2xl border-l-2 border-accent bg-surface py-4 pr-5 pl-5">
                     <h3 className="text-lg font-semibold">{h.title}</h3>
                     <p className="mt-2 leading-relaxed text-muted">{h.body}</p>
+                    {postLink(h.post) && (
+                      <Link href={`/blog/${h.post}`} className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-accent">
+                        How we solved it, in detail <Arrow />
+                      </Link>
+                    )}
                     {h.figure && (
                       <a href={h.figure.src} target="_blank" rel="noopener" className="mt-4 block">
                         <Image
@@ -120,6 +192,23 @@ export default async function CaseStudyPage({ params }: Props) {
                 ))}
               </div>
             </>
+          )}
+
+          {study.continued && (
+            <>
+              <h2 className={H2}>How it continued</h2>
+              <p className="mt-4 text-lg leading-relaxed text-muted">{study.continued}</p>
+            </>
+          )}
+
+          {study.fit && (
+            <div className="mt-14 rounded-3xl border border-accent/40 bg-surface p-6">
+              <h2 className="text-xl font-semibold">Is this you?</h2>
+              <p className="mt-2 leading-relaxed text-muted">{study.fit}</p>
+              <Link href="/contact" className="mt-3 inline-flex items-center gap-1 font-semibold text-accent">
+                Tell me about your project <Arrow />
+              </Link>
+            </div>
           )}
 
           {video && (
@@ -173,6 +262,12 @@ export default async function CaseStudyPage({ params }: Props) {
               <dt className="text-muted">Role</dt>
               <dd className="mt-1 font-semibold">{study.role}</dd>
             </div>
+            {study.team && (
+              <div>
+                <dt className="text-muted">Team</dt>
+                <dd className="mt-1 font-semibold">{study.team}</dd>
+              </div>
+            )}
             <div>
               <dt className="text-muted">Where and when</dt>
               <dd className="mt-1 font-semibold">
