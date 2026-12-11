@@ -1,26 +1,28 @@
 ---
 title: "Why Shopify Sales Don't Match Your Warehouse"
 seo_title: "Shopify Sales Don't Match Your Warehouse? Gift Card Refunds"
-seo_description: "Shopify sales 1–3% off in your warehouse? Gift cards given as refunds, then spent, get counted twice. Rebuild sales from GraphQL sales agreements to match."
+seo_description: "Shopify sales off in your warehouse? Gift cards, edited orders and refunds paid onto gift cards each move the numbers. Rebuild from GraphQL sales agreements."
 slug: shopify-sales-dont-match-warehouse
 target_query: "shopify sales don't match data warehouse gift card refunds"
 service: data-engineering
 case_study: pink-chicken-retail-data
 status: published
 published: 2026-11-17
+updated: 2026-12-12
 ---
 
 > **Short answer**
 > - Shopify's reports don't count a gift card as a sale when it is sold. They count it when the customer spends it.
-> - If a refund is paid onto a gift card and the customer then spends that card, a warehouse built on the REST Orders API can count the same money twice. For one brand this left monthly sales 1–3% off.
+> - If a refund is paid onto a gift card and the customer then spends that card, a warehouse built on the REST Orders API can count the same money twice. For one brand it was rare, but it threw the returns off.
+> - Shopify dates each line of an order by when it happened. An item added in an edit, an exchange or a return lands on its own day, not the order's.
 > - Shopify's GraphQL API keeps a "sales agreement" for every order, edit and refund. Each line is labelled as a product, a gift card, shipping or an adjustment.
 > - Rebuild your sales table from those agreements, leave gift card lines out of sales, and date each line by when it happened. Then the numbers match.
 
-**In this post:** [the usual causes](#why-dont-shopify-sales-match-the-data-warehouse) · [the gift card double count](#how-gift-card-refunds-get-counted-twice) · [why REST hides it](#why-the-shopify-rest-api-couldnt-explain-the-gap) · [the GraphQL query](#how-to-get-shopify-sales-agreements-with-graphql) · [the SQL](#how-to-calculate-net-sales-that-match-shopify) · [checking it](#how-to-check-your-warehouse-against-shopify-order-by-order)
+**In this post:** [the usual causes](#why-dont-shopify-sales-match-the-data-warehouse) · [split dates](#why-the-same-order-lands-on-different-days) · [the gift card double count](#how-gift-card-refunds-get-counted-twice) · [why REST hides it](#why-the-shopify-rest-api-couldnt-explain-the-gap) · [the GraphQL query](#how-to-get-shopify-sales-agreements-with-graphql) · [the SQL](#how-to-calculate-net-sales-that-match-shopify) · [checking it](#how-to-check-your-warehouse-against-shopify-order-by-order)
 
-Your Shopify dashboard says one number for last month's sales. Your data warehouse, or the Power BI report built on it, says a slightly smaller one. Nothing is missing. Every order is there. But the totals are 1–3% apart, every month.
+Your Shopify dashboard says one number for last month's sales. Your data warehouse, or the Power BI report built on it, says a slightly smaller one. Nothing is missing. Every order is there. But the totals never quite agree: a fraction of a percent apart each month, and up to 2% either way on single days.
 
-That was the exact problem at a US children's clothing brand with 10+ shops and an online store. Its monthly sales were in the millions, so 1–3% was real money, and finance could not trust either number. It took four months to find the cause: **gift cards given as refunds and then spent were being counted twice.** This post explains why that happens and how to fix it.
+That was the exact problem at a US children's clothing brand with 10+ shops and an online store. It sold about $12 million a year through Shopify alone, so even a fraction of a percent was real money, and finance could not trust either number. It took four months to find every cause: first gift cards, then **how Shopify dates each line of an edited or returned order**, then **refunds paid onto gift cards that the REST API sometimes missed**. This post explains why each happens and how to fix it.
 
 ## Why don't Shopify sales match the data warehouse?
 
@@ -32,9 +34,15 @@ Start with the usual causes. They explain most of the gap, and you need them out
 - **Time zones.** The API gives times in UTC. Our daily totals only lined up with Shopify's after we moved them to the store's local time. Without that, late-evening orders land on the next day.
 - **Net sales excludes shipping and tax.** Shopify defines net sales as "gross sales - discounts - sales reversals".
 
-At this brand, taking out gift card sales and test orders closed most of the gap. A 1–3% difference was still there.
+At this brand, taking out gift card lines and test orders closed most of the gap: a year of sales went from about 10% off to within half a percent a month. What was left moved from day to day, and two causes were hiding in it.
 
 > **Tip:** Compare one day at a time, not one month. Find the days with the biggest difference and look at those orders first.
+
+## Why the same order lands on different days
+
+The bigger of the two was dating. A warehouse built on the REST Orders API dates every line by the order's `created_at`. Shopify's reports don't. They date each line by when that line happened. If a shop assistant adds an item to an order three days later, or a customer exchanges one item, that line counts on its own day. The order total in REST already includes it, on the original date.
+
+Each day is then a little high or a little low, and over a month the errors mostly cancel. That is why the monthly gap was small and the daily one wasn't. REST has no date for those lines, so no query on the REST tables can fix it.
 
 ## How gift card refunds get counted twice
 
@@ -55,15 +63,13 @@ The REST data we were reading did not reliably tell three cases apart:
 2. a refund paid out onto a gift card,
 3. a gift card used to pay for an order.
 
-So depending on the order, the warehouse either counted the money twice or missed it. Spread over thousands of orders a month, that was the 1–3%.
-
-![Diagram: tracing a 1–3% sales gap through Shopify support and GraphQL order history to gift cards sold, refunded onto cards and spent](/images/work/diagrams/data-reconcile.webp)
+So depending on the order, the warehouse either counted the money twice or missed it. It only happened on a handful of orders a month, and other returns errors pushed the other way, so the two cancelled out in the totals and hid each other. Fixing only one side would have made the returns figure worse, not better.
 
 ## Why the Shopify REST API couldn't explain the gap
 
-The pipeline was built on Shopify's REST Admin API: orders, line items, refunds and transactions. We checked the gap order by order against exports from the Shopify dashboard. Some orders had returns, but the returns did not explain the difference. No pattern showed up.
+The pipeline was built on Shopify's REST Admin API: orders, line items, refunds and transactions. We checked the gap order by order against exports from the Shopify dashboard. Some orders had returns, but the returns did not explain the difference. The one pattern we did see was items added to an order on a later day, and REST had no date for them.
 
-We asked Shopify support and sent them example orders. The first answers were general. Then a Shopify developer suggested we look at the **order change history**. We could not find that in the REST API. It is in the GraphQL Admin API, under each order's `agreements`.
+We asked Shopify support and sent them example orders. The first answers were general. Then Shopify's developer support pointed us to the **order change history**. We could not find that in the REST API. It is in the GraphQL Admin API, under each order's `agreements`.
 
 Shopify describes a sales agreement as "a contract between a merchant and a customer to do business. Shopify creates a sales agreement whenever an order is placed, edited, or refunded" ([SalesAgreement docs](https://shopify.dev/docs/api/admin-graphql/latest/interfaces/SalesAgreement)). Each agreement has:
 
@@ -158,7 +164,7 @@ Don't trust the fix until you have checked it. We used three checks:
 2. **Order by order.** For one month, compare gross sales, discounts, returns and net items sold for each order between a Shopify export and the warehouse. Save each run, so you can see whether a change helped.
 3. **Returns on their own.** Returns are where gift card refunds hide. While we moved returns onto agreements data, the number of orders whose returns didn't match fell from about 170 to about 20, out of roughly 8,400 orders checked.
 
-Once gift card lines were classified this way, the monthly totals matched Shopify's reports.
+With every line dated by its agreement, returns taken from the return lines and gift card lines kept at zero, gross sales, discounts, returns and units matched Shopify to the cent for every month we checked. Keep checking after that: two months later a column dropped out of the pipeline's mapping and a month's orders lost their type. The client spotted it before we did.
 
 ## Need your Shopify numbers to match?
 
