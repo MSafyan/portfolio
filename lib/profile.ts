@@ -3,7 +3,7 @@ export const EXPERIENCE = [
     company: "Pink Chicken",
     region: "USA",
     role: "Data engineer",
-    period: "Mar 2025 – Jan 2026",
+    period: "Apr 2025 – Jan 2026",
     summary: "About 45 Data Factory pipelines unifying Shopify and Apparel Magic; matched Shopify sales to the cent.",
   },
   {
@@ -25,7 +25,7 @@ export const EXPERIENCE = [
     region: "UK",
     role: "Full-stack and AI engineer",
     period: "Apr 2023 – Aug 2026",
-    summary: "NestJS back end and 11 AI services on OpenAI and Pinecone; 95% lower LLM spend.",
+    summary: "NestJS back end and 11 AI services on OpenAI and Pinecone; model spend cut by choosing the model per feature.",
   },
   {
     company: "CVR Sports Analytics",
