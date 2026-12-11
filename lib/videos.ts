@@ -1,5 +1,5 @@
 // Walkthrough videos (unlisted on YouTube, linked from Upwork proposals).
-// Source: ~/dev/_me/upwork/knowledge-base/videos/ (registry + transcripts).
+// Source: ~/dev/_me/acquisition/upwork/knowledge-base/videos/ (registry + transcripts).
 export type Chapter = { t: number; label: string };
 
 export type Video = {
