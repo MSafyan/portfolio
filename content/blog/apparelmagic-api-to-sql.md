@@ -8,6 +8,7 @@ service: data-engineering
 case_study: pink-chicken-retail-data
 status: published
 published: 2026-12-04
+updated: 2026-12-12
 ---
 
 > **Short answer**
@@ -107,7 +108,7 @@ Two things make a time filter alone risky:
 - ApparelMagic warns that "it may take a few moments for newly created or updated records to appear in API responses". If your next filter starts exactly where the last one stopped, a record saved in those moments can be missed. Start each load a little earlier than the last one ended. Loading a row twice is harmless if you upsert on its ID.
 - A deleted record never shows up in a "changed since" filter.
 
-So on top of the daily loads, we ran a **weekly full sync** every Saturday as a safety net: at first for invoices, orders and products, later for products only.
+So on top of the daily loads, we ran a **weekly full sync** at the weekend as a safety net: at first for invoices, orders and products, later for products only. The order and invoice ones caused their own trouble. Each emptied its table and then reloaded it through a data flow, and when the data flow ran out of memory, Saturday's reports showed half the data. If you run a full sync, load into a staging table and swap it in, so a failed run leaves yesterday's data in place.
 
 ## ApparelMagic data types and dates in SQL
 
@@ -129,7 +130,7 @@ Getting the data in is half the job. These rules decided whether the reports wer
 - **Freight is not sales.** An invoice `amount` includes freight. Gross sales is `amount - amount_freight`.
 - **Leave out invoices to yourself.** Wholesale reports excluded invoices billed to the brand's own customer account, which are internal transfers. They were also limited to the wholesale division by `division_id`.
 - **Date sales by the invoice date, not the date a record last changed.** Any later edit moves the change date, so an old order jumps into this month's sales.
-- **Choose which warehouses count as stock.** Stock comes from the SKU-per-warehouse data (`qty_avail_alloc`). We counted the main warehouse, the e-commerce warehouse and one marketplace warehouse, and left the virtual one out. If the same online stock also appears in Shopify, decide which system owns it, or it gets counted twice.
+- **Choose which warehouses count as stock.** Stock comes from the SKU-per-warehouse data. We counted the main warehouse, the e-commerce warehouse and one marketplace warehouse, and left the virtual one out. "Available to sell" wasn't one field either: for the main warehouse the brand used allocated stock (`qty_avail_alloc`), and for the e-commerce warehouse "Qty Avail Now", which the API doesn't return, so we calculated it as stock on hand minus open sales (`qty_inventory - qty_open_sales`). If the same online stock also appears in Shopify, decide which system owns it, or it gets counted twice.
 - **Guard reference tables.** Stock views joined to the warehouse list. If that small table is ever missing its main row, all stock quietly disappears from the reports. A check before each refresh rebuilt it when the main row was missing.
 
 ```sql
