@@ -233,14 +233,6 @@ export const WORK: CaseStudy[] = [
     ],
     hardParts: [
       {
-        title: "One codebase, nineteen brands",
-        body: "Every site has its own domain, colours, offices and content, but they all render from one Next.js template backed by Supabase. A fix or a new feature lands on all nineteen at once — the only way a small team can keep that many sites current.",
-      },
-      {
-        title: "AI content you can publish without reading every word",
-        body: "Pages are generated one section at a time, and each section is validated and corrected before it is saved. A separate pass repairs broken links and stray markdown in published content, because generated text fails in small, boring ways at scale.",
-      },
-      {
         title: "SEO data in one place",
         body: "Search Console, SE Ranking, BrightLocal, GA4, Bing and Clarity each told part of the story. Pulling them into one pipeline made it possible to see which pages rank on page two and which keywords are worth a new page.",
       },
@@ -269,6 +261,70 @@ export const WORK: CaseStudy[] = [
       "Brought data from six SEO and analytics tools into one dashboard that shows how each site performs in search, and sent 2,342 pages to Bing for indexing.",
       "Shipped it as 128 pull requests across 15 repositories; as of 15 November 27 of 142 tracked keywords rank on page one, including one at #1.",
     ],
+    summary:
+      "A US marketing agency builds lead-generation websites for local insurance agencies. I joined its small development team to work on the platform behind them: one Next.js template that runs 19 sites, AI-written pages that are checked before they are saved, and one view of how every site performs in Google.",
+    team: "Part of the agency's small development team",
+    situation: [
+      "Each insurance agency gets its own site, on its own domain, with its own colours, offices and policies. Building every page by hand did not scale, and the content had to be good enough to publish without someone reading every word.",
+      "Search data was spread across six tools, so nobody could easily see which sites were growing, which pages were close to page one, or which keywords deserved a new page.",
+    ],
+    steps: [
+      {
+        when: "Sep 2026",
+        title: "One template, every site",
+        body: "Every site renders from the same Next.js template backed by Supabase. We redesigned it around getting a quote: quote forms, a tap-to-call bar on mobile, estimate calculators, lead tracking and new site types.",
+        result: "A fix or a new feature reaches all 19 sites at once.",
+      },
+      {
+        when: "Then",
+        title: "AI pages that check themselves",
+        body: "Pages are written one section at a time, and each section is validated and corrected before it is saved. A separate pass repairs broken links and stray formatting in pages that are already published, because generated text fails in small, boring ways at scale.",
+        result: "New sites get publishable pages without hand-writing each one.",
+      },
+      {
+        when: "Then",
+        title: "Location and policy pages from data",
+        body: "Pages for each town and each type of policy are created from data. When one changes, the links between pages are updated, and a removed page gets a redirect instead of a dead link.",
+        result: "Sites cover the areas and policies an agency sells, and removed pages redirect instead of breaking links.",
+      },
+      {
+        when: "Alongside",
+        title: "Keeping the AI services alive, and cheap",
+        body: "The AI services run in containers that start on demand and stop when idle. They were being stopped while still in use, so idle time is now measured from the last request, and a container is never stopped while a job is running.",
+        result: "Long jobs finish, and unused services still shut down after about half an hour.",
+      },
+      {
+        when: "Nov 2026",
+        title: "Search data in one place",
+        body: "Search Console, SE Ranking, BrightLocal, GA4, Bing and Clarity now feed one dashboard per site, and 2,342 pages were sent to Bing for indexing.",
+        result: "Weekly search impressions across the sites went from 533 to 6,271, and 1,233 pages are indexed by Google.",
+      },
+    ],
+    results: [
+      {
+        value: "19",
+        label: "Sites from one codebase",
+        meaning: "One fix or feature updates every client site at once.",
+      },
+      {
+        value: "533 → 6,271",
+        label: "Weekly search impressions",
+        meaning: "About 12x more people saw the sites in Google in one week of November.",
+      },
+      {
+        value: "27 of 142",
+        label: "Tracked keywords on page one",
+        meaning: "Local insurance searches that now show a client's site on the first page, one of them at #1.",
+      },
+      {
+        value: "128",
+        label: "Pull requests across 15 repositories",
+        meaning: "Shipped in small, reviewed changes instead of large risky releases.",
+      },
+    ],
+    continued:
+      "The work is ongoing: new site types keep being added, and the search dashboard shows which pages to write next.",
+    fit: "If you run many similar sites and want one codebase, content you can trust, and search data you can act on, that's the kind of platform I build.",
     stack: ["Next.js", "TypeScript", "Supabase", "Vercel", "Express", "OpenAI", "Search Console API", "IndexNow", "Stripe"],
     shots: [],
   },
