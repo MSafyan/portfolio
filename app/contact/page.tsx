@@ -83,7 +83,7 @@ export default function ContactPage() {
               ))}
             </ul>
             <p className="mt-4 text-sm text-muted">
-              Based in {SITE.locality}, {SITE.countryName} (UTC+5). Working remotely with clients worldwide.
+              Based in {SITE.location}, {SITE.countryName} (UTC+5). Working remotely with clients worldwide.
             </p>
           </div>
         </div>

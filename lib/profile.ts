@@ -80,29 +80,31 @@ export const CERTIFICATIONS = [
     expired: false,
   },
   {
-    name: "HashiCorp Certified: Terraform Associate",
-    issuer: "HashiCorp",
-    url: "https://www.credly.com/badges/41cf43ff-e454-4191-8174-e54ee6856a14/public_url",
-    badge: "/images/certs/terraform.webp",
-    // Credly lists this badge as expired (checked 2026-11-16).
-    expired: true,
-  },
-  {
     name: "Certified Kubernetes Application Developer (CKAD)",
     issuer: "The Linux Foundation",
     url: "https://www.credly.com/badges/bea98d78-b0ee-4171-9e06-146ebde91bbf/public_url",
     badge: "/images/certs/ckad.webp",
     expired: false,
   },
+  {
+    name: "HashiCorp Certified: Terraform Associate",
+    issuer: "HashiCorp",
+    url: "https://www.credly.com/badges/41cf43ff-e454-4191-8174-e54ee6856a14/public_url",
+    badge: "/images/certs/terraform.webp",
+    // Expired August 2026 (Credly). Never shown as current: hidden from the home page and the Person schema.
+    expired: true,
+    held: "2024 – Aug 2026",
+  },
 ] as const;
 
 export const SKILLS = [
-  { group: "Languages", items: ["TypeScript", "JavaScript", "Python", "T-SQL"] },
-  { group: "Front end", items: ["React", "Next.js", "Angular", "TanStack Query", "Tailwind CSS"] },
-  { group: "Back end", items: ["Node.js", "NestJS", "Express", "REST", "GraphQL", "Microservices"] },
-  { group: "Data", items: ["PostgreSQL", "MongoDB", "Azure SQL", "Snowflake", "Redis", "Azure Data Factory", "Power BI"] },
-  { group: "AI", items: ["OpenAI", "LangChain", "Pinecone", "Embeddings", "RAG"] },
-  { group: "Cloud & DevOps", items: ["AWS", "Azure", "Terraform", "Docker", "Kubernetes", "GitHub Actions", "Jenkins"] },
+  { group: "Languages", items: ["TypeScript", "JavaScript", "Python", "PHP", "T-SQL"] },
+  { group: "Front end", items: ["React", "Next.js", "Angular", "Flutter", "TanStack Query", "Tailwind CSS"] },
+  { group: "Back end", items: ["Node.js", "NestJS", "Express", "Laravel", "FastAPI", "REST", "GraphQL", "Microservices"] },
+  { group: "Data", items: ["PostgreSQL", "MySQL", "MongoDB", "Azure SQL", "Snowflake", "DynamoDB", "Supabase", "Redis", "Azure Data Factory", "Power BI"] },
+  { group: "AI", items: ["OpenAI", "LangChain", "Pinecone", "Embeddings", "RAG", "AI agents"] },
+  { group: "Cloud & DevOps", items: ["AWS", "Azure", "Vercel", "Terraform", "Docker", "Kubernetes", "GitHub Actions", "Jenkins"] },
+  { group: "Commerce & payments", items: ["Shopify", "WooCommerce", "WordPress", "Stripe", "Swish", "Tabby", "Tamara", "MyFatoorah"] },
 ] as const;
 
 // Real client reviews, quoted from Upwork and Fiverr (… marks a cut). No photos:

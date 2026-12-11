@@ -7,6 +7,9 @@ export const SITE = {
   jobTitle: "Full-Stack, AI & Data Engineer",
   tagline: "Full-stack, AI and data engineer for SaaS teams",
   email: "msafyan080@gmail.com",
+  /** Shown on the page; works from both cities. */
+  location: "Lahore / Gujranwala",
+  /** Schema.org addressLocality takes one city. */
   locality: "Gujranwala",
   country: "PK",
   countryName: "Pakistan",

@@ -36,7 +36,7 @@ export default function AboutPage() {
         crumbs={CRUMBS}
         eyebrow="About"
         title="Engineer first, with the whole system in view"
-        intro={`I'm ${SITE.name}, a ${midSentence(SITE.jobTitle)} based in ${SITE.locality}, ${SITE.countryName}. For over five years I have owned products end to end for clients in the US, UK, Canada, Sweden, Saudi Arabia and Australia — from the interface and the API to the data warehouse and the cloud underneath.`}
+        intro={`I'm ${SITE.name}, a ${midSentence(SITE.jobTitle)} based in ${SITE.location}, ${SITE.countryName}. For over five years I have owned products end to end for clients in the US, UK, Canada, Sweden, Saudi Arabia and Australia — from the interface and the API to the data warehouse and the cloud underneath.`}
       />
 
       <Container className="mt-16 grid gap-14 lg:grid-cols-[18rem_1fr]">
@@ -63,7 +63,7 @@ export default function AboutPage() {
           </p>
           <p className="text-muted">
             BS Software Engineering, COMSATS University Islamabad. I work in English, with overlap hours for teams in
-            Europe, the US and Australia.
+            Europe, the Middle East, North America and Australia.
           </p>
         </div>
       </Container>
@@ -110,7 +110,9 @@ export default function AboutPage() {
                   <p className="mt-5 text-sm text-muted">{c.issuer}</p>
                   <p className="mt-2 font-serif text-xl leading-snug font-medium">{c.name}</p>
                   {c.expired && (
-                    <p className="mt-2 rounded-full bg-line px-2.5 py-0.5 text-xs font-semibold text-muted">Expired</p>
+                    <p className="mt-2 rounded-full bg-line px-2.5 py-0.5 text-xs font-semibold text-muted">
+                      Expired{"held" in c ? ` · held ${c.held}` : ""}
+                    </p>
                   )}
                   <p className="mt-auto pt-4 text-sm font-semibold text-accent">Verify on Credly ↗</p>
                 </a>

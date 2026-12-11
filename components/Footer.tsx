@@ -17,7 +17,7 @@ export function Footer() {
         <div>
           <p className="font-serif text-xl font-medium">{SITE.name}</p>
           <p className="mt-3 text-sm leading-relaxed text-muted">
-            {SITE.jobTitle}. Based in {SITE.locality}, {SITE.countryName}, working with teams worldwide.
+            {SITE.jobTitle}. Based in {SITE.location}, {SITE.countryName}, working with teams worldwide.
           </p>
           <a href={`mailto:${SITE.email}`} className="mt-4 inline-block text-sm font-medium underline decoration-line underline-offset-4 hover:decoration-accent">
             {SITE.email}
