@@ -501,15 +501,8 @@ export const WORK: CaseStudy[] = [
     ],
     hardParts: [
       {
-        title: "The sales gap that took four months",
-        body: "Gift cards and test orders explained the first, larger gap between Shopify's reports and the warehouse. What was left was small each month but up to 2% on single days: Shopify dates each line of an edited, exchanged or refunded order on its own day, and refunds paid onto gift cards didn't always show in the REST API. Only GraphQL's order-change history records both. Rebuilt on it, sales matched Shopify to the cent.",
-      },
-      {
-        title: "A procedure that ran past two hours",
-        body: "One procedure loaded products, sales, refunds, tags, vendors and pricing at once. It slowed down with every table added, until one run was still going after more than two hours. We split it into small procedures over a shared base table, each logging which step it reached, and it runs in about 30 minutes.",
-      },
-      {
         title: "Columns you can't index",
+        post: "nvarchar-max-azure-data-factory",
         body: "Data Factory stores all text in a column type SQL Server can't index, so searches were slow. Each column was resized to the longest value it really holds, and product tags — up to 40 per product, in two formats — moved into their own table so they can be searched quickly.",
         figure: {
           src: "/images/work/diagrams/data-tags.webp",
@@ -545,6 +538,79 @@ export const WORK: CaseStudy[] = [
       "Added daily updates, a daily stock snapshot for trends, and stock valued three ways: at cost for finance, at retail price for online, and at wholesale price.",
     ],
     stack: ["Azure Data Factory", "Azure SQL", "Shopify GraphQL", "Apparel Magic", "Python", "T-SQL", "Power BI"],
+    summary:
+      "A children's clothing brand selling about $12 million a year through Shopify had sales and stock spread across Shopify and a wholesale system that never agreed. We built one Azure database fed by about 45 pipelines, and spent four months making its sales figures match Shopify's own reports to the cent.",
+    team: "Two developers (subcontracted through a US agency), plus the agency's Power BI developer",
+    situation: [
+      "The brand sells through 10 shops and its online store on Shopify, and to other retailers through Apparel Magic, a wholesale and warehouse system. Sales, returns and stock lived in both, and the two disagreed.",
+      "The agency's Power BI developer needed one database to build reports on, and the numbers in it had to match what the owners already saw in Shopify. If the warehouse said one thing and Shopify another, nobody would trust either report.",
+    ],
+    steps: [
+      {
+        when: "Apr – May 2025",
+        title: "Every order, not just the open ones",
+        body: "We set up Azure Data Factory pipelines for Shopify and Apparel Magic. The first Shopify load looked fine until the totals were checked: the API returns only open orders unless told otherwise, about 11,000 of roughly 370,000. We re-copied everything.",
+        result: "A full year of gross sales came within 0.02% of Shopify's own report.",
+      },
+      {
+        when: "Jun – Jul 2025",
+        title: "One view of stock, every day",
+        body: "A daily snapshot records the stock in every shop and warehouse, valued at cost, retail and wholesale price. Stock already on its way to a shop turned out to be available only in Shopify's GraphQL API, so we moved the inventory pipeline to it without breaking the existing columns.",
+        result: "Stock history by location for trends, and incoming stock in the reports.",
+        post: "shopify-inventory-api-incoming",
+      },
+      {
+        when: "Aug 2025",
+        title: "A nightly refresh that kept getting slower",
+        body: "One stored procedure built the main reporting table. Every new request added a table to it, until a run was still going after more than two hours. We split it into small steps over a shared base table, each logging when it finishes, and moved product tags into their own indexed table.",
+        result: "The refresh came back to about 30 minutes, and a slow step now shows up in the log by name.",
+        post: "shopify-to-azure-sql-data-factory",
+      },
+      {
+        when: "Sep – Oct 2025",
+        title: "Sales that match Shopify to the cent",
+        body: "The last gap was small each month but up to 2% on single days. Shopify dates each line of an edited, exchanged or refunded order on its own day, and some refunds paid onto gift cards never appeared in the REST API. Only GraphQL's order history records both, so we rebuilt the sales tables on it.",
+        result: "Gross sales, discounts, returns and units matched Shopify for every month checked.",
+        post: "shopify-sales-dont-match-warehouse",
+      },
+      {
+        when: "Nov – Dec 2025",
+        title: "Alerts that don't cost more than the pipelines",
+        body: "Some failures were quiet: a load could succeed with no data. We added a failure email and a daily check that the stock snapshot actually arrived. The first alert rule, split by every pipeline and activity, would have been about 290,000 monitored series at $0.10 each; Azure showed the estimate on the form before it was saved.",
+        result: "The rule was cut to one split by pipeline, about $5 a month, before it ever billed.",
+        post: "azure-data-factory-pricing",
+      },
+      {
+        when: "Jan 2026",
+        title: "Handover",
+        body: "Passwords and keys moved into Azure Key Vault, and the pipelines, procedures and known quirks were handed over to the agency's incoming team.",
+      },
+    ],
+    results: [
+      {
+        value: "To the cent",
+        label: "Sales match Shopify's own reports",
+        meaning: "Gross sales, discounts, returns and units agree month by month, so the reports can be used without checking them against Shopify first.",
+      },
+      {
+        value: "10 + online",
+        label: "Shops and the online store in one place",
+        meaning: "Retail, online and wholesale sales and stock sit in one database, with a daily stock history for trends.",
+      },
+      {
+        value: "2 h+ → ~30 min",
+        label: "Nightly refresh",
+        meaning: "Split into logged steps, so a slow or failed step is visible instead of the whole job just running long.",
+      },
+      {
+        value: "$29K → $5",
+        label: "Monthly failure-alert estimate",
+        meaning: "Every pipeline failure emails the team, at a cost of about $5 a month instead of a five-figure estimate.",
+      },
+    ],
+    continued:
+      "We worked on it from April 2025 to January 2026. Once returns and net sales matched Shopify in October, the agency reported the client was very happy with the numbers, and the work moved on to wholesale reporting and alerts before the handover.",
+    fit: "If your Shopify or ERP numbers don't match your reports, or a pipeline says it succeeded and the data isn't there, that's the kind of problem I like to work on.",
     shots: [
       {
         src: "/images/work/pinkchicken1.webp",
