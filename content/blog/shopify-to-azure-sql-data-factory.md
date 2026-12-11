@@ -8,13 +8,14 @@ service: data-engineering
 case_study: pink-chicken-retail-data
 status: published
 published: 2026-12-08
+updated: 2026-12-12
 ---
 
 > **Short answer**
 > - Azure Data Factory can load Shopify into Azure SQL without a paid connector: a REST copy that follows Shopify's `Link` headers, one request every 0.5 seconds, and a watermark table so each night loads only what changed.
 > - Shopify's REST API doesn't return everything. Incoming stock comes only from GraphQL, and so does the order-change history that explains gift-card refunds.
 > - Data Factory creates text columns as `nvarchar(max)`, which you can't index. Resize them to the lengths you measure, and give product tags their own table.
-> - Split long load procedures into logged steps (ours went from 4 hours to about 30 minutes), and alert on one thing: failed runs. That took monitoring from about $1,000 a month to $0.10.
+> - Split long load procedures into logged steps (ours went from over two hours to about 30 minutes). Alert on failed runs, but watch the alert's own price: our first rule was estimated at about $29,000 a month before we cut it to about $5.
 
 I built this pipeline for a US children's clothing brand that sells through 10+ shops, online and wholesale. Shopify ran the shops and the website. Apparel Magic ran the warehouse. Neither system agreed with the other, and the team was putting reports together by hand. This post covers the Shopify half (the warehouse half is in [ApparelMagic API to SQL](/blog/apparelmagic-api-to-sql)): how the data gets into Azure SQL, where the REST API falls short, and what I would set up the same way again.
 
@@ -24,7 +25,7 @@ There are four layers, and each one does one job:
 
 1. **Extract.** Data Factory copy activities call the Shopify Admin API and write the raw JSON to Blob storage. Keeping the raw response means you can reload a table without calling Shopify again.
 2. **Flatten.** Data flows turn the nested JSON (orders, line items, refunds, fulfillments, transactions) into flat base tables in Azure SQL. Shopify tables and Apparel Magic tables sit side by side, each with its own prefix.
-3. **Model.** Stored procedures build the reporting tables from the base tables, including rules that stop online stock being counted twice across the two systems.
+3. **Model.** Stored procedures build the reporting tables from the base tables, including rules for which warehouses and shop locations count as stock in each system.
 4. **Report.** Views feed Power BI, including stock valued at cost, retail and wholesale price for each location.
 
 A parent pipeline runs a `ForEach` over the list of tables and then refreshes the views. Each table has its own child pipeline, so you can rerun one endpoint on its own.
@@ -84,7 +85,7 @@ In Data Factory this is a Lookup, then a Switch on the table name that calls the
 
 > **Warning:** Our procedure stamps the time it runs, which is after the copy finishes. A record changed in Shopify while the copy was running could fall between the two. The safer version sets a variable to `utcnow()` before the copy starts and passes that to the procedure. Re-reading a few minutes of orders costs nothing; missing one costs a reconciliation.
 
-Weekly full-sync pipelines sit next to the incremental ones. They catch anything an incremental window missed.
+Weekly full-sync pipelines sit next to the incremental ones. They catch anything an incremental window missed. Keep them simple: on the Apparel Magic side we had to switch the order and invoice full syncs off, because a truncate followed by a data flow that ran out of memory left Saturday's data half-loaded.
 
 ## REST vs GraphQL: what Shopify's REST API doesn't return
 
@@ -106,9 +107,9 @@ query getInventoryLevels($locationId: ID!, $first: Int!, $after: String) {
 }
 ```
 
-GraphQL pages with a cursor in the response body, not in a header, so the REST pagination switch doesn't help here. The inventory pipeline gets every location first, then runs a child pipeline per location. That child pipeline is an `Until` loop: post the query, save the response to storage, read `hasNextPage` and `endCursor`, and repeat. A data flow then truncates the inventory table and reloads it from the GraphQL quantities, and the staged files are deleted at the end.
+GraphQL pages with a cursor in the response body, not in a header, so the REST pagination switch doesn't help here. The inventory pipeline gets every location first, then runs a child pipeline per location. That child pipeline is an `Until` loop: post the query, save the response to storage, read `hasNextPage` and `endCursor`, and repeat. A data flow then truncates the inventory table and reloads it from the GraphQL quantities, and the staged files are deleted at the end. Check that the delete really happened: one week our per-file delete reported success, left several thousand old files behind, and the next load read them again as duplicate stock. Clearing the whole folder is safer than deleting file by file.
 
-**Order changes and gift cards.** Monthly sales in the warehouse were 1–3% off Shopify's own reports. The cause was gift cards issued as refunds and then spent, and the only record of it was the order-change history, which REST doesn't expose. That story has [its own post](/blog/shopify-sales-dont-match-warehouse), so here is the lesson for the pipeline: if your numbers have to match Shopify's reports, plan for GraphQL from day one.
+**Order changes and gift cards.** Monthly sales in the warehouse were close to Shopify's own reports but never exact, and single days were further off. Shopify dates each line of an edited, exchanged or refunded order by when it happened, and refunds paid onto gift cards didn't always appear in REST. The only full record of both is the order-change history, which REST doesn't expose. That story has [its own post](/blog/shopify-sales-dont-match-warehouse), so here is the lesson for the pipeline: if your numbers have to match Shopify's reports, plan for GraphQL from day one.
 
 ## Why do Data Factory's nvarchar(max) columns slow down Shopify reports?
 
@@ -148,11 +149,11 @@ FROM am_products a CROSS APPLY OPENJSON(a.tags) j
 WHERE ISJSON(a.tags) = 1 AND JSON_VALUE(j.value, '$.text') <> '';
 ```
 
-## Splitting a four-hour load procedure
+## Splitting a slow load procedure
 
-One stored procedure built the main reporting table. It loaded products, sales, refunds, tags, vendors and pricing in one go. It started at 30 minutes. Then it took 40 minutes, then an hour. After one more requested change added a table or two, it took four hours.
+One stored procedure built the main reporting table. It loaded products, sales, refunds, tags, vendors and pricing in one go. It started at 30 minutes. Then it took 40 minutes, then an hour. After one more requested change added a table or two, one run was still going after more than two hours.
 
-The fix was to stop doing everything at once. One base table holds the core product and sales rows, and 19 smaller procedures each fill in one or two things: first the Apparel Magic and Shopify base rows, then gift cards and locations, then stock and the remaining details. Each step writes a log row when it finishes:
+The fix was to stop doing everything at once. My partner on the project made the first split, and we kept adding steps to it after that. One base table holds the core product and sales rows, and 19 smaller procedures each fill in one or two things: first the Apparel Magic and Shopify base rows, then gift cards and locations, then stock and the remaining details. Each step writes a log row when it finishes:
 
 ```sql
 INSERT INTO proc_step_log (procedure_name, step_name, message, execution_time_ms, rows_affected, created_at)
@@ -164,9 +165,13 @@ The whole load now runs in about 30 minutes. When it does slow down, the log sho
 
 > **Note:** You can't step through a stored procedure while Data Factory runs it. A log table is the only way to see how far a two-hour run got before it failed.
 
-## Cutting Azure Monitor from $1,000 to $0.10 a month
+## The failure alert Azure priced at $29,000 a month
 
-The factory had a pile of alert rules watching overlapping pipeline metrics. Azure Monitor bills metric alerts per time series monitored, after a small free allowance, so duplicate rules add up. The estimated bill was about $1,000 a month. I replaced them with one alert: `PipelineFailedRuns > 0`. The estimate dropped to $0.10 a month, about $12,000 a year, and the team still hears about every failure. Before adding an alert, ask what you would do differently when it fires. If the answer is "nothing", don't add it.
+When we needed to hear about failed loads before the client did, I set up one Azure Monitor alert on failed activity runs and split it by every pipeline, activity and failure type, so the email would say exactly what broke. Azure bills metric alerts per time series, and that split made one rule into hundreds of thousands of series. The estimate on the rule form was about $29,000 a month.
+
+One series covering the whole factory showed $0.10 a month. The next morning two failure emails arrived and neither said which pipeline had failed, so I split the rule by pipeline name only: about $5 a month. The expensive version never billed. Check the estimate on the alert form before you save it, and split by as few dimensions as you need to act.
+
+A failure alert also can't see a run that succeeds with nothing in it. The stock snapshot came in empty one night and no email went out, so a small daily check now emails the team when today's snapshot has fewer than 10 rows.
 
 ## When is a paid Shopify to Azure SQL connector enough?
 
