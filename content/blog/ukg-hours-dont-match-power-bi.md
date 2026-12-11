@@ -5,9 +5,10 @@ seo_description: "If Power BI hours don't match UKG, reconcile the raw table to 
 slug: ukg-hours-dont-match-power-bi
 target_query: ukg hours don't match power bi report
 service: data-engineering
-case_study: palmetto-data-warehouse
+case_study: mechanical-contractor-data-warehouse
 status: published
 published: 2026-11-27
+updated: 2026-12-12
 ---
 
 > **Short answer**
@@ -25,7 +26,7 @@ Because there are several steps between the timecard and the chart, and each one
 1. UKG produces a time report with one row per employee, day and pay counter (Regular, Overtime, Premium Pay and so on).
 2. The vendor that runs the company's project-management app imports that report into its PostgreSQL database.
 3. Azure Data Factory copies those tables into the Azure SQL warehouse every night.
-4. A SQL view sums the hours per project and department, a weekly procedure snapshots them, and Power BI reads the snapshot.
+4. A SQL view sums the hours per job, department and day, and Power BI joins it to the projects.
 
 I didn't call the UKG API. The data arrived as a report someone else imported. So "the dashboard is wrong" could mean a bad import, a failed copy, a wrong view or a wrong measure. Guessing is slow. Reconciling one step at a time is quick.
 
@@ -69,7 +70,7 @@ The 1,700% figure came from project hours, so we took one project and went down 
 
 First, we ruled out the copy. Both PostgreSQL and Azure SQL had roughly 170,000 raw rows going back to October 2022, the same count on each side. Nothing was lost in transit.
 
-Then we compared job numbers. Projects are stored with padded numbers like `HOU017-03-25`. Many raw UKG rows held the parts without padding: project `17` instead of `017`, month `3` instead of `03`. The view joined them as they were and got `HOU17-3-25`, which doesn't match any project. Those hours stayed in the warehouse but belonged to no project, so the dashboard never counted them. The 80 hours that did match were all from the last week the UKG report covered, which suggests only the newest rows arrived padded.
+Then we compared job numbers. Projects are stored with padded numbers like `HOU017-03-25`. Many raw UKG rows held the parts without padding: project `17` instead of `017`, month `3` instead of `03`. The view joined them as they were and got `HOU17-3-25`, which doesn't match any project. Those hours stayed in the warehouse but belonged to no project, so the dashboard never counted them. The 80 hours that did match were all from the last week the UKG report covered, which suggests only the newest rows arrived padded. The likeliest trigger: about two weeks earlier the app vendor had re-imported the history to add the pay-counter name. That is our reading; the vendor never confirmed it.
 
 On another project the pattern was exact: `SAT3-8-25` existed only in one table and `SAT003-08-25` only in the other, with the same total of about 320 hours in each.
 
@@ -91,7 +92,7 @@ WHERE branch_path = 'HOU'
 
 Then join the rebuilt job numbers to the project table and list the ones that don't match. That list is the size of the problem across every project, not just the one someone noticed.
 
-> **Tip:** Fix formatting where the data comes in, not in every report. Here the import was corrected at the source, and the check afterwards is one query comparing the raw and logged hours for the same job number. If you can't change the import, pad the parts in the view before the join, once.
+> **Tip:** Fix formatting where the data comes in, not in every report. Here the app vendor corrected the import after we sent them the exact fields and examples, and the check afterwards is one query comparing the raw and logged hours for the same job number. If you can't change the import, pad the parts in the view before the join, once.
 
 ## Do Premium Pay hours count twice?
 
@@ -115,7 +116,7 @@ Finance still sees the premium hours. They just aren't added to the hours worked
 
 ## What if timecards change after the import?
 
-After the job numbers and Premium Pay were fixed, a few hours on one day still differed between UKG and the database for two employees. UKG had more hours than the copy. We didn't confirm the cause, but the likeliest one is a timecard edited in UKG after the report was imported. An import that only adds new rows never picks up the change. If you see small, date-specific gaps like this, ask whether the import reloads past pay periods and how far back.
+While checking Premium Pay in early November, one day still differed for two employees: UKG's export showed 19 hours each (9.5 regular plus 9.5 premium), the database 15 and 14.5. Removing Premium Pay doesn't explain that either. We didn't confirm the cause, but the likeliest one is a timecard edited in UKG after the report was imported. An import that only adds new rows never picks up the change. If you see small, date-specific gaps like this, ask whether the import reloads past pay periods and how far back.
 
 ## A checklist for UKG hours in Power BI
 
@@ -132,4 +133,4 @@ Each check is one query, and you run them in order. By the time you reach the DA
 
 ## Work with me
 
-I build and fix Azure data warehouses where hours, projects and money come from different systems and still have to add up. See my [data engineering service](/services/data-engineering) and the [case study for this contractor's warehouse](/work/palmetto-data-warehouse). If your dashboard and UKG disagree, send me both numbers and I'll help you find where the hours go.
+I build and fix Azure data warehouses where hours, projects and money come from different systems and still have to add up. See my [data engineering service](/services/data-engineering) and the [case study for this contractor's warehouse](/work/mechanical-contractor-data-warehouse). If your dashboard and UKG disagree, send me both numbers and I'll help you find where the hours go.
