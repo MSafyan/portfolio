@@ -40,7 +40,7 @@ pnpm typecheck
 | JSON-LD graph (Person, ProfessionalService, Service, FAQPage, Article, BreadcrumbList) | `lib/schema.ts` |
 | Share-image design | `lib/og.tsx` + `opengraph-image.tsx` per route |
 | Sitemap / robots | `app/sitemap.ts`, `app/robots.ts` |
-| Source material (résumé, project notes) — not served | `safyanprofile/` |
+| Source material (résumé, project notes, proof points, blog research) — private, outside this public repo | `~/dev/_me/portfolio/source/` |
 
 ## Rules
 
@@ -52,7 +52,7 @@ pnpm typecheck
   in one place.
 - **JSON-LD goes through `<JsonLd>`**, which escapes `<`. Reference the Person and
   business by `@id`; never repeat them. FAQ schema only for FAQs visible on the page.
-- **No invented numbers or reviews.** Every metric comes from `safyanprofile/` or the
+- **No invented numbers or reviews.** Every metric comes from `~/dev/_me/portfolio/source/proof-points.md` or the
   client project's own records. Coverage work stays anonymous ("a US marketing
   agency"); never name its clients.
 - **Images:** `next/image` with real width/height; hero image `priority`, rest lazy.

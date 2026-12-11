@@ -16,7 +16,7 @@ that day's log. Current setup is described in [../refined/seo-and-analytics.md](
 - [ ] GitHub: pin the `portfolio` repo; add LinkedIn under Social accounts.
 - [ ] GitHub README "Recent writing" is static — refresh it as posts release.
 - [ ] Make the six YouTube walkthroughs **public** (unlisted videos are not searchable) and link the
-      matching case study in each description. Registry: `~/dev/_me/upwork/knowledge-base/videos/`.
+      matching case study in each description. Registry: `~/dev/_me/acquisition/upwork/knowledge-base/videos/`.
 - [ ] BrickDistrict backlink: run the bd-theme prompt (portfolio link on `/site-credits/`, GA4
       `designer_portfolio_click`; making the page indexable needs Shawn's OK).
 - [ ] Ask The Gala and CVR for a "built by" credit linking to the site.
@@ -91,4 +91,4 @@ Cold email to large-catalogue WooCommerce stores starts in January; replies land
 - [ ] Tag Manager container `GTM-TL5JJF7X` is empty and unused. Use it only if running ads
       (LinkedIn Insight Tag); then move GA4 into it and drop the separate Google tag.
 - [ ] Renew HashiCorp Terraform Associate (expired on Credly), then set `expired: false` in `lib/profile.ts`.
-- [ ] `safyanprofile/` holds the CV with a phone number in a public repo — move it to `_me/upwork/` or another private place.
+- [x] `safyanprofile/` moved out of the public repo to `~/dev/_me/portfolio/source/` (2026-12-11). Still in git history — see the 2026-12-11 reorg notes.

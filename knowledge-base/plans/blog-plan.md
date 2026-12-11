@@ -180,7 +180,7 @@ not sent automatically for scheduled posts (Bing finds them through the sitemap)
 - URL `/blog/<short-slug>`; title = the target query in natural words, ≤60 chars, through `buildMetadata`.
 - Description 150–160 chars: the answer, not a teaser.
 - First paragraph answers the question; the symptom in the searcher's words, then the cause.
-- Real numbers from `safyanprofile/` or the client's records only — same rule as case studies. A
+- Real numbers from `~/dev/_me/portfolio/source/` or the client's records only — same rule as case studies. A
   "what we measured" box beats every listicle that ranks today.
 - One diagram (the existing `/images/work/diagrams/` are reusable) and real code/queries where they help.
 - Headings that match follow-up questions searchers ask; FAQ schema only for questions shown on the page.
@@ -215,4 +215,4 @@ sitemap and OG patterns as case studies. Cadence: one post every 1–2 weeks.
 - Client names: case studies already name Pink Chicken, Palmetto, Helpicon, The Gala, Wesion and
   BrickDistrict; a blog post goes deeper into their internals. Confirm each client is fine with it,
   or write the post anonymously ("a US children's clothing brand"). Coverage stays anonymous always.
-- Source material: video transcripts, `safyanprofile/projects/`, the client repos.
+- Source material: video transcripts, `~/dev/_me/portfolio/source/projects/`, the client repos.
