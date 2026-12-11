@@ -12,14 +12,14 @@ updated: 2026-12-12
 ---
 
 > **Short answer**
-> - On a retail data factory I worked on, Azure Monitor estimated one pipeline-failure alert rule at about **$29,000 a month**, far more than the whole factory cost. I caught it on the rule form, within minutes, before it billed anything.
+> - On a retail data factory I worked on, Azure Monitor estimated one pipeline-failure alert rule at about **$29,000 a month**, far more than the whole factory cost: split by every pipeline, activity and failure type, the rule watched roughly 290,000 time series. I caught it on the rule form, within minutes, before it billed anything.
 > - Azure Monitor charges **$0.10 per monitored metric time series per month** after 10 free series. Splitting an alert rule across dimensions (pipeline name, activity name, failure type) multiplies the series count silently.
 > - Removing the splits made it **one time series at $0.10 a month**. Splitting by pipeline name only, so the email says which pipeline failed, settled at **about $5 a month**.
 > - For detailed context (which table failed, row counts, or stale data), use a lightweight **freshness check or SQL sync log + Logic App email** instead of per-dimension metric alerts.
 
 Most teams estimating **Azure Data Factory pricing** look at pipeline runs, Data Integration Units (DIUs), and data movement hours—and conclude the factory will cost a few dozen dollars a month. Then the Azure Monitor estimate lands, and one alert rule costs many times more than the ETL work.
 
-That happened on a production data factory for a US children's clothing brand syncing e-commerce and ERP data into Azure SQL. Here is why Azure Data Factory alerts blow up the bill, the exact math behind the meter, and the two-layer monitoring setup that replaced a roughly $29,000-a-month alert estimate with one costing about $5.
+That happened on a production data factory for a US children's clothing brand syncing e-commerce and ERP data into Azure SQL. Here is why Azure Data Factory alerts blow up the bill, the exact math behind the meter, and the two-layer monitoring setup that replaced a roughly $29,000-a-month alert estimate (one rule split into about 290,000 time series at $0.10 each, caught on the rule form before it billed) with one costing about $5.
 
 ## Why is Azure Data Factory monitoring so expensive?
 
@@ -44,7 +44,7 @@ On our factory of about 40 pipelines, each with around ten activities and severa
 
 ## How we cut an ADF alert estimate from $29,000 to about $5 a month
 
-On this retail warehouse the client had found failed loads before we did, so we added a failure email. My first rule watched failed activity runs (`ActivityFailedRuns > 0`) and split them by every pipeline, every activity and every failure type, so the email would say exactly what broke. Each combination became its own monitored series, and the rule form showed the estimate: about $29,000 a month.
+On this retail warehouse the client had found failed loads before we did, so we added a failure email. My first rule watched failed activity runs (`ActivityFailedRuns > 0`) and split them by every pipeline, every activity and every failure type, so the email would say exactly what broke. Each combination became its own monitored series, roughly 290,000 of them at $0.10 each, and the rule form showed the estimate before I saved it: about $29,000 a month. It never billed.
 
 Thirteen minutes later the same rule, with no dimension split, showed one time series:
 
@@ -110,4 +110,4 @@ If your Azure Data Factory bill is higher than expected, check monitoring before
 
 Most data-warehouse bills I audit have one or two quiet multipliers—alert dimensions, oversized SQL tiers, or connectors that could be a clean nightly pipeline. My [data engineering service](/services/data-engineering) covers Azure Data Factory architecture, cost cleanup, and reconciliation against source systems like Shopify and ERP platforms.
 
-You can see the full retail warehouse build in the [retail data warehouse case study](/work/pink-chicken-retail-data), or read how we reconciled [Shopify sales against the warehouse](/blog/shopify-sales-dont-match-warehouse) and [UKG hours against Power BI](/blog/ukg-hours-dont-match-power-bi). If your Azure bill or nightly sync is giving you trouble, [get in touch](/contact) with what you are seeing.
+You can see the full retail warehouse build in the [retail data warehouse case study](/work/pink-chicken-retail-data) and in [Shopify to Azure SQL: a production ADF pipeline](/blog/shopify-to-azure-sql-data-factory), or read how we reconciled [Shopify sales against the warehouse](/blog/shopify-sales-dont-match-warehouse) and [UKG hours against Power BI](/blog/ukg-hours-dont-match-power-bi). If your Azure bill or nightly sync is giving you trouble, [get in touch](/contact) with what you are seeing.

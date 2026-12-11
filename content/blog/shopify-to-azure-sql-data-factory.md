@@ -15,7 +15,7 @@ updated: 2026-12-12
 > - Azure Data Factory can load Shopify into Azure SQL without a paid connector: a REST copy that follows Shopify's `Link` headers, one request every 0.5 seconds, and a watermark table so each night loads only what changed.
 > - Shopify's REST API doesn't return everything. Incoming stock comes only from GraphQL, and so does the order-change history that explains gift-card refunds.
 > - Data Factory creates text columns as `nvarchar(max)`, which you can't index. Resize them to the lengths you measure, and give product tags their own table.
-> - Split long load procedures into logged steps (ours went from over two hours to about 30 minutes). Alert on failed runs, but watch the alert's own price: our first rule was estimated at about $29,000 a month before we cut it to about $5.
+> - Split long load procedures into logged steps (ours went from over two hours to about 30 minutes). Alert on failed runs, but watch the alert's own price: Azure bills about $0.10 per monitored time series, and our first rule, split by every pipeline, activity and failure type, came to roughly 290,000 series. The rule form estimated it at about $29,000 a month before we saved it; we cut it to about $5, and it never billed.
 
 I built this pipeline for a US children's clothing brand that sells through 10+ shops, online and wholesale. Shopify ran the shops and the website. Apparel Magic ran the warehouse. Neither system agreed with the other, and the team was putting reports together by hand. This post covers the Shopify half (the warehouse half is in [ApparelMagic API to SQL](/blog/apparelmagic-api-to-sql)): how the data gets into Azure SQL, where the REST API falls short, and what I would set up the same way again.
 
@@ -91,7 +91,7 @@ Weekly full-sync pipelines sit next to the incremental ones. They catch anything
 
 Shopify now calls its REST Admin API legacy, and the data shows why. Two gaps changed this project.
 
-**Incoming inventory.** The REST `inventory_levels` endpoint returns one quantity per item and location: `available`. Stock on its way to a shop is not in it. That only exists in GraphQL, where an inventory level has named quantities:
+**Incoming inventory.** The REST `inventory_levels` endpoint returns one quantity per item and location: `available`. Stock on its way to a shop is not in it. That only exists in GraphQL, where an inventory level has named quantities (the whole inventory model is in [Shopify inventory API: reading incoming stock](/blog/shopify-inventory-api-incoming)):
 
 ```graphql
 query getInventoryLevels($locationId: ID!, $first: Int!, $after: String) {
@@ -167,9 +167,9 @@ The whole load now runs in about 30 minutes. When it does slow down, the log sho
 
 ## The failure alert Azure priced at $29,000 a month
 
-When we needed to hear about failed loads before the client did, I set up one Azure Monitor alert on failed activity runs and split it by every pipeline, activity and failure type, so the email would say exactly what broke. Azure bills metric alerts per time series, and that split made one rule into hundreds of thousands of series. The estimate on the rule form was about $29,000 a month.
+When we needed to hear about failed loads before the client did, I set up one Azure Monitor alert on failed activity runs and split it by every pipeline, activity and failure type, so the email would say exactly what broke. Azure bills metric alerts at about $0.10 per time series a month, and that split made one rule into roughly 290,000 series. The estimate on the rule form, shown before the rule was saved, was about $29,000 a month.
 
-One series covering the whole factory showed $0.10 a month. The next morning two failure emails arrived and neither said which pipeline had failed, so I split the rule by pipeline name only: about $5 a month. The expensive version never billed. Check the estimate on the alert form before you save it, and split by as few dimensions as you need to act.
+One series covering the whole factory showed $0.10 a month. The next morning two failure emails arrived and neither said which pipeline had failed, so I split the rule by pipeline name only: about $5 a month. The expensive version never billed. Check the estimate on the alert form before you save it, and split by as few dimensions as you need to act. The meter and the cheaper monitoring that replaced most of it are in [Azure Data Factory pricing: why alerts cost more than pipelines](/blog/azure-data-factory-pricing).
 
 A failure alert also can't see a run that succeeds with nothing in it. The stock snapshot came in empty one night and no email went out, so a small daily check now emails the team when today's snapshot has fewer than 10 rows.
 

@@ -170,7 +170,8 @@ own. At 1,000 points a second that holds up; on a smaller plan, run fewer at onc
 
 ## How to load Shopify inventory levels into SQL
 
-The brand's reports ran on Azure SQL, loaded by Azure Data Factory. We built the read as a child
+The brand's reports ran on Azure SQL, loaded by Azure Data Factory (the rest of that pipeline is in
+[Shopify to Azure SQL: a production ADF pipeline](/blog/shopify-to-azure-sql-data-factory)). We built the read as a child
 pipeline per location: an `Until` loop that posts the query, saves the raw response to Blob storage,
 reads `hasNextPage` and `endCursor` from it, and repeats. The first page needs a query without
 `$after`, so the pipeline switches between two query strings. Each call retries twice, 30 seconds

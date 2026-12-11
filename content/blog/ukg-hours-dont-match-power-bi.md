@@ -133,4 +133,4 @@ Each check is one query, and you run them in order. By the time you reach the DA
 
 ## Work with me
 
-I build and fix Azure data warehouses where hours, projects and money come from different systems and still have to add up. See my [data engineering service](/services/data-engineering) and the [case study for this contractor's warehouse](/work/mechanical-contractor-data-warehouse). If your dashboard and UKG disagree, send me both numbers and I'll help you find where the hours go.
+I build and fix Azure data warehouses where hours, projects and money come from different systems and still have to add up. See my [data engineering service](/services/data-engineering) and the [case study for this contractor's warehouse](/work/mechanical-contractor-data-warehouse). The same reconcile-one-step-at-a-time approach found a retailer's Shopify sales gap in [why Shopify sales don't match your warehouse](/blog/shopify-sales-dont-match-warehouse). If your dashboard and UKG disagree, send me both numbers and I'll help you find where the hours go.

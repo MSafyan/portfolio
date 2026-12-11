@@ -149,6 +149,6 @@ GROUP BY CAST(i.date_internal AS date);
 
 ## Want ApparelMagic and Shopify in one warehouse?
 
-This was one part of a [data engineering](/services/data-engineering) project. ApparelMagic and Shopify went into one Azure SQL warehouse, with daily loads, a daily stock snapshot for trends, and stock valued at cost, retail and wholesale prices. The full story is in the case study, [Retail numbers that finally match](/work/pink-chicken-retail-data).
+This was one part of a [data engineering](/services/data-engineering) project. ApparelMagic and Shopify went into one Azure SQL warehouse, with daily loads, a daily stock snapshot for trends, and stock valued at cost, retail and wholesale prices. The Shopify half of the same warehouse is in [Shopify to Azure SQL: a production ADF pipeline](/blog/shopify-to-azure-sql-data-factory), and the full story is in the case study, [Retail numbers that finally match](/work/pink-chicken-retail-data).
 
 If you run ApparelMagic and need its data in Power BI, [get in touch](/contact). Tell me which reports you need, and I'll tell you which endpoints and rules they depend on.
