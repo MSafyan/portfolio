@@ -153,7 +153,7 @@ WHERE ISJSON(a.tags) = 1 AND JSON_VALUE(j.value, '$.text') <> '';
 
 One stored procedure built the main reporting table. It loaded products, sales, refunds, tags, vendors and pricing in one go. It started at 30 minutes. Then it took 40 minutes, then an hour. After one more requested change added a table or two, one run was still going after more than two hours.
 
-The fix was to stop doing everything at once. My partner on the project made the first split, and we kept adding steps to it after that. One base table holds the core product and sales rows, and 19 smaller procedures each fill in one or two things: first the Apparel Magic and Shopify base rows, then gift cards and locations, then stock and the remaining details. Each step writes a log row when it finishes:
+The fix was to stop doing everything at once. We split it into steps, and kept adding steps as new requests came in. One base table holds the core product and sales rows, and 19 smaller procedures each fill in one or two things: first the Apparel Magic and Shopify base rows, then gift cards and locations, then stock and the remaining details. Each step writes a log row when it finishes:
 
 ```sql
 INSERT INTO proc_step_log (procedure_name, step_name, message, execution_time_ms, rows_affected, created_at)
