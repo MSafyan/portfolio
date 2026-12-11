@@ -102,7 +102,7 @@ export const WORK: CaseStudy[] = [
       "A custom WordPress theme, structured data and catalogue automation for a WooCommerce LEGO store: Lighthouse 60 to 98 and weekly impressions 137 to 16,931.",
     service: "full-stack-development",
     role: "Full-stack developer and technical SEO",
-    region: "Remote",
+    region: "Canada",
     published: "2026-11-16",
     period: "2026 – present",
     metrics: [
@@ -117,7 +117,7 @@ export const WORK: CaseStudy[] = [
       "Gave Google richer product details (brand, barcode, price, return policy), wrote search titles that say whether a set is retired, and kept near-empty category pages out of Google's index.",
       "Wrote a real description for all 402 products, generated from LEGO's own set text, and published 21 buying guides that now earn most of the store's search impressions.",
       "Set up Google and Bing webmaster tools, sales tracking in Google Analytics, a Google Shopping feed, and redirects so every old link still works.",
-      "Built the catalogue back end in Python on AWS: it pulls each set's retirement date, checks the site's health every day, and saves a product in 1.9 s instead of about 34 s.",
+      "Built the catalogue back end in Python on AWS: it pulls each set's retirement date, checks the site's health every day, and saves a product in 1.9 s instead of about 34 s. Moving it off Lightsail to EC2, with a quick smoke test instead of the full suite on every deploy, took deploys from about 4.5 minutes to about one.",
       "Built a Flutter barcode-scanning app the team uses to receive, list and sell stock directly against WooCommerce.",
     ],
     stack: ["WordPress", "WooCommerce", "PHP", "Schema.org", "Search Console", "GA4", "Python", "FastAPI", "AWS", "Flutter"],
@@ -199,13 +199,13 @@ export const WORK: CaseStudy[] = [
     description:
       "Taking over and extending a Saudi events marketplace: Laravel API, React (Inertia) dashboards, two Flutter apps, card and buy-now-pay-later payments, payouts and refunds.",
     service: "full-stack-development",
-    role: "Back-end developer",
+    role: "Back-end and DevOps engineer",
     region: "Saudi Arabia",
     published: "2026-11-16",
     period: "2026 – present",
     metrics: [
       { value: "867", label: "automated tests, all passing" },
-      { value: "680", label: "commits shipped" },
+      { value: "760+", label: "commits shipped" },
       { value: "3", label: "payment providers integrated" },
     ],
     challenge:
@@ -253,14 +253,6 @@ export const WORK: CaseStudy[] = [
     charts: [
       {
         type: "beforeAfter",
-        title: "Monthly LLM spend (relative)",
-        before: { value: 100, display: "100%" },
-        after: { value: 5, display: "5%" },
-        change: "95% lower",
-        source: "After moving tasks from o1-mini to gpt-4o-mini with per-feature token limits.",
-      },
-      {
-        type: "beforeAfter",
         title: "Saving a member's assessment",
         before: { value: 20, display: "20 s" },
         after: { value: 2, display: "2 s" },
@@ -294,29 +286,23 @@ export const WORK: CaseStudy[] = [
       },
       {
         title: "The cheapest model that does the job",
-        body: "One day of unexpected API cost led to measuring every feature on its own. Most tasks didn't need a reasoning model; moving them to a smaller one with token limits cut spend by 95% without a drop in output quality.",
-        figure: {
-          src: "/images/work/diagrams/ai-cost.webp",
-          alt: "Diagram: moving from o1-mini to gpt-4o-mini with token limits cut the AI bill by 95%; the bigger model kept only where it earns it",
-          width: 1600,
-          height: 900,
-        },
+        body: "One day of unexpected API cost led to measuring every feature on its own. Most tasks didn't need a reasoning model; moving them to a smaller one with token limits cut spend sharply without a drop in output quality. The bigger model stays only where it earns its cost.",
       },
     ],
     video: { id: "YMJ4e0TEcTU", start: 209 },
     client: "Wesion (Abundance Movement)",
-    name: "AI matching and recommendations at 5% of the cost",
+    name: "AI matching and recommendations, with the model chosen per feature",
     title: "Wesion: AI Matching Platform with OpenAI and Pinecone",
     description:
-      "How I built an 11-service AI matching and recommendation platform with OpenAI, LangChain and Pinecone for a UK social learning app — and cut LLM costs by 95%.",
+      "An AI matching and recommendation platform on OpenAI, LangChain and Pinecone for a UK social learning app: 11 AI services, with the model chosen per feature.",
     service: "ai-integration",
     role: "Full-stack and AI engineer",
     region: "United Kingdom",
     published: "2026-11-16",
     period: "2023 – 2026",
     metrics: [
-      { value: "95%", label: "lower LLM spend" },
       { value: "11", label: "AI services in production" },
+      { value: "40/100", label: "minimum score before a match is shown" },
       { value: "5+", label: "profile dimensions matched" },
     ],
     challenge:
@@ -325,7 +311,7 @@ export const WORK: CaseStudy[] = [
       "Designed and built the back end from scratch in NestJS and PostgreSQL on AWS, including a small service that compresses every uploaded image and video.",
       "Built 11 AI features on OpenAI and LangChain: matching members by meaning, video recommendations, goal suggestions, content checks and chat summaries.",
       "Stored each member's strengths, weaknesses, interests and values separately in a vector database (Pinecone), so strengths are compared with strengths, not with hobbies.",
-      "Measured what each AI feature cost, moved the ones that didn't need a large model (o1-mini) to a smaller one (gpt-4o-mini), and capped how much each may write — 95% cheaper with the same quality.",
+      "Measured what each AI feature cost, moved the ones that didn't need a large model (o1-mini) to a smaller one (gpt-4o-mini), and capped how much each may write — spend fell sharply with the same output quality.",
       "Added a weekly job that turns each week of conversation into a short summary with action items, which members can also request at any time.",
     ],
     stack: ["NestJS", "TypeScript", "TypeORM", "PostgreSQL", "OpenAI", "LangChain", "Pinecone", "AWS Lambda", "S3"],
@@ -341,20 +327,6 @@ export const WORK: CaseStudy[] = [
   {
     slug: "helpicon-marketplace",
     charts: [
-      {
-        type: "beforeAfter",
-        title: "Deployment time",
-        before: { value: 45, display: "45 min" },
-        after: { value: 11, display: "11 min" },
-        change: "75% faster",
-      },
-      {
-        type: "beforeAfter",
-        title: "Time to recover from an incident",
-        before: { value: 120, display: "2 h" },
-        after: { value: 15, display: "15 min" },
-        change: "8x faster",
-      },
       {
         type: "beforeAfter",
         title: "Docker image size",
@@ -486,14 +458,7 @@ export const WORK: CaseStudy[] = [
       "NetSuite",
       "Power BI",
     ],
-    shots: [
-      {
-        src: "/images/work/contractor-productivity-mockup.webp",
-        alt: "Productivity dashboard mock-up with project status and performance by office",
-        width: 2180,
-        height: 1764,
-      },
-    ],
+    shots: [],
   },
   {
     slug: "pink-chicken-retail-data",
@@ -512,7 +477,7 @@ export const WORK: CaseStudy[] = [
         before: { value: 29000, display: "~$29,000" },
         after: { value: 5, display: "~$5" },
         change: "caught before it billed",
-        source: "Azure's estimate for one alert split by every pipeline and activity, then for one split by pipeline only.",
+        source: "Azure charges about $0.10 a month per monitored time series. One rule split by every pipeline, activity and status made about 290,000 series; the estimate showed on the rule form and never billed. Split by pipeline only, it costs about $5.",
       },
     ],
     hardParts: [
