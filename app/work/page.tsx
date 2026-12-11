@@ -14,7 +14,7 @@ import { Tag } from "@/components/ui";
 export const metadata = buildMetadata({
   title: "Case Studies: SaaS, AI and Data Engineering Projects",
   description:
-    "Case studies from production projects: an AI matching platform, a Swedish payments marketplace, Azure data warehouses and a Snowflake ETL — each with measured results.",
+    "Case studies from production projects: a LEGO store found on Google, 19 lead-gen sites, a Saudi events marketplace, AI matching and Azure data warehouses.",
   path: "/work",
 });
 
