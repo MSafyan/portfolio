@@ -103,14 +103,6 @@ export const WORK: CaseStudy[] = [
           height: 900,
         },
       },
-      {
-        title: "A 30-second save that wasn't our code",
-        body: "Every product update took about half a minute. The cause was a caching plugin that rebuilt its cache on every save. Without its save hooks the same write takes 1.87 s, which turned a two-hour catalogue pass into about eleven minutes.",
-      },
-      {
-        title: "Search traffic came from answering real questions",
-        body: "Speed and clean structured data got pages indexed, but impressions took off with buying guides written for what collectors actually search — is a set retiring, what it's worth, which sets are rare. Guides now earn most of the store's impressions, and click-through is the next thing to work on.",
-      },
     ],
     video: { id: "d364a4WmzAg", start: 14 },
     client: "BrickDistrict",
@@ -139,6 +131,77 @@ export const WORK: CaseStudy[] = [
       "Built the catalogue back end in Python on AWS: it pulls each set's retirement date, checks the site's health every day, and saves a product in 1.9 s instead of about 34 s. Moving it off Lightsail to EC2, with a quick smoke test instead of the full suite on every deploy, took deploys from about 4.5 minutes to about one.",
       "Built a Flutter barcode-scanning app the team uses to receive, list and sell stock directly against WooCommerce.",
     ],
+    summary:
+      "BrickDistrict sells rare and retired LEGO sets online. The site was slow, most products had no description, and Google showed it about 140 times a week. A custom theme, real product content and a scanner app later, it is shown about 17,000 times a week and the team lists stock straight from the box.",
+    situation: [
+      "The shop runs on WooCommerce. In September 2026 its home page weighed 14 MB, scored 56 out of 100 on Google's mobile speed test and took almost 10 seconds to show its main content. Only 6 of 402 products had a description, and Google had indexed about a third of the pages.",
+      "Behind the shop, stock was tracked in spreadsheets and a separate inventory app that never quite agreed with the website, and saving a single product took about half a minute.",
+    ],
+    steps: [
+      {
+        when: "Jul – Aug 2026",
+        title: "From spreadsheets to one app",
+        body: "The first brief was to automate the inventory spreadsheets. A proper look at how the shop actually ran showed the spreadsheets were the problem, so we built one flow instead: scan a box, identify the set, update stock and price, and sync with WooCommerce both ways. Behind it is a Python and FastAPI back end with 854 automated tests.",
+        result: "The team receives, lists and sells stock from a Flutter scanner app, and the website and the stock count stop disagreeing.",
+      },
+      {
+        when: "Aug 2026",
+        title: "A 30-second save that wasn't our code",
+        body: "Every product update took about half a minute. The cause was a caching plugin rebuilding its cache on every save. Without its save hooks the same write takes 1.9 seconds.",
+        result: "A two-hour catalogue update now takes about eleven minutes.",
+        post: "woocommerce-product-save-slow",
+      },
+      {
+        when: "28 Aug 2026",
+        title: "Faster deploys",
+        body: "The back end ran on a Lightsail container service, which rebuilt a fresh container on every deploy. We moved it to an EC2 server and ran a quick smoke test on deploy instead of the full test suite.",
+        result: "A deploy went from 4 minutes 26 seconds to about one minute.",
+      },
+      {
+        when: "Sep – Oct 2026",
+        title: "A theme built for speed, not a page builder",
+        body: "We replaced the page-builder site with a custom WordPress theme and checked all 519 pages so nothing was lost for search. It went live on 13 October.",
+        result: "The mobile speed score went from 60 to 98, and the home page's main content appears in 2.2 seconds instead of 9.1.",
+        post: "beaver-builder-to-custom-theme",
+      },
+      {
+        when: "Oct – Nov 2026",
+        title: "Pages worth showing in Google",
+        body: "We gave Google richer product details (brand, barcode, price, return policy), wrote titles that say whether a set is retired, wrote a real description for all 402 products from LEGO's own set text, and published 21 buying guides answering what collectors search for.",
+        result: "Most of the store's search impressions now come from the guides.",
+      },
+      {
+        when: "Dec 2026",
+        title: "Measured with real visitors",
+        body: "Two months after launch, Google's data from real phone visits shows the main content appearing within 1.6 seconds on 3 of 4 visits, and the speed score was still 96 on 11 December.",
+        result: "Weekly impressions went from 137 to 16,931, and weekly clicks from 9 to 280.",
+      },
+    ],
+    results: [
+      {
+        value: "120x",
+        label: "Weekly Google impressions",
+        meaning: "From 137 to 16,931 a week, so collectors searching for retired sets now find the shop.",
+      },
+      {
+        value: "60 → 98",
+        label: "Mobile speed score, home page",
+        meaning: "The page that used to take almost 10 seconds now shows its main content in about 2.",
+      },
+      {
+        value: "34 s → 1.9 s",
+        label: "Saving one product",
+        meaning: "Catalogue updates that took two hours now take about eleven minutes.",
+      },
+      {
+        value: "4.5 → 1 min",
+        label: "Back-end deploys",
+        meaning: "Fixes reach the shop in about a minute instead of almost five.",
+      },
+    ],
+    continued:
+      "The first milestones were delivered and paid, and the work continues: search traffic is growing, and click-through from Google is the next thing we are working on.",
+    fit: "If your WooCommerce shop is slow, invisible in Google, or its stock never matches what's on the shelf, that's the kind of problem I work on.",
     stack: ["WordPress", "WooCommerce", "PHP", "Schema.org", "Search Console", "GA4", "Python", "FastAPI", "AWS", "Flutter"],
     shots: [
       {
