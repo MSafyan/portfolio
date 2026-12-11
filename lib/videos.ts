@@ -89,7 +89,7 @@ export const VIDEOS: Video[] = [
     service: "data-engineering",
     chapters: [
       { t: 0, label: "Intro" },
-      { t: ts(0, 10), label: "Palmetto: daily and weekly table loads" },
+      { t: ts(0, 10), label: "Contractor warehouse: daily and weekly table loads" },
       { t: ts(0, 56), label: "Schema changes: build staging, then swap" },
       { t: ts(2, 2), label: "Incremental loads: soft deletes and updated_at" },
       { t: ts(2, 45), label: "Pink Chicken: Shopify, Apparel Magic, spreadsheets" },

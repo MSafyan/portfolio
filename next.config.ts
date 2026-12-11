@@ -18,7 +18,12 @@ const nextConfig: NextConfig = {
       permanent: true,
     }));
     // /map was a discontinued experiment on the old site.
-    return [...oldHosts, { source: "/map", destination: "/", permanent: true }];
+    return [
+      ...oldHosts,
+      { source: "/map", destination: "/", permanent: true },
+      // Case study renamed when the client was anonymised (2026-12-12).
+      { source: "/work/palmetto-data-warehouse", destination: "/work/mechanical-contractor-data-warehouse", permanent: true },
+    ];
   },
 };
 

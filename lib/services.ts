@@ -315,7 +315,7 @@ export const SERVICES: Service[] = [
       },
     ],
     stack: ["Azure Data Factory", "Azure SQL", "T-SQL", "Snowflake", "Snowpark", "Python", "Power BI", "Databricks"],
-    work: ["palmetto-data-warehouse", "pink-chicken-retail-data", "ecommerce-intelligence-etl"],
+    work: ["mechanical-contractor-data-warehouse", "pink-chicken-retail-data", "ecommerce-intelligence-etl"],
     faqs: [
       {
         q: "Which data platforms do you use?",

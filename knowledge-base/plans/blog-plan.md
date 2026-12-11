@@ -212,7 +212,7 @@ sitemap and OG patterns as case studies. Cadence: one post every 1–2 weeks.
 
 ## Before writing
 
-- Client names: case studies already name Pink Chicken, Palmetto, Helpicon, The Gala, Wesion and
-  BrickDistrict; a blog post goes deeper into their internals. Confirm each client is fine with it,
+- Client names: case studies already name Pink Chicken, Helpicon, The Gala, Wesion and
+  BrickDistrict (the contractor's case study was anonymised on 2026-12-12: "a US mechanical contractor"); a blog post goes deeper into their internals. Confirm each client is fine with it,
   or write the post anonymously ("a US children's clothing brand"). Coverage stays anonymous always.
 - Source material: video transcripts, `~/dev/_me/portfolio/source/projects/`, the client repos.

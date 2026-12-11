@@ -8,7 +8,7 @@ service: data-engineering
 case_study: pink-chicken-retail-data
 status: published
 published: 2026-11-21
-updated: 2026-12-09
+updated: 2026-12-12
 ---
 
 > **Short answer**
@@ -148,7 +148,7 @@ This part is missing from most write-ups on `nvarchar(max)`. Auto-create only cr
 
 Each run drops the table, finds nothing there, and creates it again with every text column as `nvarchar(max)`. Any index on the table is dropped with it. Two of the columns in the resize list, the location name and the warehouse name, are in tables those pipelines load. Going by the pipeline definitions, their resize would last until the next scheduled load.
 
-We saw the same pattern again at a US construction company. Its generic loader copied each PostgreSQL table into a staging table with auto-create. A merge procedure then compared the staging columns with the main table's, using `INFORMATION_SCHEMA.COLUMNS` and including `CHARACTER_MAXIMUM_LENGTH`. If anything differed, it dropped the main table and rebuilt it from the staging schema. Read the procedure that way and a hand resize of the main table is a schema difference, so the next load puts the old types back.
+We saw the same pattern again at a US mechanical contractor. Its generic loader copied each PostgreSQL table into a staging table with auto-create. A merge procedure then compared the staging columns with the main table's, using `INFORMATION_SCHEMA.COLUMNS` and including `CHARACTER_MAXIMUM_LENGTH`. If anything differed, it dropped the main table and rebuilt it from the staging schema. Read the procedure that way and a hand resize of the main table is a schema difference, so the next load puts the old types back.
 
 So resizing is only half the fix. The other half is taking ownership of the table away from the pipeline:
 
