@@ -96,7 +96,7 @@ export const VIDEOS: Video[] = [
       { t: ts(3, 20), label: "nvarchar(max) can't be indexed" },
       { t: ts(4, 34), label: "Tags in their own table" },
       { t: ts(6, 11), label: "Four hours to small procedures" },
-      { t: ts(8, 5), label: "The 1–3% that wouldn't reconcile" },
+      { t: ts(8, 5), label: "The sales gap that wouldn't reconcile" },
       { t: ts(11, 24), label: "Amazon brand protection: Keepa, ScaleSERP, SmartyStreets" },
       { t: ts(13, 8), label: "Why Snowpark, and a log table" },
     ],
