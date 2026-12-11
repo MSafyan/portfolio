@@ -202,7 +202,7 @@ export const WORK: CaseStudy[] = [
     role: "Back-end developer",
     region: "Saudi Arabia",
     published: "2026-11-16",
-    period: "2025 – present",
+    period: "2026 – present",
     metrics: [
       { value: "867", label: "automated tests, all passing" },
       { value: "680", label: "commits shipped" },
