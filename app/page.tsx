@@ -20,10 +20,10 @@ export const metadata = buildMetadata({
 });
 
 const PROOF = [
-  { value: "95%", label: "LLM cost cut on a production AI platform" },
   { value: "120x", label: "more weekly Google impressions for an e-commerce store" },
-  { value: "19", label: "lead-gen sites running on one Next.js codebase" },
-  { value: "5+ yrs", label: "shipping for clients in the US, UK, EU and Australia" },
+  { value: "To the cent", label: "Shopify sales matched for a $12M-a-year brand" },
+  { value: "4x", label: "faster deploys after moving an API from Lightsail to EC2" },
+  { value: "5+ yrs", label: "shipping for clients in 6 countries" },
 ];
 
 const STEPS = [
