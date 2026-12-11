@@ -8,7 +8,7 @@ service: data-engineering
 case_study: pink-chicken-retail-data
 status: published
 published: 2026-11-21
-updated: null
+updated: 2026-12-12
 ---
 
 > **Short answer**
@@ -205,8 +205,9 @@ levels for this table; it wasn't merged with them. Two sources for one number is
 counted twice. In August 2025 we joined `incoming` into the current-stock view the reports read.
 
 > **Warning:** Our data flow read `quantity` as `short`, a 16-bit integer that tops out at 32,767.
-> We never saw it overflow, but a warehouse location holding a lot of one SKU could pass that. Use a
-> 32-bit integer.
+> Real stock at one location rarely gets near that, but test data can: this store had test locations
+> holding millions of units, which a `short` can't hold. Use a 32-bit integer, and check those
+> locations' rows after the load.
 
 ## Why is incoming inventory zero in the Shopify API?
 
