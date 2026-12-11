@@ -52,7 +52,7 @@ pnpm typecheck
   in one place.
 - **JSON-LD goes through `<JsonLd>`**, which escapes `<`. Reference the Person and
   business by `@id`; never repeat them. FAQ schema only for FAQs visible on the page.
-- **No invented numbers or reviews.** Every metric comes from `~/dev/_me/portfolio/source/proof-points.md` or the
+- **No invented numbers or reviews.** Every metric comes from `~/dev/_me/portfolio/source/profile.md` ("Numbers" section) or the
   client project's own records. Coverage work stays anonymous ("a US marketing
   agency"); never name its clients.
 - **Images:** `next/image` with real width/height; hero image `priority`, rest lazy.
