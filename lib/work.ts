@@ -1079,10 +1079,6 @@ export const WORK: CaseStudy[] = [
         title: "Thousands of events per match file",
         body: "Each match arrives as a ~3 MB XML file with 3,000–4,000 events. Re-reading hundreds of files for every report isn't possible, so the useful statistics are computed once, at upload, and stored — reports read the results, not the raw events.",
       },
-      {
-        title: "Excel reports to automatic ones",
-        body: "Analysts used to build team and player reports by hand in spreadsheets. They now come from the platform directly, filterable by competition, season, team and match, with PDF export for every view.",
-      },
     ],
     video: { id: "3rp6xjwwaK0", start: 283 },
     client: "CVR Sports Analytics",
@@ -1108,6 +1104,58 @@ export const WORK: CaseStudy[] = [
       "Led the upgrade from Angular 9 to 17, removed an outdated security workaround, and fixed the data tables the upgrade broke.",
       "Added PDF export to every report, and match uploads that process in the background so nobody waits.",
     ],
+    summary:
+      "CVR Sports Analytics gives rugby league coaches and analysts team and player reports across the NRL, Super League and NSW Cup. I've worked on the platform since 2023: statistics are now worked out once when a match is uploaded, so reports that used to be built by hand in Excel come back in seconds.",
+    situation: [
+      "Every match arrives as a roughly 3 MB XML file with 3,000 to 4,000 events: every tackle, carry and error. Analysts built their team and player reports by hand in spreadsheets.",
+      "Working the statistics out from raw events every time someone opened a report made the queries slow and complicated, and the front end was several Angular versions behind.",
+    ],
+    steps: [
+      {
+        when: "From Feb 2023",
+        title: "Work it out once, at upload",
+        body: "When a match file is uploaded, its statistics are calculated once and stored per player, team, quarter and 10-minute window. Reports read those results instead of re-reading hundreds of match files.",
+        result: "Reports that used to be built in Excel come straight from the platform, filtered by competition, season, team and match.",
+      },
+      {
+        when: "Then",
+        title: "A database tuned to the reports",
+        body: "MongoDB indexes now follow how the reports actually read data, independent reads run in parallel, team-versus-opponent figures come from one query, and the heaviest queries have time limits.",
+        result: "Heavy reports can't hang the database, and everyday ones answer in seconds.",
+      },
+      {
+        when: "Later",
+        title: "Angular 9 to 17",
+        body: "I led the front-end upgrade from Angular 9 to 17, removed an outdated security workaround the old build needed, cleared out unused packages and fixed the data tables the upgrade broke.",
+        result: "The app runs on a supported version and builds without legacy flags.",
+      },
+      {
+        when: "Later",
+        title: "PDFs and background uploads",
+        body: "Every report view can be exported to PDF without touching the live page, and match uploads are processed in the background.",
+        result: "Analysts share reports as files, and nobody waits for a match to finish processing.",
+      },
+    ],
+    results: [
+      {
+        value: "3",
+        label: "Competitions covered",
+        meaning: "NRL, Super League and NSW Cup in one platform.",
+      },
+      {
+        value: "1×",
+        label: "Statistics computed per match",
+        meaning: "Worked out at upload, not on every report, so reports stay fast as seasons pile up.",
+      },
+      {
+        value: "9 → 17",
+        label: "Angular versions upgraded",
+        meaning: "The front end is current and maintainable again.",
+      },
+    ],
+    continued:
+      "The work has continued since February 2023. The client wrote on Upwork that the attention to detail in data modelling, ETL and integration was outstanding.",
+    fit: "If your reports recalculate everything every time someone opens them, or your Angular app is stuck on an old version, that's the kind of work I do.",
     stack: ["Node.js", "Express", "MongoDB", "Angular 17", "AG Grid", "jsPDF"],
     shots: [
       {
