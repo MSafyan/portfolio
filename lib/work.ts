@@ -457,10 +457,6 @@ export const WORK: CaseStudy[] = [
     ],
     hardParts: [
       {
-        title: "Match keywords, not paragraphs",
-        body: "Feeding whole bios into a vector database matches people on filler words. Instead an LLM extracts keywords from each profile first — \"I like cricket\" becomes \"cricket\" — and only those go into Pinecone, in separate namespaces for strengths, weaknesses, interests and values.",
-      },
-      {
         title: "A score people can trust",
         body: "Vector search always returns something, even for a bad match, so anything under 40 out of 100 is dropped. The final score weights semantic similarity at 40%, strength-to-weakness pairing at 50% (someone strong at public speaking matched with someone who wants to improve it) and engagement at 10%.",
         figure: {
@@ -479,10 +475,6 @@ export const WORK: CaseStudy[] = [
           width: 1600,
           height: 900,
         },
-      },
-      {
-        title: "The cheapest model that does the job",
-        body: "One day of unexpected API cost led to measuring every feature on its own. Most tasks didn't need a reasoning model; moving them to a smaller one with token limits cut spend sharply without a drop in output quality. The bigger model stays only where it earns its cost.",
       },
     ],
     video: { id: "YMJ4e0TEcTU", start: 209 },
@@ -510,6 +502,70 @@ export const WORK: CaseStudy[] = [
       "Measured what each AI feature cost, moved the ones that didn't need a large model (o1-mini) to a smaller one (gpt-4o-mini), and capped how much each may write — spend fell sharply with the same output quality.",
       "Added a weekly job that turns each week of conversation into a short summary with action items, which members can also request at any time.",
     ],
+    summary:
+      "Wesion is a UK social learning app that connects members by their goals, strengths and values. I built its back end from scratch and then its AI layer: 11 services for matching, recommendations, content checks and chat summaries, each running on the cheapest model that does its job well.",
+    situation: [
+      "Members fill in an assessment about what they are good at, what they want to improve, and what they care about. The app's promise is to connect each member with people who can help them grow, and to recommend content that fits.",
+      "Simple keyword matching could not do that: two people can describe the same strength in completely different words. And the first AI prototype was too expensive to run for every member, every week.",
+    ],
+    steps: [
+      {
+        when: "2023 – 2024",
+        title: "A back end built from scratch",
+        body: "I designed and built the back end in NestJS and PostgreSQL on AWS: the data model, location-based search, and a small service that compresses every uploaded image and video.",
+        result: "Saving a member's assessment went from about 20 seconds to 2.",
+      },
+      {
+        when: "May 2025",
+        title: "Matching by meaning, not words",
+        body: "An LLM first pulls keywords out of each profile, so \"I like cricket\" becomes \"cricket\", and only those go into a vector database (Pinecone). Strengths, weaknesses, interests and values are stored separately, so strengths are compared with strengths, not with hobbies.",
+        result: "Members are matched on what they mean, not on filler words in their bios.",
+        post: "complementary-matching-embeddings",
+      },
+      {
+        when: "Jul 2025",
+        title: "A score people can trust",
+        body: "Vector search always returns something, even a bad match. The final score weights similarity at 40%, pairing one member's strength with another's weakness at 50%, and engagement at 10%, and anything under 40 out of 100 is never shown.",
+        result: "Members see fewer, better matches, including people who are strong at exactly what they want to learn.",
+      },
+      {
+        when: "2025",
+        title: "The cheapest model that does the job",
+        body: "After one day of unexpected API cost, we measured every AI feature on its own. Most did not need a reasoning model, so they moved from o1-mini to gpt-4o-mini, each with a cap on how much it may write.",
+        result: "Model spend fell sharply with the same output quality; the bigger model stays only where it earns its cost.",
+      },
+      {
+        when: "2025 – 2026",
+        title: "Summaries and a safe chatbot",
+        body: "A weekly job turns each week of conversation into a short summary with action items, which members can also ask for at any time. A help chatbot answers general questions from the documentation, and questions about a member's own data go through fixed lookups.",
+        result: "The model never writes its own queries against the production database.",
+      },
+    ],
+    results: [
+      {
+        value: "11",
+        label: "AI services in production",
+        meaning: "Matching, video recommendations, goal suggestions, content checks and chat summaries, all on one back end.",
+      },
+      {
+        value: "40/100",
+        label: "Minimum match score",
+        meaning: "Weak matches are dropped instead of shown, so members trust the ones they get.",
+      },
+      {
+        value: "20 s → 2 s",
+        label: "Saving an assessment",
+        meaning: "Members don't wait on the step that feeds every match.",
+      },
+      {
+        value: "Per feature",
+        label: "Model choice",
+        meaning: "Each feature uses the smallest model that does its job, which cut spend sharply without losing quality.",
+      },
+    ],
+    continued:
+      "I worked with Wesion from April 2023 to August 2026, from the first version of the back end through the AI features and their cost work.",
+    fit: "If your AI feature works but costs too much, or your matching gives results people don't trust, that's the kind of problem I work on.",
     stack: ["NestJS", "TypeScript", "TypeORM", "PostgreSQL", "OpenAI", "LangChain", "Pinecone", "AWS Lambda", "S3"],
     shots: [
       {
