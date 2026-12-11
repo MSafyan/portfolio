@@ -722,14 +722,6 @@ export const WORK: CaseStudy[] = [
           height: 900,
         },
       },
-      {
-        title: "No updated_at, so reload everything",
-        body: "Almost none of the app's 200 tables had an updated_at column, and deleted rows leave no trace, so incremental loads couldn't be trusted. Every table under 500 MB is reloaded in full every night instead; a few multi-gigabyte log tables are skipped.",
-      },
-      {
-        title: "Hours that matched UKG but not the dashboard",
-        body: "The raw UKG hours matched UKG's own yearly totals to the hundredth of an hour for three years, yet the dashboard said crews beat their budgets by 1,700%. The view rebuilt job numbers from four fields, and many rows had lost their leading zeros, so their hours matched no project. The app vendor fixed the import.",
-      },
     ],
     video: { id: "qYOXeFOOdjY", start: 10 },
     client: "A US mechanical contractor",
@@ -755,6 +747,71 @@ export const WORK: CaseStudy[] = [
       "Matched the hours to UKG's own yearly totals to the hundredth of an hour, and traced a dashboard claiming crews beat budget by 1,700% to job numbers that had lost their leading zeros.",
       "Built the SQL views and the weekly and monthly backlog snapshots behind the client's Power BI dashboards.",
     ],
+    summary:
+      "A US mechanical contractor with about $35 million a year in revenue wanted its project, hours and bid reports in one place. We copied its project-management app into an Azure warehouse every night, next to its NetSuite accounts, and then chased down every number the dashboards got wrong.",
+    team: "A small subcontracted team: I built the warehouse and its SQL; a teammate built the NetSuite feed; the client's BI developer built the Power BI reports",
+    situation: [
+      "The contractor runs its jobs in a project-management app, which also imports hours from the UKG time clock, and keeps its books in NetSuite. Leadership wanted productivity, backlog and bid reports refreshed every day, without anyone exporting spreadsheets.",
+      "The app's database lived with its vendor on AWS, behind an IP allow-list, and almost none of its 200 tables recorded when a row last changed, so there was no simple way to copy only what was new.",
+    ],
+    steps: [
+      {
+        when: "Mar 2025",
+        title: "A safe way in",
+        body: "We set up Azure Data Factory with a self-hosted runtime on the client's own server, so the vendor's database only had to trust one address.",
+        result: "The first tables were copying within a week of getting access.",
+      },
+      {
+        when: "Apr 2025",
+        title: "One load procedure for 200 tables",
+        body: "Instead of a pipeline per table, one pipeline copies every table into a staging area and one procedure checks the row count against the source, then replaces the table, or rebuilds it if the vendor changed its columns. Because the source had no reliable change dates, every table under 500 MB is reloaded in full every night.",
+        result: "The vendor can add columns without breaking the load, and every step is logged and emailed.",
+      },
+      {
+        when: "Apr – Jun 2025",
+        title: "Snapshots for trends",
+        body: "The app only knows how a project looks today, so weekly and monthly snapshots record progress and backlog over time. The backlog report first counted closed projects too; it now uses open projects only, valued on the app's own total-price field.",
+        result: "Backlog stopped being overstated by millions of dollars of finished work, and trends could be shown week by week.",
+      },
+      {
+        when: "Sep 2025",
+        title: "Bids that said \"undefined\"",
+        body: "In the bid report, 70% of bids showed an undefined industry. The data was there, on the opportunity rather than the awarded project, so the view now reads it from the right place.",
+        result: "Bids with an undefined industry went from 70% to 0%.",
+      },
+      {
+        when: "Sep – Dec 2025",
+        title: "Hours that match UKG exactly",
+        body: "The raw hours matched UKG's own yearly totals to the hundredth of an hour for three years, yet the view dropped a quarter of them: overhead time has no job number. Later, a dashboard claimed crews beat their budgets by 1,700%; many job numbers had lost their leading zeros in an import, so their hours matched no project. The app's vendor fixed the import once we sent them the exact fields and examples.",
+        result: "Hours in the warehouse match UKG with a 0.00 h gap, and the budget dashboard is believable again.",
+        post: "ukg-hours-dont-match-power-bi",
+      },
+    ],
+    results: [
+      {
+        value: "~200",
+        label: "Tables copied every night",
+        meaning: "The whole project app is available for reporting each morning, beside the NetSuite accounts.",
+      },
+      {
+        value: "0.00 h",
+        label: "Gap to UKG over three years",
+        meaning: "Payroll hours and reporting hours agree, so productivity numbers can be trusted.",
+      },
+      {
+        value: "70% → 0%",
+        label: "Bids with an unknown industry",
+        meaning: "The bid report shows where work is coming from instead of a column of blanks.",
+      },
+      {
+        value: "1,700%",
+        label: "A false result, explained",
+        meaning: "The dashboard's impossible budget win was traced to the source and fixed there, not patched in the report.",
+      },
+    ],
+    continued:
+      "I worked on it part-time from March 2025 to January 2026, alongside the client's BI developer, who turned the views and snapshots into their Power BI dashboards.",
+    fit: "If your dashboards and your source systems disagree and nobody can say which one is right, that's the kind of problem I work on.",
     stack: [
       "Azure Data Factory",
       "Self-hosted integration runtime",
