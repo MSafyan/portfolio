@@ -589,14 +589,6 @@ export const WORK: CaseStudy[] = [
     ],
     hardParts: [
       {
-        title: "Never take the price from the browser",
-        body: "Anyone with developer tools can change a price before it is sent. Every amount comes from the server and is confirmed by a Stripe or Swish webhook that is verified with its signing secret — the webhook, not the redirect back to the app, decides whether a booking is paid.",
-      },
-      {
-        title: "Moderation with an LLM, and the prompt that blocked real posts",
-        body: "Users were posting tasks the platform doesn't allow, phone numbers to move off-platform, and \"hire me\" ads in the wrong place. An LLM validator checks each task and question. The first prompt rejected plenty of legitimate tasks; it took several rounds of testing to tune — and needs re-checking whenever the model behind the same name changes.",
-      },
-      {
         title: "Send only what the screen needs",
         body: "Lists that were fine with a few hundred users slowed down with thousands. The API now returns only the fields and relations each screen asks for, with pagination and composite indexes — responses dropped from around three seconds to under 200 ms.",
       },
@@ -627,6 +619,70 @@ export const WORK: CaseStudy[] = [
       "Set the servers to grow from 2 to 10 copies when traffic rises, and ran the database across two data centres with automatic backups.",
       "Deployed the payment service on Kubernetes with automatic builds, kept testing and live systems in separate AWS accounts, and wrote all the infrastructure as code in Terraform.",
     ],
+    summary:
+      "Helpicon is a Swedish marketplace that matches people with vetted local helpers for cleaning, babysitting, pet care and more. I worked on its back end and AWS infrastructure: two payment systems with automatic commission splits, private chat at a tenth of the cost, an AI moderator for new tasks, and a payment service on Kubernetes.",
+    situation: [
+      "A marketplace has to take a customer's money, keep the platform's commission and pay the helper, and in Sweden that means supporting both cards and Swish, the country's mobile payment app. Customers and helpers also need to talk privately without swapping phone numbers.",
+      "All of this had to run reliably and be deployed safely by a small team.",
+    ],
+    steps: [
+      {
+        when: "From Sep 2023",
+        title: "Two payment systems, one set of rules",
+        body: "We connected Stripe and Swish with the platform's commission split off automatically, paid subscription tiers for helpers, and refunds handled end to end. Every amount comes from the server, and a webhook verified with its signing secret, not the redirect back to the app, decides whether a booking is paid.",
+        result: "Prices can't be changed in the browser, and a booking is only marked paid when the payment provider says so.",
+      },
+      {
+        when: "Then",
+        title: "Private chat at a tenth of the cost",
+        body: "Each conversation had been its own messaging setup in Twilio. We moved every conversation onto one shared service while keeping each chat visible only to its two parties.",
+        result: "Chat messaging costs fell by 90%.",
+      },
+      {
+        when: "Then",
+        title: "Room to grow",
+        body: "The servers scale from 2 to 10 copies when traffic rises, and the database runs across two data centres with automatic backups.",
+        result: "Busy periods add capacity on their own instead of slowing the app down.",
+      },
+      {
+        when: "Later",
+        title: "A payment service on Kubernetes",
+        body: "The payment service runs on Kubernetes (EKS) with automatic builds, testing and live systems sit in separate AWS accounts, and the infrastructure is written as code in Terraform.",
+        result: "Payment changes are built and deployed the same way every time, and a test can never touch live money.",
+      },
+      {
+        when: "2025",
+        title: "An AI moderator for new tasks",
+        body: "People posted tasks the platform doesn't allow, phone numbers to move off-platform, and ads in the wrong place. An LLM now checks each new task and question. The first prompt rejected plenty of legitimate tasks, and it took several rounds of testing to tune.",
+        result: "Unwanted posts are stopped before they go live without blocking real customers.",
+        post: "llm-moderation-false-positives",
+      },
+    ],
+    results: [
+      {
+        value: "2",
+        label: "Payment systems, one commission flow",
+        meaning: "Cards and Swish both split the platform's fee automatically and refund cleanly.",
+      },
+      {
+        value: "90%",
+        label: "Lower chat messaging costs",
+        meaning: "Private conversations for every booking at a tenth of the previous Twilio bill.",
+      },
+      {
+        value: "2 → 10",
+        label: "Servers, scaling on demand",
+        meaning: "Capacity follows traffic instead of being sized for the worst day.",
+      },
+      {
+        value: "3",
+        label: "Separate AWS accounts",
+        meaning: "Build, testing and live systems are isolated, so a mistake in testing can't reach real payments.",
+      },
+    ],
+    continued:
+      "I worked with Helpicon from September 2023 to March 2026.",
+    fit: "If your marketplace needs payments, payouts and commission splits that add up, or a back end that holds up as it grows, that's the kind of work I do.",
     stack: ["Node.js", "PostgreSQL", "Prisma", "Stripe", "Swish", "Twilio", "AWS ECS", "AWS EKS", "Terraform", "Jenkins", "Docker"],
     shots: [
       {
