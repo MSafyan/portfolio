@@ -22,7 +22,7 @@ updated: 2026-12-12
 
 Your Shopify dashboard says one number for last month's sales. Your data warehouse, or the Power BI report built on it, says a slightly smaller one. Nothing is missing. Every order is there. But the totals never quite agree: a fraction of a percent apart each month, and up to 2% either way on single days.
 
-That was the exact problem at a US children's clothing brand with 10+ shops and an online store. It sold about $12 million a year through Shopify alone, so even a fraction of a percent was real money, and finance could not trust either number. It took four months to find every cause: first gift cards, then **how Shopify dates each line of an edited or returned order**, then **refunds paid onto gift cards that the REST API sometimes missed**. This post explains why each happens and how to fix it.
+That was the exact problem at a US children's clothing brand with 10+ shops and an online store. It sold about $12 million a year through Shopify alone. The client trusted Shopify's number and had a deadline, so the reports had to match it exactly, and they didn't. It took four months to find every cause, and even Shopify's support needed time: first gift cards, then **how Shopify dates each line of an edited or returned order**, then **refunds paid onto gift cards that the REST API sometimes missed**. This post explains why each happens and how to fix it.
 
 ## Why don't Shopify sales match the data warehouse?
 
@@ -69,7 +69,7 @@ So depending on the order, the warehouse either counted the money twice or misse
 
 The pipeline was built on Shopify's REST Admin API: orders, line items, refunds and transactions. We checked the gap order by order against exports from the Shopify dashboard. Some orders had returns, but the returns did not explain the difference. The one pattern we did see was items added to an order on a later day, and REST had no date for them.
 
-We asked Shopify support and sent them example orders. The first answers were general. Then Shopify's developer support pointed us to the **order change history**. We could not find that in the REST API. It is in the GraphQL Admin API, under each order's `agreements`.
+We asked Shopify support and sent them example orders. The first answer was that the dates could only be approximated. After we escalated, Shopify's developer support pointed us to the **order change history**. We could not find that in the REST API. It is in the GraphQL Admin API, under each order's `agreements`.
 
 Shopify describes a sales agreement as "a contract between a merchant and a customer to do business. Shopify creates a sales agreement whenever an order is placed, edited, or refunded" ([SalesAgreement docs](https://shopify.dev/docs/api/admin-graphql/latest/interfaces/SalesAgreement)). Each agreement has:
 
