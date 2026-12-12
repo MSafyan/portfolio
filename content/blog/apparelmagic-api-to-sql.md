@@ -5,7 +5,7 @@ seo_description: "Loading ApparelMagic into SQL for Power BI? Page with last_id 
 slug: apparelmagic-api-to-sql
 target_query: "apparelmagic api data warehouse power bi"
 service: data-engineering
-case_study: pink-chicken-retail-data
+case_study: shopify-retail-data-warehouse
 status: published
 published: 2026-12-04
 updated: 2026-12-12
@@ -149,6 +149,6 @@ GROUP BY CAST(i.date_internal AS date);
 
 ## Want ApparelMagic and Shopify in one warehouse?
 
-This was one part of a [data engineering](/services/data-engineering) project. ApparelMagic and Shopify went into one Azure SQL warehouse, with daily loads, a daily stock snapshot for trends, and stock valued at cost, retail and wholesale prices. The Shopify half of the same warehouse is in [Shopify to Azure SQL: a production ADF pipeline](/blog/shopify-to-azure-sql-data-factory), and the full story is in the case study, [Retail numbers that finally match](/work/pink-chicken-retail-data).
+This was one part of a [data engineering](/services/data-engineering) project. ApparelMagic and Shopify went into one Azure SQL warehouse, with daily loads, a daily stock snapshot for trends, and stock valued at cost, retail and wholesale prices. The Shopify half of the same warehouse is in [Shopify to Azure SQL: a production ADF pipeline](/blog/shopify-to-azure-sql-data-factory), and the full story is in the case study, [Retail numbers that finally match](/work/shopify-retail-data-warehouse).
 
 If you run ApparelMagic and need its data in Power BI, [get in touch](/contact). Tell me which reports you need, and I'll tell you which endpoints and rules they depend on.

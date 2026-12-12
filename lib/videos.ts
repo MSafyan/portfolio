@@ -92,7 +92,7 @@ export const VIDEOS: Video[] = [
       { t: ts(0, 10), label: "Contractor warehouse: daily and weekly table loads" },
       { t: ts(0, 56), label: "Schema changes: build staging, then swap" },
       { t: ts(2, 2), label: "Incremental loads: soft deletes and updated_at" },
-      { t: ts(2, 45), label: "Pink Chicken: Shopify, Apparel Magic, spreadsheets" },
+      { t: ts(2, 45), label: "Clothing brand: Shopify, Apparel Magic, spreadsheets" },
       { t: ts(3, 20), label: "nvarchar(max) can't be indexed" },
       { t: ts(4, 34), label: "Tags in their own table" },
       { t: ts(6, 11), label: "A procedure past two hours, split into small ones" },

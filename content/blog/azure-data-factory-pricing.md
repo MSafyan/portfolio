@@ -5,7 +5,7 @@ seo_description: "Azure Data Factory pricing looks cheap until metric alerts mul
 slug: azure-data-factory-pricing
 target_query: azure data factory pricing
 service: data-engineering
-case_study: pink-chicken-retail-data
+case_study: shopify-retail-data-warehouse
 status: published
 published: 2026-12-11
 updated: 2026-12-12
@@ -110,4 +110,4 @@ If your Azure Data Factory bill is higher than expected, check monitoring before
 
 Most data-warehouse bills I audit have one or two quiet multipliers—alert dimensions, oversized SQL tiers, or connectors that could be a clean nightly pipeline. My [data engineering service](/services/data-engineering) covers Azure Data Factory architecture, cost cleanup, and reconciliation against source systems like Shopify and ERP platforms.
 
-You can see the full retail warehouse build in the [retail data warehouse case study](/work/pink-chicken-retail-data) and in [Shopify to Azure SQL: a production ADF pipeline](/blog/shopify-to-azure-sql-data-factory), or read how we reconciled [Shopify sales against the warehouse](/blog/shopify-sales-dont-match-warehouse) and [UKG hours against Power BI](/blog/ukg-hours-dont-match-power-bi). If your Azure bill or nightly sync is giving you trouble, [get in touch](/contact) with what you are seeing.
+You can see the full retail warehouse build in the [retail data warehouse case study](/work/shopify-retail-data-warehouse) and in [Shopify to Azure SQL: a production ADF pipeline](/blog/shopify-to-azure-sql-data-factory), or read how we reconciled [Shopify sales against the warehouse](/blog/shopify-sales-dont-match-warehouse) and [UKG hours against Power BI](/blog/ukg-hours-dont-match-power-bi). If your Azure bill or nightly sync is giving you trouble, [get in touch](/contact) with what you are seeing.

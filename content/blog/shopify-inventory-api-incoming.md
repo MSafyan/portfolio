@@ -5,7 +5,7 @@ seo_description: "In the Shopify inventory API, REST levels return only availabl
 slug: shopify-inventory-api-incoming
 target_query: shopify inventory api
 service: data-engineering
-case_study: pink-chicken-retail-data
+case_study: shopify-retail-data-warehouse
 status: published
 published: 2026-11-21
 updated: 2026-12-12
@@ -272,7 +272,7 @@ written at all: Shopify moves it as orders are created and fulfilled.
 Reading stock is the easy part; making it agree with the rest of the business is the work. My
 [data engineering service](/services/data-engineering) builds pipelines like this one, from Shopify and
 other systems into a SQL warehouse your reports can trust. The whole project, including the warehouse
-system on the other side, is in the [retail data case study](/work/pink-chicken-retail-data). The same
+system on the other side, is in the [retail data case study](/work/shopify-retail-data-warehouse). The same
 store's sales figures had their own REST blind spot, covered in
 [why Shopify sales don't match your warehouse](/blog/shopify-sales-dont-match-warehouse).
 

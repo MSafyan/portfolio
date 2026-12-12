@@ -5,7 +5,7 @@ seo_description: "nvarchar(max) holds up to 2 GB, about 1 billion characters; nv
 slug: nvarchar-max-azure-data-factory
 target_query: nvarchar max
 service: data-engineering
-case_study: pink-chicken-retail-data
+case_study: shopify-retail-data-warehouse
 status: published
 published: 2026-11-21
 updated: 2026-12-12
@@ -169,4 +169,4 @@ So resizing is only half the fix. The other half is taking ownership of the tabl
 
 ## Need a Data Factory pipeline that reports can rely on?
 
-I build data pipelines on Azure, from the source APIs to the indexes Power BI reads. See my [data engineering service](/services/data-engineering), and the [case study for this children's clothing brand](/work/pink-chicken-retail-data) for the whole project. The pipeline itself is in [Shopify to Azure SQL: a production ADF pipeline](/blog/shopify-to-azure-sql-data-factory), and [why Shopify sales didn't match the warehouse](/blog/shopify-sales-dont-match-warehouse) has its own post. If your reports have slowed down and the tables were built by Data Factory, [get in touch](/contact).
+I build data pipelines on Azure, from the source APIs to the indexes Power BI reads. See my [data engineering service](/services/data-engineering), and the [case study for this children's clothing brand](/work/shopify-retail-data-warehouse) for the whole project. The pipeline itself is in [Shopify to Azure SQL: a production ADF pipeline](/blog/shopify-to-azure-sql-data-factory), and [why Shopify sales didn't match the warehouse](/blog/shopify-sales-dont-match-warehouse) has its own post. If your reports have slowed down and the tables were built by Data Factory, [get in touch](/contact).

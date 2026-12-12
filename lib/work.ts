@@ -826,7 +826,7 @@ export const WORK: CaseStudy[] = [
     shots: [],
   },
   {
-    slug: "pink-chicken-retail-data",
+    slug: "shopify-retail-data-warehouse",
     charts: [
       {
         type: "beforeAfter",
@@ -859,9 +859,9 @@ export const WORK: CaseStudy[] = [
       },
     ],
     video: { id: "qYOXeFOOdjY", start: 165 },
-    client: "Pink Chicken",
+    client: "US children's clothing brand",
     name: "Retail numbers that finally match",
-    title: "Pink Chicken: Shopify and Apparel Magic Data Warehouse",
+    title: "Shopify and Apparel Magic Warehouse for a Clothing Brand",
     description:
       "Unified Shopify (over $10M a year, 10 stores and online) and Apparel Magic in Azure, matched sales to Shopify to the cent and caught a costly alert setup.",
     service: "data-engineering",
@@ -959,7 +959,7 @@ export const WORK: CaseStudy[] = [
     fit: "If your Shopify or ERP numbers don't match your reports, or a pipeline says it succeeded and the data isn't there, that's the kind of problem I like to work on.",
     shots: [
       {
-        src: "/images/work/pinkchicken1.webp",
+        src: "/images/work/retail-data-dashboard.webp",
         alt: "Retail business intelligence dashboard mock-up with sales, returns and sales by channel",
         width: 2200,
         height: 2494,

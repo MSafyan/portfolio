@@ -5,7 +5,7 @@ seo_description: "Load Shopify into Azure SQL with Data Factory: Link-header pag
 slug: shopify-to-azure-sql-data-factory
 target_query: shopify to azure sql
 service: data-engineering
-case_study: pink-chicken-retail-data
+case_study: shopify-retail-data-warehouse
 status: published
 published: 2026-12-08
 updated: 2026-12-12
@@ -187,4 +187,4 @@ This brand needed the right-hand column on all three, so a custom Data Factory p
 
 ## Work with me
 
-I build Shopify, ERP and warehouse pipelines on Azure that finance can reconcile against the source system. See my [data engineering service](/services/data-engineering) and the [full case study for this children's clothing brand](/work/pink-chicken-retail-data). If your Shopify numbers and your warehouse numbers don't match, send me what you have and we'll find out why.
+I build Shopify, ERP and warehouse pipelines on Azure that finance can reconcile against the source system. See my [data engineering service](/services/data-engineering) and the [full case study for this children's clothing brand](/work/shopify-retail-data-warehouse). If your Shopify numbers and your warehouse numbers don't match, send me what you have and we'll find out why.

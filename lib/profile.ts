@@ -21,7 +21,7 @@ export const EXPERIENCE = [
     summary: "Took over a live events marketplace: Laravel on AWS Elastic Beanstalk, three payment providers, and a closed login bypass.",
   },
   {
-    company: "Pink Chicken",
+    company: "US children's clothing brand",
     region: "USA",
     role: "Data engineer",
     period: "Apr 2025 – Jan 2026",

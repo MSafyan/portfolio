@@ -23,6 +23,7 @@ const nextConfig: NextConfig = {
       { source: "/map", destination: "/", permanent: true },
       // Case study renamed when the client was anonymised (2026-12-12).
       { source: "/work/palmetto-data-warehouse", destination: "/work/mechanical-contractor-data-warehouse", permanent: true },
+      { source: "/work/pink-chicken-retail-data", destination: "/work/shopify-retail-data-warehouse", permanent: true },
     ];
   },
 };

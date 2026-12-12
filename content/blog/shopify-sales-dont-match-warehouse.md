@@ -5,7 +5,7 @@ seo_description: "Shopify sales off in your warehouse? Gift cards, edited orders
 slug: shopify-sales-dont-match-warehouse
 target_query: "shopify sales don't match data warehouse gift card refunds"
 service: data-engineering
-case_study: pink-chicken-retail-data
+case_study: shopify-retail-data-warehouse
 status: published
 published: 2026-11-17
 updated: 2026-12-12
@@ -168,6 +168,6 @@ With every line dated by its agreement, returns taken from the return lines and 
 
 ## Need your Shopify numbers to match?
 
-This was one part of a larger [data engineering](/services/data-engineering) project: one Azure SQL warehouse for Shopify and the ApparelMagic warehouse system, daily loads, and Power BI reports for the finance, online and wholesale teams. The full story is in the case study, [Retail numbers that finally match](/work/pink-chicken-retail-data). How the Shopify data reaches Azure SQL is in [Shopify to Azure SQL: a production ADF pipeline](/blog/shopify-to-azure-sql-data-factory), and the same reconcile-first approach on a contractor's payroll hours is in [UKG hours don't match Power BI](/blog/ukg-hours-dont-match-power-bi).
+This was one part of a larger [data engineering](/services/data-engineering) project: one Azure SQL warehouse for Shopify and the ApparelMagic warehouse system, daily loads, and Power BI reports for the finance, online and wholesale teams. The full story is in the case study, [Retail numbers that finally match](/work/shopify-retail-data-warehouse). How the Shopify data reaches Azure SQL is in [Shopify to Azure SQL: a production ADF pipeline](/blog/shopify-to-azure-sql-data-factory), and the same reconcile-first approach on a contractor's payroll hours is in [UKG hours don't match Power BI](/blog/ukg-hours-dont-match-power-bi).
 
 If your Shopify reports and your warehouse disagree and nobody can say why, [get in touch](/contact). Send me one day where the numbers differ, and I'll tell you where I would look first.
