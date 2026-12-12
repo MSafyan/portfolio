@@ -17,22 +17,22 @@ Write in clusters so each post links to the others, its case study and its servi
 
 | # | Title (≤60) | Target query | Who searches | Why it can rank | Links to |
 |---|---|---|---|---|---|
-| 1 | Why Shopify Sales Don't Match Your Warehouse | shopify sales don't match data warehouse gift card refunds | Finance lead, e-com ops | Rankers (Weld, datadice, retail-q) cover generic mismatch; none has the gift-card-refund-then-spent double count via GraphQL order changes | pink-chicken, data-engineering |
+| 1 | Why Shopify Sales Don't Match Your Warehouse | shopify sales don't match data warehouse gift card refunds | Finance lead, e-com ops | Rankers (Weld, datadice, retail-q) cover generic mismatch; none has the gift-card-refund-then-spent double count via GraphQL order changes | shopify-retail-data-warehouse, data-engineering |
 | 2 | WooCommerce Product Save Took 34s: The Fix | woocommerce product update takes 30 seconds | Store owner | Only GitHub issues and support threads; nobody names cache rebuild on save with a measured 34 s → 1.87 s | brickdistrict, technical-seo |
 | 3 | Tabby, Tamara and MyFatoorah in One Laravel Checkout | integrate tabby and tamara laravel | GCC business owners + their devs | Thin package READMEs and agency pages; nobody covers all three + mobile app | the-gala, full-stack |
 | 4 | Matching People by What They Lack, Not Share | complementary matching strengths weaknesses embeddings | Community/mentoring app founders | Only papers and HR vendors; no build guide. Publish the 0.4/0.5/0.1 formula + 40/100 cut-off | wesion, ai-integration |
-| 5 | ApparelMagic API to SQL: Paging, Limits, Pitfalls | apparelmagic api data warehouse / power bi | Apparel brand ops/IT | Only connector pages and a GitHub tap; tiny volume, every reader a prospect | pink-chicken, data-engineering |
+| 5 | ApparelMagic API to SQL: Paging, Limits, Pitfalls | apparelmagic api data warehouse / power bi | Apparel brand ops/IT | Only connector pages and a GitHub tap; tiny volume, every reader a prospect | shopify-retail-data-warehouse, data-engineering |
 | 6 | Beaver Builder to Custom Theme: Lighthouse 60→98 | replace beaver builder custom theme seo | Business owner | Beaver-specific results are only "best themes" listicles | brickdistrict, technical-seo |
 | 7 | Our LLM Moderator Blocked Real Posts. The Fix | llm moderation rejecting legitimate posts | Marketplace CTO/founder | Only an OpenAI forum thread and papers; no practitioner write-up | helpicon, ai-integration |
-| 8 | Shopify to Azure SQL: A Production ADF Pipeline | shopify to azure sql | IT lead deciding build vs buy | Connector landing pages own it but explain nothing; add REST vs GraphQL traps | pink-chicken, data-engineering |
-| 9 | Dashboard Hours Don't Match UKG? Reconcile First | ukg hours don't match power bi report | Finance/ops lead | UKG reporting results are thin (Red Three, connector pages); nobody tells a reconciliation story. **SERP not yet checked for this phrasing** | palmetto, data-engineering |
+| 8 | Shopify to Azure SQL: A Production ADF Pipeline | shopify to azure sql | IT lead deciding build vs buy | Connector landing pages own it but explain nothing; add REST vs GraphQL traps | shopify-retail-data-warehouse, data-engineering |
+| 9 | Dashboard Hours Don't Match UKG? Reconcile First | ukg hours don't match power bi report | Finance/ops lead | UKG reporting results are thin (Red Three, connector pages); nobody tells a reconciliation story. **SERP not yet checked for this phrasing** | mechanical-contractor-data-warehouse, data-engineering |
 | 10 | Taking Over a Laravel App: The First Two Weeks | taking over a laravel project from another developer | Owner whose developer left | Agency checklists, few first-person accounts; this one sells the service | the-gala, full-stack |
 
-### Source material for #9 (Palmetto, from the archived repo, checked 2026-11-17)
+### Source material for #9 (the contractor, from the archived repo, checked 2026-11-17)
 
 Safyan did **not** call the UKG API: the Air1 vendor imported a UKG "Detailed Calculated Time
 (Counters)" CSV into their Postgres, and ADF copied it to Azure SQL. The work was reconciliation.
-All under `~/archive/palmetto/palmetto-data-warehouse/`:
+All under `~/archive/<contractor>/<warehouse-repo>/`:
 
 Real values and file references live in the git-ignored `drafts/blog/sources/ukg-hours-dont-match-power-bi/` folder, not here.
 
@@ -212,7 +212,7 @@ sitemap and OG patterns as case studies. Cadence: one post every 1–2 weeks.
 
 ## Before writing
 
-- Client names: case studies already name Pink Chicken, Helpicon, The Gala, Wesion and
+- Client names: case studies already name Helpicon, The Gala, Wesion and
   BrickDistrict (the contractor's case study was anonymised on 2026-12-12: "a US mechanical contractor"); a blog post goes deeper into their internals. Confirm each client is fine with it,
   or write the post anonymously ("a US children's clothing brand"). Coverage stays anonymous always.
 - Source material: video transcripts, `~/dev/_me/portfolio/source/projects/`, the client repos.

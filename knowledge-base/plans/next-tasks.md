@@ -10,7 +10,7 @@ that day's log. Current setup is described in [../refined/seo-and-analytics.md](
       site (`MSafyan/MSafyan`) — 2026-11-20.
 - [x] Upwork: **no link in profile text** (Upwork forbids outside links and contact details);
       clients reach the site through the linked GitHub account — decided 2026-11-20.
-- [ ] CV PDF and email signature. Re-export the CV first: it still has Palmetto 50+ pipelines,
+- [ ] CV PDF and email signature. Re-export the CV first: it still has the contractor 50+ pipelines,
       CVR from 2022 and Wesion "Present" (correct: about 10, Feb 2023, ended Aug 2026).
 - [ ] LinkedIn Wesion entry: end Aug 2026 (shows "May 2023 – Present"); settle Apr vs May 2023.
 - [ ] GitHub: pin the `portfolio` repo; add LinkedIn under Social accounts.
@@ -82,8 +82,8 @@ Cold email to large-catalogue WooCommerce stores starts in January; replies land
       indexed and the validation as Passed (URL inspection already says all 24 are indexed).
 - [ ] Remove `stats.muhammadsafyan.com` from the Vercel project `site-stats` (Settings → Domains).
 
-- [ ] Narrow service pages, only where a case study backs them: Shopify data warehouse (Pink
-      Chicken), Azure Data Factory consultant (Palmetto). WooCommerce SEO & speed (BrickDistrict) done
+- [ ] Narrow service pages, only where a case study backs them: Shopify data warehouse (the retail
+      client), Azure Data Factory consultant (the contractor). WooCommerce SEO & speed (BrickDistrict) done
       2026-12-09: `/services/woocommerce-seo-speed`, a child of technical-seo (`parent` in `lib/services.ts`).
 - [ ] Weekly: Search Console queries at positions 8–20 → improve those pages first.
 - [ ] Email on the domain (e.g. hello@ via Zoho / ImprovMX) — then update SPF from `-all` to
