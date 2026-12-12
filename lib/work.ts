@@ -740,7 +740,7 @@ export const WORK: CaseStudy[] = [
       { value: "70% → 0%", label: "bids with unknown industry" },
     ],
     challenge:
-      "A US mechanical contractor keeps its books in NetSuite and runs its jobs in a project-management app, which also imports the UKG time clock. Leadership wanted productivity, backlog and bid reports in one place, refreshed every day.",
+      "A US mechanical contractor with tens of millions of dollars a year in revenue keeps its books in NetSuite and runs its jobs in a project-management app, which also imports the UKG time clock. Leadership wanted productivity, backlog and bid reports in one place, refreshed every day.",
     approach: [
       "Copied the project app's PostgreSQL database, about 200 tables, into Azure SQL every night with Data Factory, through a self-hosted runtime so the AWS-hosted source only had to trust one IP. A teammate added NetSuite.",
       "Wrote one reusable load procedure for every table: it checks row counts against the source, rebuilds a table when its columns change, records what failed and why, and emails an alert.",
@@ -748,7 +748,7 @@ export const WORK: CaseStudy[] = [
       "Built the SQL views and the weekly and monthly backlog snapshots behind the client's Power BI dashboards.",
     ],
     summary:
-      "A US mechanical contractor wanted its project, hours and bid reports in one place. We copied its project-management app into an Azure warehouse every night, next to its NetSuite accounts, and then chased down every number the dashboards got wrong.",
+      "A US mechanical contractor with tens of millions of dollars a year in revenue wanted its project, hours and bid reports in one place. We copied its project-management app into an Azure warehouse every night, next to its NetSuite accounts, and then chased down every number the dashboards got wrong.",
     team: "A small subcontracted team: I built the warehouse and its SQL; a teammate built the NetSuite feed; the client's BI developer built the Power BI reports",
     situation: [
       "The contractor runs its jobs in a project-management app, which also imports hours from the UKG time clock, and keeps its books in NetSuite. Leadership wanted productivity, backlog and bid reports refreshed every day, without anyone exporting spreadsheets.",
