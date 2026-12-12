@@ -599,7 +599,7 @@ export const WORK: CaseStudy[] = [
     name: "A Swedish services marketplace with 99.8% payment success",
     title: "Helpicon: Marketplace Back End, Payments and DevOps on AWS",
     description:
-      "Back end, Stripe and Swish payments, and AWS DevOps for a Swedish services marketplace: 99.8% payment success and 2–3x faster APIs.",
+      "Back end, Stripe and Swish payments, and AWS DevOps for a Swedish services marketplace with 10,000+ users: 99.8% payment success and 2–3x faster APIs.",
     service: "full-stack-development",
     role: "Senior back-end and DevOps engineer",
     region: "Sweden",
@@ -607,6 +607,7 @@ export const WORK: CaseStudy[] = [
     period: "2023 – 2026",
     metrics: [
       { value: "99.8%", label: "payment success rate" },
+      { value: "10,000+", label: "active users" },
       { value: "<200 ms", label: "API response time" },
     ],
     challenge:
