@@ -22,7 +22,7 @@ updated: 2026-12-12
 
 Your Shopify dashboard says one number for last month's sales. Your data warehouse, or the Power BI report built on it, says a slightly smaller one. Nothing is missing. Every order is there. But the totals never quite agree: a fraction of a percent apart each month, and up to 2% either way on single days.
 
-That was the exact problem at a US children's clothing brand with 10+ shops and an online store. The client trusted Shopify's number and had a deadline, so the reports had to match it exactly, and they didn't. It took four months to find every cause, and even Shopify's support needed time: first gift cards, then **how Shopify dates each line of an edited or returned order**, then **refunds paid onto gift cards that the REST API sometimes missed**. This post explains why each happens and how to fix it.
+That was the exact problem at a US children's clothing brand with 10+ shops and an online store, selling over $10 million a year through Shopify alone. The client trusted Shopify's number and had a deadline, so the reports had to match it exactly, and they didn't. It took four months to find every cause, and even Shopify's support needed time: first gift cards, then **how Shopify dates each line of an edited or returned order**, then **refunds paid onto gift cards that the REST API sometimes missed**. This post explains why each happens and how to fix it.
 
 ## Why don't Shopify sales match the data warehouse?
 
