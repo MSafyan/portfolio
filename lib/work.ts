@@ -863,19 +863,19 @@ export const WORK: CaseStudy[] = [
     name: "Retail numbers that finally match",
     title: "Pink Chicken: Shopify and Apparel Magic Data Warehouse",
     description:
-      "Unified Shopify (about $12M a year, 10 stores and online) and Apparel Magic in Azure, matched sales to Shopify to the cent and caught a costly alert setup.",
+      "Unified Shopify (10 stores and online) and Apparel Magic in Azure, matched sales to Shopify to the cent and caught a costly alert setup.",
     service: "data-engineering",
     role: "Data engineer",
     region: "United States",
     published: "2026-11-16",
     period: "2025 – 2026",
     metrics: [
-      { value: "~$12M", label: "a year in Shopify sales, matched to the cent" },
+      { value: "To the cent", label: "Shopify sales matched, month by month" },
       { value: "10", label: "stores plus online, unified" },
       { value: "$29K → $5", label: "monthly alert estimate, caught before billing" },
     ],
     challenge:
-      "A children's clothing brand sells about $12 million a year through Shopify (10 shops and online), plus wholesale through Apparel Magic. The two systems never agreed, and the warehouse's sales figures never quite matched Shopify's own reports.",
+      "A children's clothing brand sells through Shopify (10 shops and online), plus wholesale through Apparel Magic. The two systems never agreed, and the warehouse's sales figures never quite matched Shopify's own reports.",
     approach: [
       "Built one Azure database, fed by about 45 Data Factory pipelines, holding both Shopify and Apparel Magic data, with rules for which warehouses and shops count as stock.",
       "Traced the sales gap to how Shopify dates each line of edited and refunded orders, and to gift-card refunds the REST API missed, then rebuilt the sales figures on the GraphQL API that records every change.",
@@ -885,7 +885,7 @@ export const WORK: CaseStudy[] = [
     ],
     stack: ["Azure Data Factory", "Azure SQL", "Shopify GraphQL", "Apparel Magic", "Python", "T-SQL", "Power BI"],
     summary:
-      "A children's clothing brand selling about $12 million a year through Shopify had sales and stock spread across Shopify and a wholesale system that never agreed. We built one Azure database fed by about 45 pipelines, and spent four months making its sales figures match Shopify's own reports to the cent.",
+      "A children's clothing brand selling through Shopify had sales and stock spread across Shopify and a wholesale system that never agreed. We built one Azure database fed by about 45 pipelines, and spent four months making its sales figures match Shopify's own reports to the cent.",
     team: "Two developers (subcontracted through a US agency), plus the agency's Power BI developer",
     situation: [
       "The brand sells through 10 shops and its online store on Shopify, and to other retailers through Apparel Magic, a wholesale and warehouse system. Sales, returns and stock lived in both, and the two disagreed.",
