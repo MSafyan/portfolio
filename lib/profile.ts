@@ -39,7 +39,7 @@ export const EXPERIENCE = [
     region: "Sweden",
     role: "Senior back-end and DevOps engineer",
     period: "Sep 2023 – Mar 2026",
-    summary: "Stripe and Swish payments, Twilio messaging, ECS/EKS and Terraform for 10,000+ users.",
+    summary: "Stripe and Swish payments, Twilio messaging, ECS/EKS and Terraform.",
   },
   {
     company: "Wesion (Abundance Movement)",
