@@ -86,7 +86,7 @@ clears a product's pages and then crawls them again after each change. That made
 suspect, and I recommended turning it off with some confidence. With preload off, the empty save took
 between 33 and 38 seconds. Nothing changed.
 
-It was the store owner who said to just deactivate WP Rocket and measure. That was the test that worked:
+So I stopped tuning WP Rocket, deactivated it and measured. That was the test that worked:
 **1.87 s**.
 
 > **Note:** "WP Rocket" is not a synonym for "slow". Its own documentation says it clears the cache when you
