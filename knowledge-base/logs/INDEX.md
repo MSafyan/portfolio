@@ -1,5 +1,10 @@
 # Logs index — newest first
 
+## 2026-12-12 — [session_2026-12-12.md](session_2026-12-12.md)
+
+- 🔒 Exact client money off the site (sizes as ranges only); the retail client anonymised with a redirect from its old address.
+- ✍️ WP Rocket removal credited to Safyan; Shopify post: the client trusted Shopify and had a deadline.
+
 ## 2026-12-09 — [session_2026-12-09.md](session_2026-12-09.md)
 
 - 💡 9 new blog ideas mined from 28 Nov – 9 Dec sessions; 14 existing ideas updated.
