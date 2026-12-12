@@ -34,7 +34,7 @@
 
 - 🔎 "Crawled – not indexed" is new-domain lag; posts already indexed per `pnpm gsc`.
 - 🔗 Site linked from LinkedIn and GitHub; GitHub profile README redesigned (banner, case-study cards).
-- 🔢 Palmetto ~10 pipelines (50+ is Pink Chicken); CVR from Feb 2023; Wesion ended Aug 2026.
+- 🔢 the contractor ran ~10 pipelines (the 50+ belongs to the retail client); CVR from Feb 2023; Wesion ended Aug 2026.
 - 💼 Upwork employment entries updated; title and overview kept (automation positioning).
 
 ## 2026-11-17 — [session_2026-11-17.md](session_2026-11-17.md)
