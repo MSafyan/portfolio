@@ -1,5 +1,11 @@
 # Logs index — newest first
 
+## 2026-12-14 — [session_2026-12-14.md](session_2026-12-14.md)
+
+- 🙈 Own visits skipped: `?notrack` devices and Playwright/Lighthouse load neither GA nor Clarity.
+- 📉 Impressions fell because of one post (laravel migrations, page 4, ~1 a day after its 9 Dec edit); page 1 flat.
+- ✍️ First dev.to cross-post (nvarchar, simpler wording) with a verified canonical to the site.
+
 ## 2026-12-12 — [session_2026-12-12.md](session_2026-12-12.md)
 
 - 🔒 Exact client money off the site (sizes as ranges only); the retail client anonymised with a redirect from its old address.
