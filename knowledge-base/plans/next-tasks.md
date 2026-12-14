@@ -41,6 +41,19 @@ Plan, researched topic list and on-page checklist: **[blog-plan.md](blog-plan.md
 - [ ] Weekly: Search Console → which posts get impressions; Request indexing on each release day.
       `/blog/beaver-builder-to-custom-theme` indexed 2026-11-20. Index state per page: the dashboard, step 1.
 
+## 2b. Rankings and distribution (from 2026-12-14)
+
+- [ ] Wed 16 Dec: check `laravel-generate-migrations-existing-database` impressions. They fell to about 1 a
+      day on 12–13 Dec after the 9 Dec edit. If still near zero, check URL inspection, then decide whether to
+      roll the edit back.
+- [ ] nvarchar post to page 1: "nvarchar(max)" in the title and H1, the length answer in the first paragraph,
+      links to it from the ADF posts ("nvarchar max size" #11, "nvarchar max" #20 on 14 Dec).
+- [ ] Decide whether the site's nvarchar post gets the simpler dev.to wording (now, or after the 16 Dec data).
+- [ ] Share the nvarchar post on LinkedIn, linking the **site** URL, not dev.to.
+- [ ] Cross-post the laravel migrations post to dev.to once its rankings settle (canonical in Advanced Options).
+- [ ] Visit `https://muhammadsafyan.com/?notrack` once on each of Safyan's browsers and phones.
+- [ ] Optional: register `muhammadsufyan.com` (common misspelling) and redirect it here, if available.
+
 ## 3. Analytics gaps (do once traffic starts)
 
 Today: GA4 page views + enhanced measurement, `generate_lead`, `contact_email_click`, `video_play`;
