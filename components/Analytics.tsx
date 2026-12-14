@@ -17,6 +17,18 @@ function addScript(src: string) {
   document.head.appendChild(s);
 }
 
+// The owner's own visits: a device opted out once with ?notrack (?track undoes
+// it), or an automated browser (Playwright, Puppeteer, Lighthouse).
+function ownVisit() {
+  try {
+    const q = new URLSearchParams(window.location.search);
+    if (q.has("notrack")) localStorage.setItem("notrack", "1");
+    if (q.has("track")) localStorage.removeItem("notrack");
+    if (localStorage.getItem("notrack")) return true;
+  } catch {}
+  return navigator.webdriver || /HeadlessChrome|Lighthouse/.test(navigator.userAgent);
+}
+
 // Google Analytics and Microsoft Clarity. Neither is needed to show the page.
 // GA loads once the page has loaded and the browser is idle (or on the first
 // interaction, if sooner), so visits that leave without interacting, and the
@@ -25,7 +37,7 @@ function addScript(src: string) {
 // the scripts arrive is lost.
 export function Analytics({ enabled }: { enabled: boolean }) {
   useEffect(() => {
-    if (!enabled) return;
+    if (!enabled || ownVisit()) return;
     gtag("js", new Date());
 
     let gaLoaded = false;
