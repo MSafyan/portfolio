@@ -84,6 +84,10 @@ change — GitHub caches raw files for 5 minutes). Figures on every profile must
 
 - **GA4**: Google tag `GTM-WCJM6JNH` → stream `G-DQ2H393P77`. Production only.
 - **Clarity**: project `zenl4evg02`. Data Export API token is in `keys/CREDENTIALS.md` (git-ignored).
+- **Own visits are not tracked** (since 2026-12-14): GA and Clarity are skipped on a device opted
+  out once with `https://muhammadsafyan.com/?notrack` (stored in `localStorage`; `?track` undoes
+  it) and in automated browsers (`navigator.webdriver`: Playwright, Puppeteer; Lighthouse). The
+  stats dashboard also drops Pakistan from GA4, Clarity and Search Console.
 - **GA loads after the page's `load` event, once the browser is idle** (`requestIdleCallback`, 4 s
   timeout), or on the first interaction if that comes sooner. Since 2026-12-09, so visits with no
   interaction and the landing page's UTM tags are counted. **Clarity still loads on the first
