@@ -248,7 +248,7 @@ export default async function CaseStudyPage({ params }: Props) {
         <aside className="lg:sticky lg:top-24 lg:self-start">
           <dl className="space-y-5 rounded-3xl border border-line p-6 text-sm">
             <div>
-              <dt className="text-muted">Client</dt>
+              <dt className="text-muted">{study.own ? "My own brand" : "Client"}</dt>
               <dd className="mt-1 font-semibold">{study.client}</dd>
               {study.site && (
                 <dd className="mt-1">

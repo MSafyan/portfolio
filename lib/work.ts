@@ -10,6 +10,8 @@ export type CaseStudy = {
   client: string;
   /** The client's live site, linked from the case study. */
   site?: string;
+  /** My own brand rather than a client's. */
+  own?: boolean;
   /** Headline used for the H1 and the card. */
   name: string;
   title: string;
@@ -1269,6 +1271,105 @@ export const WORK: CaseStudy[] = [
         alt: "Good Deals page listing cars priced under their MMR and vAuto valuations, with the price difference for each",
         width: 1400,
         height: 900,
+      },
+    ],
+  },
+  {
+    slug: "tarmac-tailors",
+    own: true,
+    client: "Tarmac Tailors",
+    site: "https://tarmactailors.com",
+    name: "My own race-leathers brand, from empty repo to indexed site",
+    title: "Tarmac Tailors: A Fast Next.js Site for My Own Brand",
+    description:
+      "How I built the site for my own made-to-measure race leathers brand: static Next.js, 98–100 on mobile Lighthouse, and all 29 pages indexed in three weeks.",
+    service: "full-stack-development",
+    role: "Founder and developer",
+    region: "Pakistan, for riders in the US",
+    published: "2026-12-28",
+    period: "December 2026",
+    metrics: [
+      { value: "98–100", label: "mobile Lighthouse performance" },
+      { value: "29 of 29", label: "pages indexed by Google" },
+      { value: "3 weeks", label: "or less from launch to fully indexed" },
+    ],
+    challenge:
+      "Tarmac Tailors is a new brand with no name recognition, selling something riders research carefully before they buy. The site had to be found and trusted before there was anything to order.",
+    approach: [
+      "Built the site as a Next.js static export, so every page is plain HTML served from a CDN.",
+      "Wrote product pages and rider guides around the questions riders search for, with sources.",
+      "Added a live colour preview to the one-piece and two-piece suit pages.",
+      "Set up structured data, a sitemap, analytics and Search Console from the start.",
+    ],
+    summary:
+      "Tarmac Tailors is my own brand: made-to-measure motorcycle race leathers, cut in Sialkot, Pakistan. I designed and built the site myself. It is still pre-launch, so this is a story about speed and being found on Google, not about sales.",
+    situation: [
+      "A custom race suit is an expensive thing to buy from a brand you have never heard of. Riders compare leather, armour, safety ratings, fit and price before they contact anyone.",
+      "A new domain also starts with no standing on Google. So the site had to load fast on a phone, answer those questions properly and be easy for Google to read from the first day.",
+    ],
+    steps: [
+      {
+        when: "First",
+        title: "A static site with nothing to slow it down",
+        body: "Next.js builds every page to plain HTML ahead of time, and Vercel serves it from its CDN. There is no database or server to wait for.",
+        result: "98–100 for mobile performance on the four live pages tested on 28 December 2026.",
+      },
+      {
+        when: "Then",
+        title: "Guides that answer what riders ask",
+        body: "Eleven guides cover how to measure, how a suit should fit, kangaroo against cowhide, CE ratings, track-day rules and what custom suits cost across brands. Facts were checked against primary sources where they exist, and the sources are listed on the page.",
+        result: "The price comparison is the page Google shows most often.",
+      },
+      {
+        when: "Then",
+        title: "See your colours before you ask",
+        body: "On the one-piece and two-piece suit pages, choosing a base colour, accent or perforation pattern redraws the suit straight away, front and back. It is a drawing made in code, so there are no extra photos to download.",
+        result: "Riders can try a colour scheme without waiting for a mock-up.",
+      },
+      {
+        when: "Alongside",
+        title: "Lighter images",
+        body: "Every photo gets a WebP version in sizes for phones and desktops, with JPEG as the fallback.",
+        result: "The pages measured before and after got 37–49% lighter.",
+      },
+    ],
+    results: [
+      {
+        value: "98–100",
+        label: "Mobile Lighthouse performance",
+        meaning: "Home, products, a suit page and a guide, each tested three times on the live site.",
+      },
+      {
+        value: "29 of 29",
+        label: "Pages indexed",
+        meaning: "Every page in the sitemap is in Google's index, checked in Search Console three weeks after launch.",
+      },
+      {
+        value: "11",
+        label: "Rider guides",
+        meaning: "Each one answers a real question and links to the product it helps with.",
+      },
+    ],
+    hardParts: [
+      {
+        title: "Analytics that looked installed but recorded nothing",
+        body: "For the first week Google Analytics showed no visits at all. The tag loaded without errors, but a small helper passed Google an array where it expects the browser's own arguments object, and Google ignores arrays without a warning. One line fixed it.",
+      },
+      {
+        title: "Product data for things you can't order yet",
+        body: "Google rejects product data that has no price, review or rating, and there are no reviews yet. But nothing is on sale yet. Each product now publishes its expected price range and is marked as unavailable, which is both valid and true.",
+      },
+    ],
+    continued:
+      "The site is live and collecting a waitlist until orders open. New guides are chosen from what Search Console shows riders looking for.",
+    fit: "If you're launching a brand or a product and need a site that is fast and readable by Google from day one, this is how I'd build yours.",
+    stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "Vercel", "Search Console", "GA4"],
+    shots: [
+      {
+        src: "/images/work/tarmac-tailors-home.webp",
+        alt: "Tarmac Tailors home page: the headline Made-to-measure race leathers beside a rider on a black motorcycle at a race track",
+        width: 1384,
+        height: 865,
       },
     ],
   },
