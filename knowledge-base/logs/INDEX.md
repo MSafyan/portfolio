@@ -1,5 +1,10 @@
 # Logs index — newest first
 
+## 2026-12-28 — [session_2026-12-28.md](session_2026-12-28.md)
+
+- 🔎 SEO check: fast and indexed, but impressions down about 90% since late November, overlapping the December core update.
+- 🔗 Tarmac Tailors case study added; the two sites link to each other.
+
 ## 2026-12-14 — [session_2026-12-14.md](session_2026-12-14.md)
 
 - 🙈 Own visits skipped: `?notrack` devices and Playwright/Lighthouse load neither GA nor Clarity.

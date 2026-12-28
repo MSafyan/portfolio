@@ -76,6 +76,7 @@ funnel and seven steps as the Coverage Creatives site-performance page. How it w
 | LinkedIn (`/in/safyanakram/`) | Contact info → Website (Portfolio); Featured link card |
 | GitHub (`MSafyan`) | Website field; bio; profile README (`MSafyan/MSafyan`) — banner, service links, case-study cards using each `opengraph-image` |
 | Upwork | **None, on purpose.** Upwork forbids outside links in profile text; the linked GitHub account is the route |
+| Tarmac Tailors (`tarmactailors.com/about/`, own brand) | Name in the team section; `url` + `sameAs` in its Person schema. This site links back from `/about` and `/work/tarmac-tailors` (since 2026-12-28) |
 
 The GitHub README's banner SVGs live in that repo's `assets/`; their URLs carry `?v=N` (bump it on
 change — GitHub caches raw files for 5 minutes). Figures on every profile must match `lib/work.ts`.
