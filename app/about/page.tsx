@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ContactCta } from "@/components/ContactCta";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
@@ -60,6 +61,22 @@ export default function AboutPage() {
             Most of my clients hire me for one thing — a back end, a pipeline, an integration — and keep me on for
             the next, because I leave systems documented, deployed by automation and cheaper to run than I found
             them.
+          </p>
+          <p>
+            I also run{" "}
+            <a
+              href="https://tarmactailors.com"
+              target="_blank"
+              rel="noopener"
+              className="font-semibold text-accent underline underline-offset-2"
+            >
+              Tarmac Tailors
+            </a>
+            , a made-to-measure motorcycle race leathers brand.{" "}
+            <Link href="/work/tarmac-tailors" className="font-semibold text-accent underline underline-offset-2">
+              Here is how I built its site
+            </Link>
+            .
           </p>
           <p className="text-muted">
             BS Software Engineering, COMSATS University Islamabad. I work in English, with overlap hours for teams in
