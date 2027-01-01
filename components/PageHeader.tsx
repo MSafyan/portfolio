@@ -1,23 +1,27 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { Container, Eyebrow } from "./ui";
+import { Container, Heading } from "./ui";
 
+/** Dark opening of every page. `visual` sits beside the title on wide screens and under it on phones. */
 export function PageHeader({
   crumbs,
-  eyebrow,
   title,
   intro,
+  visual,
+  footer,
   children,
 }: {
   crumbs: { name: string; path: string }[];
-  eyebrow?: string;
   title: string;
   intro?: string;
+  visual?: ReactNode;
+  /** Full-width row at the bottom, e.g. a case study's numbers. */
+  footer?: ReactNode;
   children?: ReactNode;
 }) {
   return (
-    <section className="glow border-b border-line">
-      <Container className="py-14 sm:py-20">
+    <section className="stage overflow-hidden">
+      <Container className="pt-10 pb-14 sm:pt-12 sm:pb-20">
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted">
             {crumbs.map((c, i) => (
@@ -34,14 +38,18 @@ export function PageHeader({
             ))}
           </ol>
         </nav>
-        <div className="mt-8 max-w-3xl">
-          {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-          <h1 className="mt-4 font-serif text-4xl leading-[1.08] font-medium tracking-tight text-balance sm:text-5xl lg:text-6xl">
-            {title}
-          </h1>
-          {intro && <p className="mt-6 text-lg leading-relaxed text-muted text-pretty sm:text-xl">{intro}</p>}
-          {children}
+        <div className={`mt-10 sm:mt-14 ${visual ? "grid items-center gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-16" : ""}`}>
+          <div className={visual ? "" : "max-w-4xl"}>
+            <h1 className="font-serif text-[2.5rem] leading-[1.04] font-medium tracking-[-0.02em] text-pretty sm:text-5xl xl:text-6xl">
+              <Heading text={title} />
+            </h1>
+            {intro && <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted text-pretty">{intro}</p>}
+            {children}
+          </div>
+          {/* Already on screen at load, so its drawings are shown finished. */}
+          {visual && <div className="drawn min-w-0">{visual}</div>}
         </div>
+        {footer && <div className="mt-14">{footer}</div>}
       </Container>
     </section>
   );

@@ -8,31 +8,19 @@ export function Container({ className = "", children }: { className?: string; ch
 /** A full-width tinted band, used on every other section so sections read as separate. */
 export const BAND = "border-y border-line bg-band py-20 sm:py-24";
 
-export function Eyebrow({ children }: { children: ReactNode }) {
-  return (
-    <p className="flex items-center gap-2.5 text-xs font-semibold tracking-[0.14em] text-accent uppercase">
-      <span aria-hidden="true" className="h-px w-6 bg-accent" />
-      {children}
-    </p>
-  );
+/** Heading text that keeps hyphenated words ("e-commerce") on one line. */
+export function Heading({ text }: { text: string }) {
+  return text.split(/(\S+-\S+)/).map((part, i) => (i % 2 ? <span key={i} className="whitespace-nowrap">{part}</span> : part));
 }
 
-export function SectionHeading({
-  id,
-  eyebrow,
-  title,
-  intro,
-}: {
-  id?: string;
-  eyebrow?: string;
-  title: string;
-  intro?: string;
-}) {
+/** Section headings, one size across the site. */
+export const H2 = "font-serif text-4xl leading-[1.05] font-medium tracking-tight text-balance sm:text-5xl";
+
+export function SectionHeading({ id, title, intro }: { id?: string; title: string; intro?: string }) {
   return (
-    <div className="max-w-2xl">
-      {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-      <h2 id={id} className="mt-3 font-serif text-3xl leading-tight font-medium tracking-tight text-balance sm:text-4xl">{title}</h2>
-      {intro && <p className="mt-4 text-lg leading-relaxed text-muted text-pretty">{intro}</p>}
+    <div className="max-w-3xl">
+      <h2 id={id} className={H2}>{title}</h2>
+      {intro && <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted text-pretty">{intro}</p>}
     </div>
   );
 }

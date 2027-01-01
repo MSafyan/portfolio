@@ -60,11 +60,6 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* Soft accent wash behind page headers. A gradient, not a blurred element: no paint cost. */
-.glow {
-  background: radial-gradient(56rem 28rem at 88% -12%, var(--accent-soft), transparent 70%);
-}
-
 ::selection {
   background: var(--accent);
   color: var(--accent-ink);
@@ -227,10 +222,12 @@ body {
   border-color: var(--line);
 }
 
-/* ---------- Home page ---------- */
+/* ---------- Dark stage, drawings and motion ---------- */
 
-/* Dark hero in both themes: re-points the colour tokens, so shared components just work inside it. */
-.stage {
+/* Dark in both themes (page headers, closing section, footer): re-points the colour tokens, so shared
+   components just work inside it. */
+.stage,
+.stage-flat {
   --bg: #17110d;
   --surface: #221a15;
   --ink: #f6f0e8;
@@ -239,11 +236,16 @@ body {
   --accent: #f08a55;
   --accent-ink: #1b120c;
   --accent-soft: #3a2114;
+  --chart-strong: #f08a55;
+  --chart-muted: #98461e;
   color-scheme: dark;
+  background: var(--bg);
+  color: var(--ink);
+}
+.stage {
   background:
     radial-gradient(46rem 34rem at 82% 46%, #4a2412 0%, transparent 70%),
     var(--bg);
-  color: var(--ink);
 }
 
 .pulse {
@@ -312,6 +314,10 @@ body {
       animation: draw-marker linear both;
       animation-timeline: --draw;
       animation-range: entry 60% cover 45%;
+    }
+    .drawn :is(.draw-line, .draw-fade, .draw-bar, .draw-gauge, .draw-pop) {
+      animation: none;
+      stroke-dashoffset: 0;
     }
     .draw-spine {
       transform-origin: top;

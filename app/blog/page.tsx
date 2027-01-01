@@ -34,40 +34,48 @@ export default function BlogPage() {
       <JsonLd data={graph(breadcrumbs(CRUMBS))} />
       <PageHeader
         crumbs={CRUMBS}
-        eyebrow="Blog"
         title="Problems from real projects, and how they were fixed"
         intro="Each article starts with something that broke on a client project — numbers that didn't match, a page that took 30 seconds — then the cause and the fix, with what was measured."
       />
-      <Container className="mt-16">
+      <Container className="mt-20">
         {posts.length === 0 ? (
           <p className="text-lg text-muted">The first articles are on their way.</p>
         ) : (
-          <ul className="grid gap-5 md:grid-cols-2">
-            {posts.map((p) => (
+          <ul className="border-b border-line">
+            {posts.map((p, i) => (
               <li
                 key={p.slug}
-                className="group relative flex flex-col rounded-3xl border border-line bg-surface p-7 transition hover:-translate-y-0.5 hover:border-ink hover:shadow-xl hover:shadow-black/5"
+                className={`group relative grid gap-x-10 gap-y-3 ${i === 0 ? "pb-14" : "border-t border-line py-8 md:grid-cols-[13rem_1fr]"}`}
               >
-                <p className="text-xs font-semibold tracking-wider text-muted uppercase">
-                  {getService(p.service)?.name ?? "Article"} · {p.minutes} min read
+                <p className="text-sm leading-relaxed text-muted">
+                  <span className={i === 0 ? "" : "md:block"}>{p.published ? formatDate(p.published) : "Not yet published"}</span>
+                  <span className={i === 0 ? "" : "md:hidden"}>, </span>
+                  <span>
+                    {getService(p.service)?.name ?? "Article"}, {p.minutes} min
+                  </span>
                   {!isLive(p) && (
-                    <span className="ml-2 rounded-full bg-accent-soft px-2 py-0.5 text-accent normal-case">
+                    <span className="ml-2 rounded-full bg-accent-soft px-2 py-0.5 text-accent">
                       {p.status === "published" ? "Scheduled" : "Draft"}
                     </span>
                   )}
                 </p>
-                <h2 className="mt-3 font-serif text-2xl leading-snug font-medium tracking-tight text-balance">
-                  <Link href={`/blog/${p.slug}`} className="after:absolute after:inset-0">
-                    {p.title}
-                  </Link>
-                </h2>
-                <p className="mt-3 flex-1 leading-relaxed text-muted">{p.description}</p>
-                <p className="mt-6 flex items-center justify-between text-sm">
-                  <span className="text-muted">{p.published ? formatDate(p.published) : "Not yet published"}</span>
-                  <span className="inline-flex items-center gap-1.5 font-semibold text-accent">
-                    Read <Arrow />
-                  </span>
-                </p>
+                <div>
+                  <h2
+                    className={`font-serif font-medium tracking-tight text-balance transition-colors group-hover:text-accent ${
+                      i === 0 ? "max-w-4xl text-4xl leading-[1.05] sm:text-6xl" : "text-2xl leading-snug sm:text-3xl"
+                    }`}
+                  >
+                    <Link href={`/blog/${p.slug}`} className="after:absolute after:inset-0">
+                      {p.title}
+                    </Link>
+                  </h2>
+                  <p className={`mt-3 max-w-2xl leading-relaxed text-muted ${i === 0 ? "text-lg sm:mt-5" : ""}`}>{p.description}</p>
+                  {i === 0 && (
+                    <span className="mt-6 inline-flex items-center gap-1.5 font-semibold text-accent">
+                      Read the latest article <Arrow />
+                    </span>
+                  )}
+                </div>
               </li>
             ))}
           </ul>

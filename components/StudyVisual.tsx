@@ -1,8 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
-import { getService } from "@/lib/services";
 import type { CaseStudy } from "@/lib/work";
-import { Arrow } from "../ui";
 
 /** 19 little sites: the number in the headline, countable. */
 function Sites() {
@@ -61,14 +58,77 @@ function Matching() {
   );
 }
 
+/** Ten shops and the online store, one set of numbers. */
+function Stores() {
+  return (
+    <div aria-hidden="true" className="draw-scope flex h-full items-center p-5">
+      <svg viewBox="0 0 480 300" className="h-full w-full">
+        {Array.from({ length: 11 }, (_, i) => {
+          const x = 35 + i * 41;
+          const online = i === 10;
+          return (
+            <g key={i}>
+              <path d={`M${x} 78C${x} 150 240 120 240 196`} fill="none" pathLength={1} className="draw-line stroke-accent" strokeWidth="2" />
+              <rect x={x - 14} y="46" width="28" height="32" rx={online ? 14 : 5} strokeWidth="2" className={online ? "fill-accent stroke-accent" : "fill-surface stroke-accent"} />
+            </g>
+          );
+        })}
+        <rect x="150" y="194" width="180" height="66" rx="16" className="fill-accent" />
+        <path d="m222 227 12 12 24-26" fill="none" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" className="stroke-accent-ink" />
+      </svg>
+    </div>
+  );
+}
+
+/** One hundred cells: 15 covered at the start, 75 at the end. */
+function Coverage() {
+  return (
+    <div aria-hidden="true" className="draw-scope grid h-full grid-cols-20 content-center gap-1.5 p-6 sm:p-8">
+      {Array.from({ length: 100 }, (_, i) => {
+        // Filled column by column, so the share reads left to right.
+        const n = (i % 20) * 5 + Math.floor(i / 20);
+        const tone = n < 15 ? "bg-accent" : n < 75 ? "draw-pop bg-accent/55" : "border border-accent/35";
+        return <span key={i} className={`aspect-[1/2] rounded-[3px] ${tone}`} style={{ "--i": n / 4 } as React.CSSProperties} />;
+      })}
+    </div>
+  );
+}
+
+/** A rugby league pitch covered in match events. Positions are decorative, not data. */
+function Pitch() {
+  const events = Array.from({ length: 170 }, (_, i) => ({
+    x: 44 + ((i * 83.7 + (i % 7) * 19) % 392),
+    y: 44 + ((i * 47.3 + (i % 5) * 31) % 212),
+    strong: i % 6 === 0,
+  }));
+  return (
+    <div aria-hidden="true" className="flex h-full items-center p-4">
+      <svg viewBox="0 0 480 300" className="h-full w-full">
+        <g fill="none" className="stroke-accent/50" strokeWidth="2">
+          <rect x="30" y="30" width="420" height="240" rx="4" />
+          {[65, 142, 240, 338, 415].map((x) => (
+            <line key={x} x1={x} x2={x} y1="30" y2="270" strokeDasharray={x === 142 || x === 338 ? "6 6" : undefined} />
+          ))}
+        </g>
+        {events.map((e, i) => (
+          <circle key={i} cx={e.x.toFixed(1)} cy={e.y.toFixed(1)} r={e.strong ? 5 : 2.5} className={e.strong ? "fill-accent" : "fill-accent/50"} />
+        ))}
+      </svg>
+    </div>
+  );
+}
+
 const DRAWN: Record<string, () => React.ReactNode> = {
   "insurance-lead-gen-sites": Sites,
   "wesion-ai-matching": Matching,
   "mechanical-contractor-data-warehouse": Tables,
+  "shopify-retail-data-warehouse": Stores,
+  "ecommerce-intelligence-etl": Coverage,
+  "cvr-sports-analytics": Pitch,
 };
 
 /** A live site in the same browser frame on the same ground, or a drawing in the site's own colours. */
-function Visual({ study, wide }: { study: CaseStudy; wide: boolean }) {
+export function StudyVisual({ study, wide = false, priority }: { study: CaseStudy; wide?: boolean; priority?: boolean }) {
   const Drawn = DRAWN[study.slug];
   if (Drawn) return <Drawn />;
   const shot = study.cover ?? study.shots[0];
@@ -83,46 +143,10 @@ function Visual({ study, wide }: { study: CaseStudy; wide: boolean }) {
         alt={shot.alt}
         width={shot.width}
         height={shot.height}
+        priority={priority}
         sizes={wide ? "(min-width: 1024px) 760px, 100vw" : "(min-width: 768px) 540px, 100vw"}
         className="w-full"
       />
     </div>
-  );
-}
-
-/** Home-page case study. `wide` puts picture and text side by side; `flip` swaps them. */
-export function FeaturedWork({ study, wide = false, flip = false }: { study: CaseStudy; wide?: boolean; flip?: boolean }) {
-  return (
-    <article
-      className={`group relative flex flex-col overflow-hidden rounded-3xl border border-line bg-surface transition-shadow hover:shadow-2xl hover:shadow-black/10 ${
-        wide ? "md:col-span-2 lg:grid lg:min-h-[27rem]" : ""
-      } ${wide ? (flip ? "lg:grid-cols-[1fr_1.55fr]" : "lg:grid-cols-[1.55fr_1fr]") : ""}`}
-    >
-      <div className={`relative aspect-[16/10] overflow-hidden bg-accent-soft ${wide ? "lg:aspect-auto" : ""} ${flip ? "lg:order-2" : ""}`}>
-        <Visual study={study} wide={wide} />
-      </div>
-      <div className={`flex flex-1 flex-col p-6 sm:p-8 ${wide ? "lg:justify-center lg:p-10" : ""}`}>
-        <p className="text-sm text-muted">
-          {study.client}, {study.region} · {getService(study.service)?.name}
-        </p>
-        <h3 className={`mt-2 font-serif leading-[1.12] font-medium tracking-tight text-pretty ${wide ? "text-3xl" : "text-2xl sm:text-[1.7rem]"}`}>
-          <Link href={`/work/${study.slug}`} className="after:absolute after:inset-0">
-            {/* Keep hyphenated words ("e-commerce") on one line. */}
-            {study.name.split(/(\S+-\S+)/).map((part, i) => (i % 2 ? <span key={i} className="whitespace-nowrap">{part}</span> : part))}
-          </Link>
-        </h3>
-        <dl className={`mt-6 grid gap-5 ${wide ? "" : "grid-cols-2"}`}>
-          {study.metrics.slice(0, 2).map((m) => (
-            <div key={m.label} className="flex flex-col-reverse justify-end">
-              <dt className="mt-0.5 text-sm text-muted">{m.label}</dt>
-              <dd className="text-xl font-semibold tabular-nums">{m.value}</dd>
-            </div>
-          ))}
-        </dl>
-        <span className={`inline-flex items-center gap-1.5 pt-7 text-sm font-semibold text-accent ${wide ? "" : "mt-auto"}`}>
-          Read the case study <Arrow />
-        </span>
-      </div>
-    </article>
   );
 }

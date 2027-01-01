@@ -1,6 +1,6 @@
 import { REVIEWS } from "@/lib/profile";
 import { SITE } from "@/lib/site";
-import { Arrow, Container } from "../ui";
+import { Arrow, Container, H2 } from "../ui";
 
 // Shortest, most concrete praise first.
 const ORDER = ["Nick Jarvis", "B. Bolliglu", "glowoutapp", "Will Badel", "kiwangreenaway"];
@@ -19,12 +19,12 @@ function Quote({ quote, highlight }: { quote: string; highlight: string }) {
   );
 }
 
-export function Reviews({ headingClass }: { headingClass: string }) {
+export function Reviews() {
   return (
     <section aria-labelledby="reviews-heading" className="mt-24 sm:mt-32">
       <Container className="grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <h2 id="reviews-heading" className={headingClass}>What clients say after the project</h2>
+          <h2 id="reviews-heading" className={H2}>What clients say after the project</h2>
           <p className="mt-8 font-serif text-7xl leading-none font-medium tracking-tight text-accent sm:text-8xl">100%</p>
           <p className="mt-3 max-w-xs text-lg leading-snug text-muted">Job Success Score on Upwork, with the Top Rated badge</p>
           <a

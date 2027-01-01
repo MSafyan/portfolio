@@ -12,7 +12,7 @@ export function Footer() {
   ];
 
   return (
-    <footer className="mt-24 border-t border-line">
+    <footer className="stage-flat border-t border-line">
       <Container className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <p className="font-serif text-xl font-medium">{SITE.name}</p>

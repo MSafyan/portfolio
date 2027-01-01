@@ -3,7 +3,7 @@ export type Shot = { src: string; alt: string; width: number; height: number };
 type Point = { value: number; display: string };
 export type Chart =
   | { type: "beforeAfter"; title: string; before: Point; after: Point; change?: string; source?: string }
-  | { type: "series"; title: string; points: (Point & { label: string })[]; source?: string };
+  | { type: "series"; title: string; points: (Point & { label: string })[]; event?: { date: string; label: string }; source?: string };
 
 export type CaseStudy = {
   slug: string;
@@ -27,7 +27,7 @@ export type CaseStudy = {
   approach: string[];
   stack: string[];
   shots: Shot[];
-  /** Home-page picture: the live site at 1440 × 900, chosen to sit well beside the others. */
+  /** Card picture: the live site at 1440 × 900, chosen to sit well beside the others. Falls back to shots[0]. */
   cover?: Shot;
   /** The hard problems, in the order they came up: what went wrong and what fixed it. */
   hardParts?: { title: string; body: string; figure?: Shot; /** Blog slug that goes deeper. */ post?: string }[];
@@ -62,6 +62,7 @@ export const WORK: CaseStudy[] = [
       {
         type: "series",
         title: "Google impressions per week",
+        event: { date: "13 Oct", label: "New theme live, 13 Oct" },
         points: [
           { label: "20 Sep", value: 137, display: "137" },
           { label: "12 Oct", value: 154, display: "154" },
@@ -1195,6 +1196,7 @@ export const WORK: CaseStudy[] = [
     ],
     video: { id: "3rp6xjwwaK0", start: 19 },
     client: "CarLister",
+    cover: { src: "/images/work/cover-carlister.webp", alt: "CarLister page of cars priced under their market value", width: 1200, height: 750 },
     name: "Automotive pricing intelligence from six data providers",
     title: "CarLister: Automotive Pricing Platform in Next.js and Express",
     description:
@@ -1284,6 +1286,7 @@ export const WORK: CaseStudy[] = [
     own: true,
     client: "Tarmac Tailors",
     site: "https://tarmactailors.com",
+    cover: { src: "/images/work/cover-tarmac-tailors.webp", alt: "Tarmac Tailors home page: made-to-measure race leathers, with a rider at a race track", width: 1600, height: 1000 },
     name: "My own race-leathers brand, from empty repo to indexed site",
     title: "Tarmac Tailors: A Fast Next.js Site for My Own Brand",
     description:
@@ -1393,7 +1396,6 @@ export const MORE_PROJECTS: {
   name: string;
   summary: string;
   stack: string[];
-  shot?: Shot;
 }[] = [
   {
     name: "Helpicon mobile app",
@@ -1404,12 +1406,6 @@ export const MORE_PROJECTS: {
     name: "LegacySuite",
     summary: "Digital legacy and estate planning: wills, beneficiaries, secure password sharing and non-custodial crypto wallet monitoring, with role-based access.",
     stack: ["Angular", "NestJS", "PostgreSQL", "Web3.js"],
-    shot: {
-      src: "/images/work/legacysuite.webp",
-      alt: "LegacySuite home page with the legacy planning dashboard",
-      width: 1600,
-      height: 871,
-    },
   },
   {
     name: "CHAINSCAN NFT explorer",

@@ -13,7 +13,7 @@ export const SITE = {
   locality: "Gujranwala",
   country: "PK",
   countryName: "Pakistan",
-  image: "/images/me/muhammad-safyan-portrait.png",
+  image: "/images/me/muhammad-safyan-large.webp",
   yearsExperience: 5,
   profiles: {
     github: "https://github.com/MSafyan",

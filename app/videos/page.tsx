@@ -25,13 +25,12 @@ export default function VideosPage() {
       <JsonLd data={graph(breadcrumbs(CRUMBS), ...VIDEOS.map((v) => videoNode(v, "/videos")))} />
       <PageHeader
         crumbs={CRUMBS}
-        eyebrow="Videos"
         title="Watch me walk through the work"
         intro="Real projects, recorded on screen: what was built, the hard part, and how I solved it. Jump to any chapter."
       />
-      <Container className="mt-16 space-y-20">
+      <Container className="mt-20 space-y-16 sm:mt-28 sm:space-y-20">
         {VIDEOS.map((v) => (
-          <section key={v.id} id={v.slug} className="scroll-mt-24">
+          <section key={v.id} id={v.slug} className="scroll-mt-24 border-t border-line pt-10 first:border-0 first:pt-0">
             <VideoBlock video={v} headingLevel="h2" />
           </section>
         ))}

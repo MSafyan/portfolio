@@ -12,7 +12,7 @@ const RIGHT = 60;
 const day = (label: string) => Date.parse(`${label} 2026 UTC`) / 86_400_000;
 
 /** One series over time, drawn as the reader scrolls. Values are printed, so nothing depends on hover. */
-export function GrowthChart({ chart, event }: { chart: Series; event: { date: string; label: string } }) {
+export function GrowthChart({ chart }: { chart: Series }) {
   const first = day(chart.points[0].label);
   const span = day(chart.points[chart.points.length - 1].label) - first;
   const max = Math.max(...chart.points.map((p) => p.value));
@@ -20,7 +20,7 @@ export function GrowthChart({ chart, event }: { chart: Series; event: { date: st
   const pts = chart.points.map((p) => ({ ...p, x: px(p.label), y: H - (p.value / max) * (H - TOP) }));
   const line = pts.map((p, i) => `${i ? "L" : "M"}${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join("");
   const last = pts[pts.length - 1];
-  const ex = px(event.date);
+  const event = chart.event && { ...chart.event, x: px(chart.event.date) };
 
   return (
     <div className="draw-scope">
@@ -31,8 +31,12 @@ export function GrowthChart({ chart, event }: { chart: Series; event: { date: st
         aria-label={`${chart.title}: ${chart.points.map((p) => `${p.label} ${p.display}`).join(", ")}`}
       >
         <line x1="0" x2={W} y1={H} y2={H} className="stroke-line" />
-        <line x1={ex} x2={ex} y1={TOP} y2={H} className="stroke-muted" strokeDasharray="3 5" />
-        <text x={ex - 10} y={TOP + 12} textAnchor="end" className="fill-muted text-[14px]">{event.label}</text>
+        {event && (
+          <>
+            <line x1={event.x} x2={event.x} y1={TOP} y2={H} className="stroke-muted" strokeDasharray="3 5" />
+            <text x={event.x - 10} y={TOP + 12} textAnchor="end" className="fill-muted text-[14px]">{event.label}</text>
+          </>
+        )}
         <path d={`${line}L${last.x} ${H}L${pts[0].x} ${H}Z`} className="draw-fade fill-accent-soft" />
         <path d={line} pathLength={1} className="draw-line" fill="none" stroke="var(--chart-strong)" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
         {pts.map((p, i) => (

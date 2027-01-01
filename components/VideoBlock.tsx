@@ -5,10 +5,10 @@ import { YouTube } from "./YouTube";
 export function VideoBlock({ video, start = 0, headingLevel = "h3" }: { video: Video; start?: number; headingLevel?: "h2" | "h3" }) {
   const Heading = headingLevel;
   return (
-    <div className="grid gap-6 lg:grid-cols-[1.5fr_1fr]">
+    <div className="grid items-start gap-8 lg:grid-cols-[1.5fr_1fr] lg:gap-12">
       <YouTube id={video.id} title={video.title} start={start} />
       <div>
-        <Heading className="font-serif text-2xl leading-snug font-medium tracking-tight">{video.title}</Heading>
+        <Heading className="font-serif text-3xl leading-tight font-medium tracking-tight">{video.title}</Heading>
         <p className="mt-2 text-sm text-muted">{fmt(video.duration)} min</p>
         <p className="mt-3 leading-relaxed text-muted">{video.description}</p>
         <ol className="mt-4 space-y-1.5 text-sm">

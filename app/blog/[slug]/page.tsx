@@ -5,7 +5,7 @@ import { ContactCta } from "@/components/ContactCta";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
 import { PostList } from "@/components/PostList";
-import { Arrow, BAND, Container } from "@/components/ui";
+import { Arrow, BAND, Container, H2 } from "@/components/ui";
 import { formatDate, getPost, getPosts, isLive, relatedPosts } from "@/lib/blog";
 import { blogPostNode, breadcrumbs, graph } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
@@ -53,13 +53,19 @@ export default async function PostPage({ params }: Props) {
   return (
     <>
       <JsonLd data={graph(blogPostNode(post), breadcrumbs(crumbs))} />
-      <PageHeader crumbs={crumbs} eyebrow={service?.name ?? "Article"} title={post.title}>
+      <PageHeader crumbs={crumbs} title={post.title}>
         <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
           <span className="font-semibold text-ink">{SITE.name}</span>
           <span aria-hidden="true">·</span>
           {post.published ? <time dateTime={post.published}>{formatDate(post.published)}</time> : <span>Draft</span>}
           <span aria-hidden="true">·</span>
           <span>{post.minutes} min read</span>
+          {service && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span>{service.name}</span>
+            </>
+          )}
         </p>
         {!isLive(post) && (
           <p className="mt-5 inline-block rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent">
@@ -70,7 +76,7 @@ export default async function PostPage({ params }: Props) {
         )}
       </PageHeader>
 
-      <Container className="mt-12 grid gap-14 lg:grid-cols-[1fr_17rem]">
+      <Container className="mt-16 grid gap-14 lg:grid-cols-[1fr_17rem]">
         <article className="prose min-w-0 max-w-2xl" dangerouslySetInnerHTML={{ __html: post.html }} />
 
         <aside className="space-y-5 lg:sticky lg:top-24 lg:self-start">
@@ -103,11 +109,11 @@ export default async function PostPage({ params }: Props) {
       {study && (
         <section aria-labelledby="study-heading" className={`mt-24 ${BAND}`}>
           <Container>
-            <h2 id="study-heading" className="font-serif text-3xl font-medium tracking-tight">
+            <h2 id="study-heading" className={H2}>
               The project behind this article
             </h2>
-            <div className="mt-8 grid gap-6 md:grid-cols-2">
-              <CaseStudyCard study={study} />
+            <div className="mt-10 grid gap-6 md:grid-cols-2">
+              <CaseStudyCard study={study} wide />
             </div>
           </Container>
         </section>
@@ -116,7 +122,7 @@ export default async function PostPage({ params }: Props) {
       {related.length > 0 && (
         <section aria-labelledby="related-heading" className="mt-20">
           <Container>
-            <h2 id="related-heading" className="font-serif text-3xl font-medium tracking-tight">
+            <h2 id="related-heading" className={H2}>
               Related articles
             </h2>
             <div className="mt-8">

@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CaseStudyCard } from "@/components/CaseStudyCard";
+import { CaseStudyGrid } from "@/components/CaseStudyCard";
 import { ContactCta } from "@/components/ContactCta";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
 import { BAND, ButtonLink, Container, SectionHeading, Tag } from "@/components/ui";
+import { SERVICE_VISUALS } from "@/components/ServiceVisuals";
 import { PostList } from "@/components/PostList";
 import { VideoBlock } from "@/components/VideoBlock";
 import { breadcrumbs, faqNode, graph, serviceNode, videoNode } from "@/lib/schema";
@@ -49,13 +50,25 @@ export default async function ServicePage({ params }: Props) {
   const others = MAIN_SERVICES.filter((s) => s.slug !== service.slug);
   const video = videoForService(service.slug);
   const path = `/services/${service.slug}`;
+  const Visual = SERVICE_VISUALS[service.parent ?? service.slug];
 
   return (
     <>
       <JsonLd
         data={graph(serviceNode(service), breadcrumbs(crumbs), faqNode(service.faqs), ...(video ? [videoNode(video, path)] : []))}
       />
-      <PageHeader crumbs={crumbs} eyebrow={service.name} title={service.h1} intro={service.intro}>
+      <PageHeader
+        crumbs={crumbs}
+        title={service.h1}
+        intro={service.intro}
+        visual={
+          Visual && (
+            <div className="group h-80 overflow-hidden rounded-3xl border border-line bg-surface sm:h-96">
+              <Visual />
+            </div>
+          )
+        }
+      >
         <div className="mt-8 flex flex-wrap gap-3">
           <ButtonLink href="/contact" data-cta="service">
             Discuss your project
@@ -66,13 +79,13 @@ export default async function ServicePage({ params }: Props) {
         </div>
       </PageHeader>
 
-      <section aria-labelledby="fit-heading" className="mt-20">
-        <Container className="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
-          <SectionHeading id="fit-heading" eyebrow="Is this you?" title="This is a good fit if…" />
-          <ul className="grid gap-3">
+      <section aria-labelledby="fit-heading" className="mt-20 sm:mt-28">
+        <Container className="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
+          <SectionHeading id="fit-heading" title="This is a good fit if…" />
+          <ul className="divide-y divide-line border-y border-line">
             {service.forYouIf.map((item) => (
-              <li key={item} className="flex gap-3 rounded-2xl border border-line bg-surface p-5 text-lg leading-relaxed">
-                <svg aria-hidden="true" viewBox="0 0 20 20" className="mt-1.5 size-4 shrink-0 text-accent" fill="none" stroke="currentColor" strokeWidth="2.2">
+              <li key={item} className="flex gap-4 py-6 font-serif text-xl leading-snug sm:text-2xl">
+                <svg aria-hidden="true" viewBox="0 0 20 20" className="mt-1 size-5 shrink-0 text-accent" fill="none" stroke="currentColor" strokeWidth="2.2">
                   <path d="m4 10.5 4 4 8-9" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
                 {item}
@@ -82,12 +95,12 @@ export default async function ServicePage({ params }: Props) {
         </Container>
       </section>
 
-      <section aria-labelledby="deliver-heading" className={`mt-24 ${BAND}`}>
+      <section aria-labelledby="deliver-heading" className={`mt-24 sm:mt-32 ${BAND}`}>
         <Container>
-          <SectionHeading id="deliver-heading" eyebrow="What you get" title={`What ${midSentence(service.name)} covers`} />
-          <div className="mt-10 grid gap-5 sm:grid-cols-2">
+          <SectionHeading id="deliver-heading" title={`What ${midSentence(service.name)} covers`} />
+          <div className="mt-12 grid gap-x-14 gap-y-10 sm:grid-cols-2">
             {service.deliverables.map((d) => (
-              <div key={d.title} className="rounded-3xl border border-line bg-surface p-7">
+              <div key={d.title} className="border-t-2 border-accent pt-5">
                 <h3 className="font-serif text-2xl font-medium tracking-tight">{d.title}</h3>
                 <p className="mt-3 leading-relaxed text-muted">{d.body}</p>
               </div>
@@ -114,17 +127,15 @@ export default async function ServicePage({ params }: Props) {
         </Container>
       </section>
 
-      <section id="work" aria-labelledby="work-heading" className="mt-24 scroll-mt-24">
+      <section id="work" aria-labelledby="work-heading" className="mt-24 sm:mt-32 scroll-mt-24">
         <Container>
-          <SectionHeading id="work-heading" eyebrow="Proof" title={`${service.name} case studies`} />
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
-            {work.map((w) => (
-              <CaseStudyCard key={w.slug} study={w} />
-            ))}
+          <SectionHeading id="work-heading" title={`${service.name} case studies`} />
+          <div className="mt-10">
+            <CaseStudyGrid studies={work} />
           </div>
           {posts.length > 0 && (
             <>
-              <h3 className="mt-14 font-serif text-2xl font-medium tracking-tight">Articles</h3>
+              <h3 className="mt-16 font-serif text-3xl font-medium tracking-tight">Articles</h3>
               <div className="mt-6">
                 <PostList posts={posts} />
               </div>
@@ -134,9 +145,9 @@ export default async function ServicePage({ params }: Props) {
       </section>
 
       {video && (
-        <section aria-labelledby="video-heading" className="mt-24">
+        <section aria-labelledby="video-heading" className="mt-24 sm:mt-32">
           <Container>
-            <SectionHeading id="video-heading" eyebrow="Walkthrough" title="See the work, not just the list" />
+            <SectionHeading id="video-heading" title="See the work, not just the list" />
             <div className="mt-10">
               <VideoBlock video={video} />
             </div>
@@ -144,9 +155,9 @@ export default async function ServicePage({ params }: Props) {
         </section>
       )}
 
-      <section aria-labelledby="faq-heading" className={`mt-24 ${BAND}`}>
-        <Container className="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
-          <SectionHeading id="faq-heading" eyebrow="FAQ" title="Common questions" />
+      <section aria-labelledby="faq-heading" className={`mt-24 sm:mt-32 ${BAND}`}>
+        <Container className="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
+          <SectionHeading id="faq-heading" title="Common questions" />
           <div className="divide-y divide-line border-y border-line">
             {service.faqs.map((f) => (
               <details key={f.q} className="group py-5" name="faq">
@@ -163,7 +174,7 @@ export default async function ServicePage({ params }: Props) {
         </Container>
       </section>
 
-      <section aria-labelledby="more-heading" className="mt-24">
+      <section aria-labelledby="more-heading" className="mt-24 sm:mt-32">
         <Container>
           <h2 id="more-heading" className="text-sm font-semibold">
             Other services

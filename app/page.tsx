@@ -2,12 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { VideoBlock } from "@/components/VideoBlock";
 import { ContactCta } from "@/components/ContactCta";
-import { FeaturedWork } from "@/components/home/FeaturedWork";
-import { GrowthChart } from "@/components/home/GrowthChart";
+import { CaseStudyCard } from "@/components/CaseStudyCard";
+import { GrowthChart } from "@/components/GrowthChart";
 import { Reviews } from "@/components/home/Reviews";
-import { SERVICE_VISUALS } from "@/components/home/ServiceVisuals";
+import { SERVICE_VISUALS } from "@/components/ServiceVisuals";
 import { SystemDiagram } from "@/components/home/SystemDiagram";
-import { Arrow, BAND, ButtonLink, Container } from "@/components/ui";
+import { Arrow, BAND, ButtonLink, Container, H2 } from "@/components/ui";
 import { CERTIFICATIONS } from "@/lib/profile";
 import { buildMetadata } from "@/lib/seo";
 import { MAIN_SERVICES } from "@/lib/services";
@@ -54,8 +54,6 @@ const FEATURED = [
   "mechanical-contractor-data-warehouse",
 ].flatMap((slug) => WORK.filter((w) => w.slug === slug));
 const IMPRESSIONS = WORK.find((w) => w.slug === "brickdistrict-seo-ecommerce")?.charts?.find((c) => c.type === "series");
-const H2 = "font-serif text-4xl leading-[1.05] font-medium tracking-tight text-balance sm:text-5xl";
-
 export default function Home() {
   return (
     <>
@@ -64,7 +62,7 @@ export default function Home() {
           <div>
             <p className="flex items-center gap-3 text-sm font-medium">
               <Image
-                src="/images/me/muhammad-safyan-large.webp"
+                src={SITE.image}
                 alt=""
                 width={900}
                 height={1200}
@@ -112,7 +110,7 @@ export default function Home() {
           </p>
           {IMPRESSIONS?.type === "series" && (
             <figure className="mt-12">
-              <GrowthChart chart={IMPRESSIONS} event={{ date: "13 Oct", label: "New theme live, 13 Oct" }} />
+              <GrowthChart chart={IMPRESSIONS} />
               <figcaption className="mt-4 text-sm text-muted">
                 Google Search Console, 20 Sep to 7 Dec 2026. Each point is the 7 days ending that date.
               </figcaption>
@@ -178,7 +176,7 @@ export default function Home() {
           </div>
           <div className="mt-12 grid gap-6 md:grid-cols-2">
             {FEATURED.map((w, i) => (
-              <FeaturedWork key={w.slug} study={w} wide={i === 0 || i === FEATURED.length - 1} flip={i === FEATURED.length - 1} />
+              <CaseStudyCard key={w.slug} study={w} wide={i === 0 || i === FEATURED.length - 1} flip={i === FEATURED.length - 1} />
             ))}
           </div>
         </Container>
@@ -201,7 +199,7 @@ export default function Home() {
       <section aria-labelledby="process-heading" className={`mt-24 sm:mt-32 ${BAND}`}>
         <Container className="grid items-center gap-12 lg:grid-cols-[1fr_1.35fr] lg:gap-20">
           <Image
-            src="/images/me/muhammad-safyan-large.webp"
+            src={SITE.image}
             alt={`${SITE.name}, full-stack, AI and data engineer`}
             width={900}
             height={1200}
@@ -237,7 +235,7 @@ export default function Home() {
         </Container>
       </section>
 
-      <Reviews headingClass={H2} />
+      <Reviews />
 
       <ContactCta />
     </>

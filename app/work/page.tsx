@@ -1,15 +1,13 @@
-import { CaseStudyCard } from "@/components/CaseStudyCard";
+import { CaseStudyGrid } from "@/components/CaseStudyCard";
 import { ContactCta } from "@/components/ContactCta";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
-import { BAND, Container } from "@/components/ui";
+import { BAND, Container, H2 } from "@/components/ui";
 import { breadcrumbs, graph } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 import { MAIN_SERVICES } from "@/lib/services";
 import { absoluteUrl } from "@/lib/site";
-import Image from "next/image";
 import { MORE_PROJECTS, WORK } from "@/lib/work";
-import { Tag } from "@/components/ui";
 
 export const metadata = buildMetadata({
   title: "Case Studies: SaaS, AI and Data Engineering Projects",
@@ -24,6 +22,10 @@ const CRUMBS = [
 ];
 
 export default function WorkPage() {
+  // Technical SEO work is filed under its main service, so that group would be empty here.
+  const groups = MAIN_SERVICES.map((service) => ({ service, items: WORK.filter((w) => w.service === service.slug) })).filter(
+    (g) => g.items.length > 0,
+  );
   return (
     <>
       <JsonLd
@@ -39,54 +41,32 @@ export default function WorkPage() {
       />
       <PageHeader
         crumbs={CRUMBS}
-        eyebrow="Case studies"
         title="Production work, with the results measured"
         intro={`${WORK.length} case studies from projects that shipped to real users — the problem, what I built, the hard parts and what changed, in numbers — plus ${MORE_PROJECTS.length} earlier builds.`}
       />
-      {MAIN_SERVICES.map((s, i) => {
-        const items = WORK.filter((w) => w.service === s.slug);
-        return (
-          <section key={s.slug} aria-labelledby={`${s.slug}-heading`} className={i % 2 ? `mt-20 ${BAND}` : "mt-20"}>
-            <Container>
-              <h2 id={`${s.slug}-heading`} className="font-serif text-3xl font-medium tracking-tight">
-                {s.name}
-              </h2>
-              <div className="mt-8 grid gap-6 md:grid-cols-2">
-                {items.map((w) => (
-                  <CaseStudyCard key={w.slug} study={w} />
-                ))}
-              </div>
-            </Container>
-          </section>
-        );
-      })}
-      <section aria-labelledby="more-heading" className="mt-24">
+      {groups.map(({ service, items }, i) => (
+        <section key={service.slug} aria-labelledby={`${service.slug}-heading`} className={i % 2 ? `mt-24 sm:mt-32 ${BAND}` : "mt-20 sm:mt-28"}>
+          <Container>
+            <h2 id={`${service.slug}-heading`} className={H2}>
+              {service.name}
+            </h2>
+            <div className="mt-10">
+              <CaseStudyGrid studies={items} flip={i % 2 === 1} />
+            </div>
+          </Container>
+        </section>
+      ))}
+      <section aria-labelledby="more-heading" className="mt-24 sm:mt-32">
         <Container>
-          <h2 id="more-heading" className="font-serif text-3xl font-medium tracking-tight">
-            More projects
-          </h2>
-          <p className="mt-3 max-w-2xl text-lg text-muted">Earlier and smaller builds — web, mobile and automation.</p>
-          <ul className="mt-8 grid items-start gap-5 md:grid-cols-2">
+          <h2 id="more-heading" className={H2}>More projects</h2>
+          <p className="mt-5 max-w-2xl text-lg text-muted">Earlier and smaller builds: web, mobile and automation.</p>
+          <ul className="mt-10 border-b border-line">
             {MORE_PROJECTS.map((p) => (
-              <li key={p.name} className="flex flex-col overflow-hidden rounded-3xl border border-line bg-surface">
-                {p.shot && (
-                  <Image
-                    src={p.shot.src}
-                    alt={p.shot.alt}
-                    width={p.shot.width}
-                    height={p.shot.height}
-                    sizes="(min-width: 768px) 560px, 100vw"
-                    className="aspect-[16/9] w-full border-b border-line object-cover object-top"
-                  />
-                )}
-                <div className="flex flex-1 flex-col p-6">
-                  <h3 className="font-serif text-xl font-medium">{p.name}</h3>
-                  <p className="mt-2 flex-1 leading-relaxed text-muted">{p.summary}</p>
-                  <ul className="mt-4 flex flex-wrap gap-1.5">
-                    {p.stack.map((t) => (
-                      <Tag key={t}>{t}</Tag>
-                    ))}
-                  </ul>
+              <li key={p.name} className="grid gap-x-10 gap-y-2 border-t border-line py-7 md:grid-cols-[1fr_1.8fr]">
+                <h3 className="font-serif text-2xl font-medium tracking-tight">{p.name}</h3>
+                <div>
+                  <p className="leading-relaxed text-muted">{p.summary}</p>
+                  <p className="mt-2 text-sm font-medium">{p.stack.join(", ")}</p>
                 </div>
               </li>
             ))}

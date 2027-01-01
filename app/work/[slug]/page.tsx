@@ -1,13 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CaseStudyCard } from "@/components/CaseStudyCard";
+import { CaseStudyGrid } from "@/components/CaseStudyCard";
 import { ChartCard } from "@/components/Charts";
 import { ContactCta } from "@/components/ContactCta";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
 import { PostList } from "@/components/PostList";
-import { Arrow, BAND, Container, Tag } from "@/components/ui";
+import { StudyVisual } from "@/components/StudyVisual";
+import { Arrow, BAND, Container, H2, Tag } from "@/components/ui";
 import { YouTube } from "@/components/YouTube";
 import { breadcrumbs, caseStudyNode, graph, videoNode } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
@@ -16,6 +17,9 @@ import { getService } from "@/lib/services";
 import { midSentence } from "@/lib/text";
 import { fmt, getVideo } from "@/lib/videos";
 import { WORK, getCaseStudy } from "@/lib/work";
+
+// Before/after charts per row; one alone stays at reading width.
+const CHART_COLUMNS: Record<number, string> = { 1: "max-w-2xl", 2: "md:grid-cols-2" };
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -51,33 +55,38 @@ export default async function CaseStudyPage({ params }: Props) {
   const live = publishedPosts();
   const postLink = (slug?: string) => (slug ? live.find((p) => p.slug === slug) : undefined);
   const story = !!study.steps;
-  const H2 = "mt-14 font-serif text-3xl font-medium tracking-tight";
+  const BODY_H2 = "mt-20 font-serif text-3xl font-medium tracking-tight sm:text-4xl";
 
   return (
     <>
       <JsonLd
         data={graph(caseStudyNode(study), breadcrumbs(crumbs), ...(video ? [videoNode(video, `/work/${study.slug}`)] : []))}
       />
-      <PageHeader crumbs={crumbs} eyebrow={study.client} title={study.name} intro={study.description} />
-
-      <Container className="mt-12">
-        <dl className="grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-3">
-          {study.metrics.map((m) => (
-            <div key={m.label} className="bg-surface p-6">
-              <dt className="sr-only">{m.label}</dt>
-              <dd>
-                <span className="block font-serif text-4xl font-medium text-accent tabular-nums">{m.value}</span>
-                <span className="mt-1 block text-muted">{m.label}</span>
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </Container>
+      <PageHeader
+        crumbs={crumbs}
+        title={study.name}
+        intro={study.description}
+        visual={
+          <div className="relative aspect-[16/11] overflow-hidden rounded-3xl border border-line bg-accent-soft">
+            <StudyVisual study={study} priority />
+          </div>
+        }
+        footer={
+          <dl className="grid gap-8 border-t border-line pt-8 sm:grid-cols-3">
+            {study.metrics.map((m) => (
+              <div key={m.label} className="flex flex-col-reverse justify-end">
+                <dt className="mt-1.5 text-muted">{m.label}</dt>
+                <dd className="font-serif text-4xl font-medium tracking-tight text-accent lg:text-5xl">{m.value}</dd>
+              </div>
+            ))}
+          </dl>
+        }
+      />
 
       {study.charts && (
-        <Container className="mt-6">
+        <Container className="mt-20">
           <h2 className="sr-only">Results in charts</h2>
-          <div className={`grid gap-5 ${study.charts.length > 1 ? "md:grid-cols-2" : ""}`}>
+          <div className={`grid gap-x-10 gap-y-14 ${CHART_COLUMNS[study.charts.filter((c) => c.type === "beforeAfter").length] ?? "md:grid-cols-3"}`}>
             {study.charts.map((c) => (
               <ChartCard key={c.title} chart={c} />
             ))}
@@ -85,33 +94,36 @@ export default async function CaseStudyPage({ params }: Props) {
         </Container>
       )}
 
-      <Container className="mt-16 grid gap-14 lg:grid-cols-[1fr_18rem]">
+      <Container className="mt-20 grid gap-14 lg:grid-cols-[1fr_18rem] lg:gap-20">
         <article className="max-w-2xl">
           {story ? (
             <>
               {study.summary && (
-                <div className="rounded-3xl border border-line bg-surface p-6">
-                  <h2 className="text-sm font-semibold tracking-wide text-accent uppercase">In short</h2>
-                  <p className="mt-2 text-lg leading-relaxed">{study.summary}</p>
-                </div>
+                <>
+                  <h2 className="sr-only">In short</h2>
+                  <p className="font-serif text-2xl leading-[1.45] text-pretty sm:text-[1.7rem]">{study.summary}</p>
+                </>
               )}
 
-              <h2 className={study.summary ? H2 : "font-serif text-3xl font-medium tracking-tight"}>The situation</h2>
+              <h2 className={study.summary ? BODY_H2 : BODY_H2.replace("mt-20 ", "")}>The situation</h2>
               <div className="mt-4 space-y-4 text-lg leading-relaxed text-muted">
                 {(study.situation ?? [study.challenge]).map((para) => (
                   <p key={para}>{para}</p>
                 ))}
               </div>
 
-              <h2 className={H2}>What we did, step by step</h2>
-              <ol className="mt-8 space-y-8 border-l border-line pl-6">
+              <h2 className={BODY_H2}>What we did, step by step</h2>
+              <div className="relative mt-10">
+                <span aria-hidden="true" className="absolute top-3 bottom-3 left-[7px] w-0.5 bg-line" />
+                <span aria-hidden="true" className="draw-spine absolute top-3 bottom-3 left-[7px] w-0.5 bg-accent" />
+                <ol className="relative space-y-11">
                 {study.steps!.map((step) => {
                   const post = postLink(step.post);
                   return (
-                    <li key={step.title} className="relative">
-                      <span className="absolute top-2 -left-[1.95rem] size-3 rounded-full border-2 border-accent bg-bg" aria-hidden />
+                    <li key={step.title} className="relative pl-10">
+                      <span className="absolute top-1 left-0 size-4 rounded-full border-[3px] border-accent bg-bg" aria-hidden />
                       <p className="text-sm font-semibold text-accent tabular-nums">{step.when}</p>
-                      <h3 className="mt-1 text-xl font-semibold">{step.title}</h3>
+                      <h3 className="mt-1 font-serif text-2xl font-medium tracking-tight">{step.title}</h3>
                       <p className="mt-2 leading-relaxed text-muted">{step.body}</p>
                       {step.result && (
                         <p className="mt-2 leading-relaxed">
@@ -127,15 +139,16 @@ export default async function CaseStudyPage({ params }: Props) {
                     </li>
                   );
                 })}
-              </ol>
+                </ol>
+              </div>
 
               {study.results && (
                 <>
-                  <h2 className={H2}>Results</h2>
+                  <h2 className={BODY_H2}>Results</h2>
                   <dl className="mt-6 divide-y divide-line border-y border-line">
                     {study.results.map((r) => (
-                      <div key={r.label} className="grid gap-1 py-5 sm:grid-cols-[11rem_1fr] sm:gap-6">
-                        <dt className="font-serif text-2xl font-medium text-accent tabular-nums">{r.value}</dt>
+                      <div key={r.label} className="grid gap-1 py-7 sm:grid-cols-[13rem_1fr] sm:gap-8">
+                        <dt className="font-serif text-4xl leading-none font-medium tracking-tight text-accent">{r.value}</dt>
                         <dd>
                           <p className="font-semibold">{r.label}</p>
                           <p className="mt-1 leading-relaxed text-muted">{r.meaning}</p>
@@ -148,10 +161,10 @@ export default async function CaseStudyPage({ params }: Props) {
             </>
           ) : (
             <>
-              <h2 className="font-serif text-3xl font-medium tracking-tight">The problem</h2>
+              <h2 className={BODY_H2.replace("mt-20 ", "")}>The problem</h2>
               <p className="mt-4 text-lg leading-relaxed text-muted">{study.challenge}</p>
 
-              <h2 className={H2}>What I built</h2>
+              <h2 className={BODY_H2}>What I built</h2>
               <ol className="mt-6 space-y-5">
                 {study.approach.map((step, i) => (
                   <li key={step} className="flex gap-4 text-lg leading-relaxed">
@@ -165,11 +178,11 @@ export default async function CaseStudyPage({ params }: Props) {
 
           {study.hardParts && (
             <>
-              <h2 className="mt-14 font-serif text-3xl font-medium tracking-tight">The hard parts</h2>
-              <div className="mt-6 space-y-5">
+              <h2 className={BODY_H2}>The hard parts</h2>
+              <div className="mt-8 space-y-12">
                 {study.hardParts.map((h) => (
-                  <div key={h.title} className="rounded-2xl border-l-2 border-accent bg-surface py-4 pr-5 pl-5">
-                    <h3 className="text-lg font-semibold">{h.title}</h3>
+                  <div key={h.title}>
+                    <h3 className="font-serif text-2xl font-medium tracking-tight">{h.title}</h3>
                     <p className="mt-2 leading-relaxed text-muted">{h.body}</p>
                     {postLink(h.post) && (
                       <Link href={`/blog/${h.post}`} className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-accent">
@@ -196,15 +209,15 @@ export default async function CaseStudyPage({ params }: Props) {
 
           {study.continued && (
             <>
-              <h2 className={H2}>How it continued</h2>
+              <h2 className={BODY_H2}>How it continued</h2>
               <p className="mt-4 text-lg leading-relaxed text-muted">{study.continued}</p>
             </>
           )}
 
           {study.fit && (
-            <div className="mt-14 rounded-3xl border border-accent/40 bg-surface p-6">
-              <h2 className="text-xl font-semibold">Is this you?</h2>
-              <p className="mt-2 leading-relaxed text-muted">{study.fit}</p>
+            <div className="mt-20 rounded-3xl bg-accent-soft p-8">
+              <h2 className="font-serif text-3xl font-medium tracking-tight">Is this you?</h2>
+              <p className="mt-3 text-lg leading-relaxed">{study.fit}</p>
               <Link href="/contact" className="mt-3 inline-flex items-center gap-1 font-semibold text-accent">
                 Tell me about your project <Arrow />
               </Link>
@@ -213,7 +226,7 @@ export default async function CaseStudyPage({ params }: Props) {
 
           {video && (
             <>
-              <h2 className="mt-14 font-serif text-3xl font-medium tracking-tight">Watch the walkthrough</h2>
+              <h2 className={BODY_H2}>Watch the walkthrough</h2>
               <p className="mt-3 text-muted">
                 Starts at {fmt(study.video!.start)} in &ldquo;{video.title}&rdquo;.
               </p>
@@ -225,7 +238,7 @@ export default async function CaseStudyPage({ params }: Props) {
 
           {study.shots.length > 0 && (
             <>
-              <h2 className="mt-14 font-serif text-3xl font-medium tracking-tight">Screens</h2>
+              <h2 className={BODY_H2}>Screens</h2>
               <div className={`mt-6 grid gap-5 ${portrait ? "grid-cols-2" : ""}`}>
                 {study.shots.map((shot) => (
                   <figure key={shot.src}>
@@ -297,9 +310,9 @@ export default async function CaseStudyPage({ params }: Props) {
       </Container>
 
       {posts.length > 0 && (
-        <section aria-labelledby="posts-heading" className="mt-20">
+        <section aria-labelledby="posts-heading" className="mt-24 sm:mt-32">
           <Container>
-            <h2 id="posts-heading" className="font-serif text-3xl font-medium tracking-tight">
+            <h2 id="posts-heading" className={H2}>
               Articles from this project
             </h2>
             <div className="mt-8">
@@ -310,21 +323,19 @@ export default async function CaseStudyPage({ params }: Props) {
       )}
 
       {related.length > 0 && (
-        <section aria-labelledby="related-heading" className={`mt-24 ${BAND}`}>
+        <section aria-labelledby="related-heading" className={`mt-24 sm:mt-32 ${BAND} border-b-0`}>
           <Container>
-            <h2 id="related-heading" className="font-serif text-3xl font-medium tracking-tight">
+            <h2 id="related-heading" className={H2}>
               More {midSentence(service.name)} work
             </h2>
-            <div className="mt-8 grid gap-6 md:grid-cols-2">
-              {related.map((w) => (
-                <CaseStudyCard key={w.slug} study={w} />
-              ))}
+            <div className="mt-10">
+              <CaseStudyGrid studies={related} />
             </div>
           </Container>
         </section>
       )}
 
-      <ContactCta title="Want results like these on your project?" />
+      <ContactCta title="Want results like these on your project?" flush={related.length > 0} />
     </>
   );
 }

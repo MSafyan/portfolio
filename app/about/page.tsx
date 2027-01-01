@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ContactCta } from "@/components/ContactCta";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
-import { BAND, Container, SectionHeading, Tag } from "@/components/ui";
+import { BAND, Container, SectionHeading } from "@/components/ui";
 import { midSentence } from "@/lib/text";
 import { CERTIFICATIONS, EXPERIENCE, SKILLS } from "@/lib/profile";
 import { PERSON_ID, breadcrumbs, graph } from "@/lib/schema";
@@ -35,24 +35,24 @@ export default function AboutPage() {
       />
       <PageHeader
         crumbs={CRUMBS}
-        eyebrow="About"
         title="Engineer first, with the whole system in view"
         intro={`I'm ${SITE.name}, a ${midSentence(SITE.jobTitle)} based in ${SITE.location}, ${SITE.countryName}. For over five years I have owned products end to end for clients in the US, UK, Canada, Sweden, Saudi Arabia and Australia — from the interface and the API to the data warehouse and the cloud underneath.`}
-      />
-
-      <Container className="mt-16 grid gap-14 lg:grid-cols-[18rem_1fr]">
-        <div>
+        visual={
           <Image
             src={SITE.image}
             alt={`Portrait of ${SITE.name}`}
-            width={225}
-            height={300}
-            sizes="(min-width: 1024px) 288px, 60vw"
-            className="aspect-[3/4] w-full max-w-72 rounded-3xl object-cover"
+            width={900}
+            height={1200}
+            priority
+            sizes="(min-width: 1024px) 480px, 100vw"
+            className="aspect-[4/5] w-full rounded-3xl object-cover object-top"
           />
-        </div>
-        <div className="max-w-2xl space-y-5 text-lg leading-relaxed">
-          <p>
+        }
+      />
+
+      <Container className="mt-20 sm:mt-28">
+        <div className="max-w-3xl space-y-6 text-lg leading-relaxed">
+          <p className="font-serif text-2xl leading-[1.45] text-pretty sm:text-3xl sm:leading-[1.4]">
             I like the work most companies find awkward: the payment flow that has to be right, the warehouse where
             two systems disagree about the same sale, the AI feature that works in a demo but costs too much in
             production. I find the cause, fix it properly and write down why.
@@ -85,29 +85,37 @@ export default function AboutPage() {
         </div>
       </Container>
 
-      <section aria-labelledby="experience-heading" className="mt-24">
+      <section aria-labelledby="experience-heading" className="mt-24 sm:mt-32">
         <Container>
-          <SectionHeading id="experience-heading" eyebrow="Experience" title="Recent roles" />
-          <ol className="mt-10 divide-y divide-line border-y border-line">
-            {EXPERIENCE.map((e) => (
-              <li key={e.company} className="grid gap-2 py-6 md:grid-cols-[14rem_1fr] md:gap-8">
-                <p className="text-sm text-muted tabular-nums">{e.period}</p>
-                <div>
-                  <h3 className="text-lg font-semibold">
-                    {e.role} · {e.company}
-                    <span className="font-normal text-muted"> ({e.region})</span>
-                  </h3>
-                  <p className="mt-1 leading-relaxed text-muted">{e.summary}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+          <SectionHeading id="experience-heading" title="Recent roles" />
+          <div className="relative mt-12">
+            <span aria-hidden="true" className="absolute top-3 bottom-3 left-[7px] w-0.5 bg-line" />
+            <span aria-hidden="true" className="draw-spine absolute top-3 bottom-3 left-[7px] w-0.5 bg-accent" />
+            <ol className="relative space-y-10">
+              {EXPERIENCE.map((e) => (
+                <li key={e.company} className="relative grid gap-x-10 gap-y-1 pl-10 md:grid-cols-[13rem_1fr]">
+                  <span
+                    aria-hidden="true"
+                    className={`absolute top-1.5 left-0 size-4 rounded-full border-[3px] border-accent ${e.period.includes("present") ? "bg-accent" : "bg-bg"}`}
+                  />
+                  <p className="pt-1 text-sm text-muted tabular-nums">{e.period}</p>
+                  <div>
+                    <h3 className="font-serif text-2xl font-medium tracking-tight">
+                      {e.company} <span className="text-muted">({e.region})</span>
+                    </h3>
+                    <p className="mt-1 font-semibold">{e.role}</p>
+                    <p className="mt-1 max-w-2xl leading-relaxed text-muted">{e.summary}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
         </Container>
       </section>
 
-      <section aria-labelledby="certs-heading" className={`mt-24 ${BAND}`}>
+      <section aria-labelledby="certs-heading" className={`mt-24 sm:mt-32 ${BAND}`}>
         <Container>
-          <SectionHeading id="certs-heading" eyebrow="Certifications" title="Verified on Credly" />
+          <SectionHeading id="certs-heading" title="Verified on Credly" />
           <ul className="mt-10 grid gap-5 md:grid-cols-3">
             {CERTIFICATIONS.map((c) => (
               <li key={c.name}>
@@ -139,20 +147,14 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section aria-labelledby="skills-heading" className="mt-24">
+      <section aria-labelledby="skills-heading" className="mt-24 sm:mt-32">
         <Container>
-          <SectionHeading id="skills-heading" eyebrow="Skills" title="Tools I use in production" />
-          <dl className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          <SectionHeading id="skills-heading" title="Tools I use in production" />
+          <dl className="mt-10 border-b border-line">
             {SKILLS.map((s) => (
-              <div key={s.group}>
-                <dt className="text-sm font-semibold">{s.group}</dt>
-                <dd className="mt-3">
-                  <ul className="flex flex-wrap gap-1.5">
-                    {s.items.map((t) => (
-                      <Tag key={t}>{t}</Tag>
-                    ))}
-                  </ul>
-                </dd>
+              <div key={s.group} className="grid gap-x-10 gap-y-1 border-t border-line py-5 md:grid-cols-[13rem_1fr]">
+                <dt className="font-semibold">{s.group}</dt>
+                <dd className="text-lg text-muted">{s.items.join(", ")}</dd>
               </div>
             ))}
           </dl>
