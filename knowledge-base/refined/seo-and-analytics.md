@@ -98,8 +98,9 @@ change — GitHub caches raw files for 5 minutes). Figures on every profile must
 - Custom events: `generate_lead` (contact form sent), `contact_email_click` (`link_location`),
   `video_play` (`video_id`, `video_title`, `start_seconds`), `cta_click` (`cta`, `link_url`,
   `page_path`). `cta` comes from the link's `data-cta` (`hero`, `hero-work`, `header`, `service`,
-  `service-work`, `footer-panel`, `footer-panel-work`); other links to `/contact` report
-  `header-nav`, `footer` or `inline`.
+  `service-work`, `footer-panel`); other links to `/contact` report `header-nav`, `footer` or `inline`.
+  **Changed 2027-01-01:** `footer-panel` used to open an email and now opens `/contact`, so do not compare it
+  across that date. The email link beside it reports `contact_email_click` only. `footer-panel-work` is gone.
 - Outreach links carry `utm_source=outreach&utm_medium=email&utm_campaign=<track>-<batch>`
   (e.g. `woo-a1`). Checked 2026-12-09 in a headed browser with GA's requests intercepted: the
   landing page_view keeps the UTM tags without any interaction.
@@ -112,6 +113,11 @@ change — GitHub caches raw files for 5 minutes). Figures on every profile must
   `RESEND_API_KEY` is set. EmailJS's Gmail link expired once ("Invalid grant") — reconnect it in the
   EmailJS dashboard if the form starts failing.
 
-## Measured (production, mobile Lighthouse, 2026-11-16)
+## Measured (mobile Lighthouse)
+
+**2027-01-01, after the redesign, local production build:** performance 95–97, the other three 100, LCP 2.6–3.0 s, on
+home, work, a case study, a service, about, contact, blog and a post. Not yet measured on production.
+
+**2026-11-16, production, old design:**
 
 Performance 97–100, Accessibility 100, Best Practices 100, SEO 100 on all pages; LCP 1.0–2.5 s; CLS 0.

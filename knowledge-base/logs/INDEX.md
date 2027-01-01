@@ -4,6 +4,7 @@
 
 - 🎨 Homepage redesign published: dark animated hero, live-data visuals, CSS-only motion.
 - 🧱 The same style on every other page; empty Work section fixed; SEO data unchanged on all 41 pages.
+- 📐 New `refined/design.md`; follow-ups are section 0 of `plans/next-tasks.md`.
 
 ## 2026-12-28 — [session_2026-12-28.md](session_2026-12-28.md)
 

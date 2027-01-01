@@ -1,7 +1,30 @@
 # Next tasks
 
 Backlog for muhammadsafyan.com, in priority order. Tick items off here and record the change in
-that day's log. Current setup is described in [../refined/seo-and-analytics.md](../refined/seo-and-analytics.md).
+that day's log. Current setup: [../refined/seo-and-analytics.md](../refined/seo-and-analytics.md) and
+[../refined/design.md](../refined/design.md).
+
+## 0. After the redesign (published 2027-01-01)
+
+Safyan:
+
+- [ ] Send a real test message from `/contact` and check it arrives. Only the error messages were tested.
+- [ ] AI video on YouTube: replace the thumbnail. It says "AI bill cut by 95%", which has no proof behind it. Check
+      whether the video says it too.
+- [ ] Optional: send star ratings and dates for the five reviews (Upwork, Fiverr), to show beside each name.
+- [ ] Decide whether The Gala and Helpicon should show their public home pages (the work there was mainly back end) or a
+      drawing instead.
+
+Claude:
+
+- [ ] Run Lighthouse on production for the eight pages measured locally, and record it in `seo-and-analytics.md`.
+- [ ] Open all 41 sitemap pages on production once (8 were checked after publishing).
+- [ ] Around 15 Jan: compare `cta_click`, `generate_lead` and time on page with December in GA, and watch Clarity
+      recordings of the new homepage. `footer-panel` changed meaning on 1 Jan.
+- [ ] Around 15 Jan: Search Console check that rankings held. Titles, headings and schema did not change.
+- [ ] The BrickDistrict chart stops at 7 Dec. At the next monthly refresh, decide whether to extend it past the peak.
+- [ ] Re-capture the Tarmac Tailors cover when its own redesign is live (brief:
+      `~/dev/_me/tarmactailors/web/knowledge-base/plans/homepage-redesign.md`).
 
 ## 1. Get found under the name (owner: Safyan)
 
