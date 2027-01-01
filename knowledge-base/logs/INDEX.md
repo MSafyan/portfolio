@@ -2,7 +2,7 @@
 
 ## 2027-01-01 — [session_2027-01-01.md](session_2027-01-01.md)
 
-- 🎨 Homepage redesign on the `homepage-redesign` branch (not live): dark animated hero, live-data visuals, CSS-only motion.
+- 🎨 Homepage redesign published: dark animated hero, live-data visuals, CSS-only motion.
 
 ## 2026-12-28 — [session_2026-12-28.md](session_2026-12-28.md)
 
