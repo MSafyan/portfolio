@@ -71,7 +71,7 @@ export default function Home() {
                 <span className="block text-muted">Available for new projects</span>
               </span>
             </p>
-            <h1 className="mt-7 font-serif text-[3.1rem] leading-[0.98] font-medium tracking-[-0.025em] text-balance sm:text-7xl xl:text-[5.25rem]">
+            <h1 className="mt-7 font-serif text-[2.5rem] leading-[1.04] font-medium tracking-[-0.02em] text-balance sm:text-5xl xl:text-6xl">
               I build web apps, AI features and data systems that <span className="text-accent">ship</span>.
             </h1>
             <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted text-pretty">
