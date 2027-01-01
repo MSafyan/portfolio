@@ -5,7 +5,7 @@ import { Container } from "./ui";
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-40 border-b border-line/70 bg-bg/85 backdrop-blur supports-[backdrop-filter]:bg-bg/70">
+    <header className="sticky top-0 z-40 border-b border-line/70 bg-bg/95 backdrop-blur">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:rounded focus:bg-ink focus:px-3 focus:py-2 focus:text-bg"
@@ -13,7 +13,7 @@ export function Header() {
         Skip to content
       </a>
       <Container className="flex h-16 items-center justify-between gap-4">
-        <Link href="/" className="font-serif text-xl font-medium tracking-tight">
+        <Link href="/" className="font-serif text-xl font-medium tracking-tight whitespace-nowrap">
           {SITE.name}
         </Link>
 
@@ -22,7 +22,7 @@ export function Header() {
             <Link
               key={item.href}
               href={item.href}
-              className="rounded-full px-3 py-2 text-sm font-medium text-muted transition-colors hover:text-ink"
+              className="rounded-full px-2 lg:px-3 py-2 text-sm font-medium text-muted transition-colors hover:text-ink"
             >
               {item.label}
             </Link>
@@ -31,7 +31,7 @@ export function Header() {
           <Link
             href="/contact"
             data-cta="header"
-            className="ml-2 inline-flex min-h-10 items-center rounded-full bg-ink px-4 text-sm font-semibold text-bg transition-colors hover:bg-accent hover:text-accent-ink"
+            className="ml-2 inline-flex min-h-10 items-center rounded-full whitespace-nowrap bg-ink px-4 text-sm font-semibold text-bg transition-colors hover:bg-accent hover:text-accent-ink"
           >
             Hire me
           </Link>
