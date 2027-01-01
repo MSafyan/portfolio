@@ -15,18 +15,18 @@ export function ogImage({ eyebrow, title }: { eyebrow: string; title: string }) 
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px 80px",
-          background: "#fbfaf7",
-          color: "#17171b",
+          background: "linear-gradient(120deg, #17110d 45%, #4a2412 130%)",
+          color: "#f6f0e8",
           fontFamily: "serif",
         }}
       >
-        <div style={{ display: "flex", fontSize: 28, letterSpacing: 4, textTransform: "uppercase", color: "#b23c0d" }}>
+        <div style={{ display: "flex", fontSize: 28, color: "#f08a55" }}>
           {eyebrow}
         </div>
         <div style={{ display: "flex", fontSize: title.length > 60 ? 60 : 72, lineHeight: 1.08, letterSpacing: -1.5 }}>
           {title}
         </div>
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 30, color: "#55555f" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 30, color: "#b9aca0" }}>
           <span>{SITE.name}</span>
           <span>{SITE.jobTitle}</span>
         </div>
