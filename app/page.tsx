@@ -4,10 +4,11 @@ import { VideoBlock } from "@/components/VideoBlock";
 import { ContactCta } from "@/components/ContactCta";
 import { FeaturedWork } from "@/components/home/FeaturedWork";
 import { GrowthChart } from "@/components/home/GrowthChart";
+import { Reviews } from "@/components/home/Reviews";
 import { SERVICE_VISUALS } from "@/components/home/ServiceVisuals";
 import { SystemDiagram } from "@/components/home/SystemDiagram";
 import { Arrow, BAND, ButtonLink, Container } from "@/components/ui";
-import { CERTIFICATIONS, REVIEWS } from "@/lib/profile";
+import { CERTIFICATIONS } from "@/lib/profile";
 import { buildMetadata } from "@/lib/seo";
 import { MAIN_SERVICES } from "@/lib/services";
 import { SITE } from "@/lib/site";
@@ -53,10 +54,6 @@ const FEATURED = [
   "mechanical-contractor-data-warehouse",
 ].flatMap((slug) => WORK.filter((w) => w.slug === slug));
 const IMPRESSIONS = WORK.find((w) => w.slug === "brickdistrict-seo-ecommerce")?.charts?.find((c) => c.type === "series");
-const [LEAD_REVIEW, ...OTHER_REVIEWS] = [...REVIEWS].sort(
-  (a, b) => Number(b.author === "Nick Jarvis") - Number(a.author === "Nick Jarvis"),
-);
-
 const H2 = "font-serif text-4xl leading-[1.05] font-medium tracking-tight text-balance sm:text-5xl";
 
 export default function Home() {
@@ -240,33 +237,7 @@ export default function Home() {
         </Container>
       </section>
 
-      <section aria-labelledby="reviews-heading" className="mt-24 sm:mt-32">
-        <Container>
-          <h2 id="reviews-heading" className="text-lg font-semibold">What clients say after the project</h2>
-          <figure className="mt-6">
-            <blockquote className="max-w-5xl font-serif text-3xl leading-[1.18] font-medium tracking-tight text-pretty sm:text-5xl">
-              &ldquo;{LEAD_REVIEW.quote}&rdquo;
-            </blockquote>
-            <figcaption className="mt-6">
-              <span className="font-semibold">{LEAD_REVIEW.author}</span>
-              <span className="text-muted">, {LEAD_REVIEW.context}, via {LEAD_REVIEW.platform}</span>
-            </figcaption>
-          </figure>
-          <ul className="mt-14 grid gap-x-14 gap-y-10 border-t border-line pt-12 md:grid-cols-2">
-            {OTHER_REVIEWS.map((r) => (
-              <li key={r.author}>
-                <figure>
-                  <blockquote className="leading-relaxed text-pretty">&ldquo;{r.quote}&rdquo;</blockquote>
-                  <figcaption className="mt-3 text-sm">
-                    <span className="font-semibold">{r.author}</span>
-                    <span className="text-muted">, {r.context}, via {r.platform}</span>
-                  </figcaption>
-                </figure>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </section>
+      <Reviews headingClass={H2} />
 
       <ContactCta />
     </>

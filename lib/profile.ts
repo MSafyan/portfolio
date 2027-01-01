@@ -109,10 +109,12 @@ export const SKILLS = [
 
 // Real client reviews, quoted from Upwork and Fiverr (… marks a cut). No photos:
 // the old site used stock portraits, which undercuts the reviews themselves.
+// `key` is the part the home page highlights; it must appear word for word in `quote`.
 export const REVIEWS = [
   {
     quote:
       "I had the pleasure of working with Safyan on the development of a Sports Analytics Data Warehouse and Reporting System. … He effectively designed and implemented a robust data warehouse architecture, ensuring scalability and efficiency. His attention to detail in data modeling, ETL processes, and integration was outstanding.",
+    key: "His attention to detail in data modeling, ETL processes, and integration was outstanding.",
     author: "Will Badel",
     context: "Sports analytics data warehouse",
     platform: "Upwork",
@@ -120,6 +122,7 @@ export const REVIEWS = [
   {
     quote:
       "BEST software developer on upwork, followed the brief perfectly and executed within timelines, great communication and would HIGHLY recommend for any technical project.",
+    key: "followed the brief perfectly and executed within timelines",
     author: "Nick Jarvis",
     context: "Fixed-price project",
     platform: "Upwork",
@@ -127,6 +130,7 @@ export const REVIEWS = [
   {
     quote:
       "This project ended up significantly more complicated than expected because we aimed to add functionalities to an existing front- and backend system and to create a new CMS to integrate with the existing custom website. Despite the complexities and limitations, Safyan delivered exceptional work.",
+    key: "Despite the complexities and limitations, Safyan delivered exceptional work.",
     author: "B. Bolliglu",
     context: "CMS and system extension, Vietnam",
     platform: "Fiverr",
@@ -134,6 +138,7 @@ export const REVIEWS = [
   {
     quote:
       "Couldn't find a better developer. Constantly comes back if I need revision, listened to my requests with patience and carried out work to a 10/10 standard.",
+    key: "Couldn't find a better developer.",
     author: "glowoutapp",
     context: "Repeat client, UK",
     platform: "Fiverr",
@@ -141,6 +146,7 @@ export const REVIEWS = [
   {
     quote:
       "Safyan has made it very easy to communicate with him. He takes time to understand the project and his client's needs. We created milestones and Safyan has exceeded my expectations.",
+    key: "Safyan has exceeded my expectations.",
     author: "kiwangreenaway",
     context: "Custom website, USA",
     platform: "Fiverr",
