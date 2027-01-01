@@ -137,7 +137,7 @@ export const WORK: CaseStudy[] = [
       "Built a Flutter barcode-scanning app the team uses to receive, list and sell stock directly against WooCommerce.",
     ],
     summary:
-      "BrickDistrict sells rare and retired LEGO sets online. The site was slow, most products had no description, and Google showed it about 140 times a week. A custom theme, real product content and a scanner app later, it is shown about 17,000 times a week and the team lists stock straight from the box.",
+      "BrickDistrict sells rare and retired LEGO sets online. The site was slow, most products had no description, and Google showed it about 140 times a week. A custom theme, real product content and a scanner app later, Google was showing it about 17,000 times a week by early December, and the team lists stock straight from the box.",
     situation: [
       "The shop runs on WooCommerce. In September 2026 its home page weighed 14 MB, scored 56 out of 100 on Google's mobile speed test and took almost 10 seconds to show its main content. Only 6 of 402 products had a description, and Google had indexed about a third of the pages.",
       "Behind the shop, stock was tracked in spreadsheets and a separate inventory app that never quite agreed with the website, and saving a single product took about half a minute.",
@@ -205,7 +205,7 @@ export const WORK: CaseStudy[] = [
       },
     ],
     continued:
-      "The first milestones were delivered and paid, and the work continues: search traffic is growing, and click-through from Google is the next thing we are working on.",
+      "The first milestones were delivered and paid, and the work continues: click-through from Google is the next thing we are working on.",
     fit: "If your WooCommerce shop is slow, invisible in Google, or its stock never matches what's on the shelf, that's the kind of problem I work on.",
     stack: ["WordPress", "WooCommerce", "PHP", "Schema.org", "Search Console", "GA4", "Python", "FastAPI", "AWS", "Flutter"],
     shots: [
