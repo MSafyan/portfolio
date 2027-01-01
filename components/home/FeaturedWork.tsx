@@ -33,24 +33,60 @@ function Tables() {
   );
 }
 
+/** One member, the people who match, and the ones below the cut-off. Shape only, not data. */
+function Matching() {
+  const people = Array.from({ length: 14 }, (_, i) => {
+    const match = i % 3 !== 1;
+    const angle = (i / 14) * Math.PI * 2 - Math.PI / 2;
+    const [rx, ry] = match ? [(i % 2 ? 150 : 112), (i % 2 ? 78 : 92)] : [205, 108];
+    return { match, x: Math.round(240 + Math.cos(angle) * rx), y: Math.round(150 + Math.sin(angle) * ry) };
+  });
+  return (
+    <div aria-hidden="true" className="draw-scope flex h-full items-center p-4">
+      <svg viewBox="0 0 480 300" className="h-full w-full">
+        {people.filter((p) => p.match).map((p) => (
+          <line key={`${p.x}-${p.y}`} x1="240" y1="150" x2={p.x} y2={p.y} pathLength={1} className="draw-line stroke-accent" strokeWidth="2" />
+        ))}
+        {people.map((p) => (
+          <circle
+            key={`${p.x}-${p.y}`} cx={p.x} cy={p.y} r={p.match ? 15 : 10} strokeWidth="2"
+            className={p.match ? "fill-surface stroke-accent" : "fill-none stroke-accent/35"}
+          />
+        ))}
+        <circle cx="240" cy="150" r="30" className="fill-accent" />
+        <circle cx="240" cy="142" r="8" className="fill-accent-ink" />
+        <path d="M225 166a15 13 0 0 1 30 0z" className="fill-accent-ink" />
+      </svg>
+    </div>
+  );
+}
+
 const DRAWN: Record<string, () => React.ReactNode> = {
   "insurance-lead-gen-sites": Sites,
+  "wesion-ai-matching": Matching,
   "mechanical-contractor-data-warehouse": Tables,
 };
 
+/** A live site in the same browser frame on the same ground, or a drawing in the site's own colours. */
 function Visual({ study, wide }: { study: CaseStudy; wide: boolean }) {
-  const shot = study.shots[0];
-  if (!shot) return DRAWN[study.slug]?.() ?? null;
-  const portrait = shot.height > shot.width;
+  const Drawn = DRAWN[study.slug];
+  if (Drawn) return <Drawn />;
+  const shot = study.cover ?? study.shots[0];
+  if (!shot) return null;
   return (
-    <Image
-      src={shot.src}
-      alt={shot.alt}
-      fill
-      sizes={wide ? "(min-width: 1024px) 680px, 100vw" : "(min-width: 768px) 540px, 100vw"}
-      // 1.02: crops the scrollbar some of the screenshots caught on their right edge.
-      className={`origin-top-left transition-transform duration-500 group-hover:scale-[1.04] ${portrait ? "scale-100 object-cover object-[50%_32%]" : "scale-[1.02] object-cover object-left-top"}`}
-    />
+    <div className="absolute inset-x-[7%] top-[10%] overflow-hidden rounded-xl border border-ink/10 bg-surface shadow-2xl shadow-black/25 transition-transform duration-500 group-hover:-translate-y-1.5">
+      <span aria-hidden="true" className="flex h-7 items-center gap-1.5 border-b border-line bg-surface px-3.5">
+        {[0, 1, 2].map((i) => <span key={i} className="size-2 rounded-full bg-ink/15" />)}
+      </span>
+      <Image
+        src={shot.src}
+        alt={shot.alt}
+        width={shot.width}
+        height={shot.height}
+        sizes={wide ? "(min-width: 1024px) 760px, 100vw" : "(min-width: 768px) 540px, 100vw"}
+        className="w-full"
+      />
+    </div>
   );
 }
 

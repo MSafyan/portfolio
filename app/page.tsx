@@ -43,7 +43,15 @@ const STEPS = [
   },
 ];
 
-const FEATURED = WORK.slice(0, 6);
+// Live sites and drawn visuals alternate, so no two pictures of the same kind sit side by side.
+const FEATURED = [
+  "brickdistrict-seo-ecommerce",
+  "insurance-lead-gen-sites",
+  "the-gala-events-marketplace",
+  "helpicon-marketplace",
+  "wesion-ai-matching",
+  "mechanical-contractor-data-warehouse",
+].flatMap((slug) => WORK.filter((w) => w.slug === slug));
 const IMPRESSIONS = WORK.find((w) => w.slug === "brickdistrict-seo-ecommerce")?.charts?.find((c) => c.type === "series");
 const [LEAD_REVIEW, ...OTHER_REVIEWS] = [...REVIEWS].sort(
   (a, b) => Number(b.author === "Nick Jarvis") - Number(a.author === "Nick Jarvis"),

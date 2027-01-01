@@ -27,6 +27,8 @@ export type CaseStudy = {
   approach: string[];
   stack: string[];
   shots: Shot[];
+  /** Home-page picture: the live site at 1440 × 900, chosen to sit well beside the others. */
+  cover?: Shot;
   /** The hard problems, in the order they came up: what went wrong and what fixed it. */
   hardParts?: { title: string; body: string; figure?: Shot; /** Blog slug that goes deeper. */ post?: string }[];
   /*
@@ -109,6 +111,7 @@ export const WORK: CaseStudy[] = [
     video: { id: "d364a4WmzAg", start: 14 },
     client: "BrickDistrict",
     site: "https://brickdistrict.net/",
+    cover: { src: "/images/work/cover-brickdistrict.webp", alt: "BrickDistrict home page: rare, retired and retiring LEGO sets", width: 1600, height: 1000 },
     name: "120x more Google impressions for a LEGO e-commerce store",
     title: "BrickDistrict: WooCommerce SEO, Speed and Automation",
     description:
@@ -334,6 +337,7 @@ export const WORK: CaseStudy[] = [
     slug: "the-gala-events-marketplace",
     client: "The Gala",
     site: "https://thegala.com.sa/",
+    cover: { src: "/images/work/cover-the-gala.webp", alt: "The Gala home page in Arabic, with wedding and event photos", width: 1600, height: 1000 },
     name: "An events marketplace in Saudi Arabia, payments to payouts",
     title: "The Gala: Laravel Marketplace with BNPL Payments and Payouts",
     description:
@@ -598,6 +602,7 @@ export const WORK: CaseStudy[] = [
     video: { id: "3rp6xjwwaK0", start: 166 },
     client: "Helpicon",
     site: "https://helpicon.se/",
+    cover: { src: "/images/work/cover-helpicon.webp", alt: "Helpicon home page: fast and reliable help when you need it", width: 1600, height: 1000 },
     name: "A Swedish services marketplace with 99.8% payment success",
     title: "Helpicon: Marketplace Back End, Payments and DevOps on AWS",
     description:
