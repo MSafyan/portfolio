@@ -21,7 +21,7 @@ export const metadata = buildMetadata({
 
 const PROOF = [
   { value: "120x", label: "more weekly Google impressions for an e-commerce store" },
-  { value: "To the cent", label: "Shopify sales matched for a $12M-a-year brand" },
+  { value: "To the cent", label: "Shopify sales matched for a brand selling over $10M a year" },
   { value: "4x", label: "faster deploys after moving an API from Lightsail to EC2" },
   { value: "5+ yrs", label: "shipping for clients in 6 countries" },
 ];
