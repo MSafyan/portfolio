@@ -36,6 +36,10 @@ pnpm typecheck
 | Service pages (copy, FAQs, related work) | `lib/services.ts` |
 | Case studies | `lib/work.ts` |
 | Experience, certifications, skills, reviews | `lib/profile.ts` |
+| Page opening (dark), closing section | `components/PageHeader.tsx`, `components/ContactCta.tsx` |
+| Case-study cards and their pictures (framed live site or drawing, keyed by slug) | `components/CaseStudyCard.tsx`, `components/StudyVisual.tsx` |
+| Service pictures, growth chart | `components/ServiceVisuals.tsx`, `components/GrowthChart.tsx` |
+| Dark stage, scroll-drawn motion (CSS only) | `app/globals.css`, "Dark stage, drawings and motion" |
 | Metadata builder (title, canonical, OG, Twitter) | `lib/seo.ts` |
 | JSON-LD graph (Person, ProfessionalService, Service, FAQPage, Article, BreadcrumbList) | `lib/schema.ts` |
 | Share-image design | `lib/og.tsx` + `opengraph-image.tsx` per route |
