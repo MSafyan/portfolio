@@ -226,3 +226,106 @@ body {
 .prose hr {
   border-color: var(--line);
 }
+
+/* ---------- Home page ---------- */
+
+/* Dark hero in both themes: re-points the colour tokens, so shared components just work inside it. */
+.stage {
+  --bg: #17110d;
+  --surface: #221a15;
+  --ink: #f6f0e8;
+  --muted: #b9aca0;
+  --line: #3d3029;
+  --accent: #f08a55;
+  --accent-ink: #1b120c;
+  --accent-soft: #3a2114;
+  color-scheme: dark;
+  background:
+    radial-gradient(46rem 34rem at 82% 46%, #4a2412 0%, transparent 70%),
+    var(--bg);
+  color: var(--ink);
+}
+
+.pulse {
+  stroke-dasharray: 0 100;
+}
+.motion-toggle {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pulse {
+    stroke-dasharray: 9 91;
+    animation: pulse 2.7s linear infinite;
+  }
+  .motion-toggle {
+    display: block;
+  }
+  .system:has(.motion-toggle input:checked) .pulse {
+    animation-play-state: paused;
+  }
+
+  /* Scroll-driven drawing. Without support (or with reduced motion) everything is simply shown finished. */
+  @supports (animation-timeline: view()) {
+    .draw-scope {
+      view-timeline-name: --draw;
+    }
+    .draw-line,
+    .draw-fade,
+    .draw-bar,
+    .draw-gauge,
+    .draw-pop {
+      animation: linear both;
+      animation-timeline: --draw;
+      animation-range: entry 30% cover 48%;
+    }
+    .draw-line {
+      stroke-dasharray: 1;
+      animation-name: draw-line;
+    }
+    .draw-fade {
+      animation-name: draw-fade;
+      animation-range: cover 35% cover 52%;
+    }
+    .draw-bar {
+      animation-name: draw-bar;
+    }
+    .draw-gauge {
+      animation-name: draw-gauge;
+    }
+    .draw-pop {
+      animation-name: draw-pop;
+      animation-range: entry calc(20% + var(--i) * 2%) entry calc(50% + var(--i) * 2%);
+    }
+    .draw-spine {
+      transform-origin: top;
+      animation: draw-spine linear both;
+      animation-timeline: view();
+      animation-range: entry 40% cover 60%;
+    }
+  }
+}
+
+@keyframes pulse {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes draw-line {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes draw-fade {
+  from { opacity: 0; }
+}
+@keyframes draw-bar {
+  from { transform: scaleX(0); }
+}
+@keyframes draw-gauge {
+  from { stroke-dashoffset: var(--from); }
+}
+@keyframes draw-pop {
+  from { opacity: 0.12; transform: scale(0.8); }
+}
+@keyframes draw-spine {
+  from { transform: scaleY(0); }
+}
