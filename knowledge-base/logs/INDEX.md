@@ -3,6 +3,7 @@
 ## 2027-01-02 — [session_2027-01-02.md](session_2027-01-02.md)
 
 - 🧭 Interaction layer: hero system picker, work filter and index, card-to-page picture, reading progress.
+- 🤖 Second AI case study: content pipeline with a blind model test, for the US agency.
 
 ## 2027-01-01 — [session_2027-01-01.md](session_2027-01-01.md)
 
