@@ -57,7 +57,7 @@ const IMPRESSIONS = WORK.find((w) => w.slug === "brickdistrict-seo-ecommerce")?.
 export default function Home() {
   return (
     <>
-      <section className="stage overflow-hidden">
+      <section className="stage opening overflow-hidden">
         <Container className="grid items-center gap-14 pt-14 pb-20 sm:pt-20 lg:min-h-[calc(100svh-4rem)] lg:grid-cols-[1.3fr_1fr] lg:gap-16 lg:py-16">
           <div>
             <p className="flex items-center gap-3 text-sm font-medium">

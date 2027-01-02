@@ -20,7 +20,7 @@ export function PageHeader({
   children?: ReactNode;
 }) {
   return (
-    <section className="stage overflow-hidden">
+    <section className="stage opening overflow-hidden">
       <Container className="pt-10 pb-14 sm:pt-12 sm:pb-20">
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted">

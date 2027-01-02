@@ -437,3 +437,49 @@ body {
 .work-index li:is(:hover, :focus-within) .row-title {
   color: var(--accent);
 }
+
+/* ---------- Header ---------- */
+
+.nav-link[aria-current] {
+  color: var(--ink);
+}
+.nav-link[aria-current]::after {
+  content: "";
+  position: absolute;
+  bottom: 0.2rem;
+  left: 0.75rem;
+  width: 1rem;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--accent);
+}
+
+/* The header takes the dark colours while the page's dark opening is behind it, then the theme's own.
+   Without support it simply keeps the theme's colours. */
+@supports (timeline-scope: --opening) {
+  body {
+    timeline-scope: --opening, --reading;
+  }
+  .opening {
+    view-timeline: --opening;
+  }
+  .site-header {
+    animation: header-dark linear both;
+    animation-timeline: --opening;
+    animation-range: cover 0% exit calc(100% - 4rem);
+  }
+  @keyframes header-dark {
+    0%,
+    99.9% {
+      --bg: #17110d;
+      --surface: #221a15;
+      --ink: #f6f0e8;
+      --muted: #b9aca0;
+      --line: #3d3029;
+      --accent: #f08a55;
+      --accent-ink: #1b120c;
+      background-color: #17110d;
+      color: #f6f0e8;
+    }
+  }
+}

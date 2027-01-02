@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { NAV, SITE } from "@/lib/site";
+import { NavLink } from "./NavLink";
 import { ThemeToggle } from "./ThemeToggle";
 import { Container } from "./ui";
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-40 border-b border-line/70 bg-bg/95 backdrop-blur">
+    <header className="site-header sticky top-0 z-40 border-b border-line/70 bg-bg/95 backdrop-blur">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:rounded focus:bg-ink focus:px-3 focus:py-2 focus:text-bg"
@@ -19,13 +20,13 @@ export function Header() {
 
         <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
           {NAV.map((item) => (
-            <Link
+            <NavLink
               key={item.href}
               href={item.href}
-              className="rounded-full px-2 lg:px-3 py-2 text-sm font-medium text-muted transition-colors hover:text-ink"
+              className="relative rounded-full px-2 lg:px-3 py-2 text-sm font-medium text-muted transition-colors hover:text-ink"
             >
               {item.label}
-            </Link>
+            </NavLink>
           ))}
           <ThemeToggle />
           <Link
@@ -55,9 +56,9 @@ export function Header() {
               className="absolute right-0 mt-2 w-56 rounded-2xl border border-line bg-surface p-2 shadow-xl shadow-black/5"
             >
               {NAV.map((item) => (
-                <Link key={item.href} href={item.href} className="block rounded-xl px-4 py-3 text-base font-medium hover:bg-bg">
+                <NavLink key={item.href} href={item.href} className="relative block rounded-xl px-4 py-3 text-base font-medium hover:bg-bg">
                   {item.label}
-                </Link>
+                </NavLink>
               ))}
             </nav>
           </details>
