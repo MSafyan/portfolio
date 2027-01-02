@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ViewTransition } from "react";
 import { getService } from "@/lib/services";
 import type { CaseStudy } from "@/lib/work";
 import { StudyVisual } from "./StudyVisual";
@@ -12,9 +13,12 @@ export function CaseStudyCard({ study, wide = false, flip = false }: { study: Ca
         wide ? "md:col-span-2 lg:grid lg:min-h-[27rem]" : ""
       } ${wide ? (flip ? "lg:grid-cols-[1fr_1.55fr]" : "lg:grid-cols-[1.55fr_1fr]") : ""}`}
     >
+      {/* Same name as the picture on the case-study page, so a click carries it across. */}
+      <ViewTransition name={`study-${study.slug}`} share="morph" default="none">
       <div className={`relative aspect-[16/10] overflow-hidden bg-accent-soft ${wide ? "lg:aspect-auto" : ""} ${flip ? "lg:order-2" : ""}`}>
         <StudyVisual study={study} wide={wide} />
       </div>
+      </ViewTransition>
       <div className={`flex flex-1 flex-col p-6 sm:p-8 ${wide ? "lg:justify-center lg:p-10" : ""}`}>
         <p className="text-sm text-muted">
           {study.client}, {study.region} · {getService(study.service)?.name}

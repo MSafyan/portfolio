@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ViewTransition } from "react";
 import { CaseStudyGrid } from "@/components/CaseStudyCard";
 import { ChartCard } from "@/components/Charts";
 import { ContactCta } from "@/components/ContactCta";
@@ -67,9 +68,11 @@ export default async function CaseStudyPage({ params }: Props) {
         title={study.name}
         intro={study.description}
         visual={
-          <div className="relative aspect-[16/11] overflow-hidden rounded-3xl border border-line bg-accent-soft">
-            <StudyVisual study={study} priority />
-          </div>
+          <ViewTransition name={`study-${study.slug}`} share="morph" default="none">
+            <div className="relative aspect-[16/11] overflow-hidden rounded-3xl border border-line bg-accent-soft">
+              <StudyVisual study={study} priority />
+            </div>
+          </ViewTransition>
         }
         footer={
           <dl className="grid gap-8 border-t border-line pt-8 sm:grid-cols-3">
