@@ -2,6 +2,7 @@ import { CaseStudyGrid } from "@/components/CaseStudyCard";
 import { ContactCta } from "@/components/ContactCta";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
+import { WorkIndex } from "@/components/WorkIndex";
 import { BAND, Container, H2 } from "@/components/ui";
 import { breadcrumbs, graph } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
@@ -15,6 +16,13 @@ export const metadata = buildMetadata({
     "Case studies from production projects: a LEGO store found on Google, 19 lead-gen sites, a Saudi events marketplace, AI matching and Azure data warehouses.",
   path: "/work",
 });
+
+// Short names for the filter buttons.
+const FILTER_LABEL: Record<string, string> = {
+  "full-stack-development": "Web apps",
+  "ai-integration": "AI",
+  "data-engineering": "Data",
+};
 
 const CRUMBS = [
   { name: "Home", path: "/" },
@@ -44,8 +52,38 @@ export default function WorkPage() {
         title="Production work, with the results measured"
         intro={`${WORK.length} case studies from projects that shipped to real users — the problem, what I built, the hard parts and what changed, in numbers — plus ${MORE_PROJECTS.length} earlier builds.`}
       />
+      <div className="work">
+        <Container className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5 pt-10 sm:pt-14">
+          <fieldset className="min-w-0 max-w-full">
+            <legend className="mb-3 text-sm text-muted">Show</legend>
+            <div className="switch flex-wrap">
+              {[{ slug: "all", label: "All", count: WORK.length }, ...groups.map((g) => ({ slug: g.service.slug, label: FILTER_LABEL[g.service.slug] ?? g.service.name, count: g.items.length }))].map((f) => (
+                <label key={f.slug}>
+                  <input type="radio" name="service" value={f.slug} defaultChecked={f.slug === "all"} className="sr-only" />
+                  {f.label} <span className="ml-1 tabular-nums opacity-70">{f.count}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend className="mb-3 text-sm text-muted">View as</legend>
+            <div className="switch">
+              {["Gallery", "Index"].map((v) => (
+                <label key={v}>
+                  <input type="radio" name="view" value={v.toLowerCase()} defaultChecked={v === "Gallery"} className="sr-only" />
+                  {v}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        </Container>
+        <section aria-label="Case study index" className="work-list mt-12">
+          <Container>
+            <WorkIndex studies={groups.flatMap((g) => g.items)} />
+          </Container>
+        </section>
       {groups.map(({ service, items }, i) => (
-        <section key={service.slug} aria-labelledby={`${service.slug}-heading`} className={i % 2 ? `mt-24 sm:mt-32 ${BAND}` : "mt-20 sm:mt-28"}>
+        <section key={service.slug} data-service={service.slug} aria-labelledby={`${service.slug}-heading`} className={`work-group ${i % 2 ? `mt-24 sm:mt-32 ${BAND}` : i ? "mt-20 sm:mt-28" : "mt-14"}`}>
           <Container>
             <h2 id={`${service.slug}-heading`} className={H2}>
               {service.name}
@@ -56,6 +94,7 @@ export default function WorkPage() {
           </Container>
         </section>
       ))}
+      </div>
       <section aria-labelledby="more-heading" className="mt-24 sm:mt-32">
         <Container>
           <h2 id="more-heading" className={H2}>More projects</h2>

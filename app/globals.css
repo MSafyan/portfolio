@@ -413,3 +413,27 @@ body {
 .system:has([name="system"][value="2"]:checked) [data-panel="2"] {
   display: block;
 }
+
+/* Work page: filter by service, gallery or index. */
+.work-list,
+.work:has([value="index"]:checked) .work-group {
+  display: none;
+}
+.work:has([value="index"]:checked) .work-list {
+  display: block;
+}
+.work:has([value="full-stack-development"]:checked) [data-service]:not([data-service="full-stack-development"]),
+.work:has([value="ai-integration"]:checked) [data-service]:not([data-service="ai-integration"]),
+.work:has([value="data-engineering"]:checked) [data-service]:not([data-service="data-engineering"]) {
+  display: none;
+}
+/* A group shown alone sits right under the switches. */
+.work:not(:has([value="all"]:checked)) .work-group {
+  margin-top: 3.5rem;
+}
+.work-index li:is(:hover, :focus-within) .row-picture {
+  z-index: 50 !important;
+}
+.work-index li:is(:hover, :focus-within) .row-title {
+  color: var(--accent);
+}
