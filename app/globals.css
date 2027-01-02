@@ -484,6 +484,37 @@ body {
   }
 }
 
+/* ---------- Reading ---------- */
+
+.reading-progress {
+  display: none;
+}
+@supports (timeline-scope: --reading) {
+  .reading {
+    view-timeline: --reading;
+  }
+  .reading-progress {
+    position: fixed;
+    inset: 4rem 0 auto;
+    z-index: 41;
+    display: block;
+    height: 3px;
+    transform-origin: left;
+    background: var(--accent);
+    animation: draw-bar linear both;
+    animation-timeline: --reading;
+    animation-range: contain 0% contain 100%;
+  }
+}
+.toc {
+  scroll-target-group: auto;
+}
+.toc a:target-current {
+  border-color: var(--accent);
+  font-weight: 600;
+  color: var(--ink);
+}
+
 /* ---------- Page to page ---------- */
 
 .site-header {

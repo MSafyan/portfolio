@@ -4,6 +4,7 @@ import { CaseStudyCard } from "@/components/CaseStudyCard";
 import { ContactCta } from "@/components/ContactCta";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
+import { OnThisPage, ReadingProgress } from "@/components/Reading";
 import { PostList } from "@/components/PostList";
 import { Arrow, BAND, Container, H2 } from "@/components/ui";
 import { formatDate, getPost, getPosts, isLive, relatedPosts } from "@/lib/blog";
@@ -52,6 +53,7 @@ export default async function PostPage({ params }: Props) {
 
   return (
     <>
+      <ReadingProgress />
       <JsonLd data={graph(blogPostNode(post), breadcrumbs(crumbs))} />
       <PageHeader crumbs={crumbs} title={post.title}>
         <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
@@ -77,22 +79,11 @@ export default async function PostPage({ params }: Props) {
       </PageHeader>
 
       <Container className="mt-16 grid gap-14 lg:grid-cols-[1fr_17rem]">
-        <article className="prose min-w-0 max-w-2xl" dangerouslySetInnerHTML={{ __html: post.html }} />
+        <article className="reading prose min-w-0 max-w-2xl" dangerouslySetInnerHTML={{ __html: post.html }} />
 
         <aside className="space-y-5 lg:sticky lg:top-24 lg:self-start">
           {post.toc.length >= 3 && (
-            <nav aria-label="On this page" className="rounded-3xl border border-line p-6 text-sm">
-              <p className="font-semibold">On this page</p>
-              <ol className="mt-3 space-y-2">
-                {post.toc.map((h) => (
-                  <li key={h.id}>
-                    <a href={`#${h.id}`} className="text-muted hover:text-accent">
-                      {h.text}
-                    </a>
-                  </li>
-                ))}
-              </ol>
-            </nav>
+            <OnThisPage items={post.toc} />
           )}
           {service && (
             <div className="rounded-3xl bg-accent-soft p-6 text-sm">

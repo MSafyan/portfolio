@@ -7,6 +7,7 @@ import { ChartCard } from "@/components/Charts";
 import { ContactCta } from "@/components/ContactCta";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
+import { OnThisPage, ReadingProgress } from "@/components/Reading";
 import { PostList } from "@/components/PostList";
 import { StudyVisual } from "@/components/StudyVisual";
 import { Arrow, BAND, Container, H2, Tag } from "@/components/ui";
@@ -56,10 +57,22 @@ export default async function CaseStudyPage({ params }: Props) {
   const live = publishedPosts();
   const postLink = (slug?: string) => (slug ? live.find((p) => p.slug === slug) : undefined);
   const story = !!study.steps;
-  const BODY_H2 = "mt-20 font-serif text-3xl font-medium tracking-tight sm:text-4xl";
+  const BODY_H2 = "scroll-mt-24 mt-20 font-serif text-3xl font-medium tracking-tight sm:text-4xl";
+
+  // Mirrors the headings below; a section the study does not have is left out.
+  const sections = [
+    story ? { id: "situation", text: "The situation" } : { id: "problem", text: "The problem" },
+    story ? { id: "steps", text: "What we did" } : { id: "built", text: "What I built" },
+    story && study.results && { id: "results", text: "Results" },
+    study.hardParts && { id: "hard-parts", text: "The hard parts" },
+    study.continued && { id: "continued", text: "How it continued" },
+    video && { id: "walkthrough", text: "Walkthrough video" },
+    study.shots.length > 0 && { id: "screens", text: "Screens" },
+  ].filter((x) => !!x);
 
   return (
     <>
+      <ReadingProgress />
       <JsonLd
         data={graph(caseStudyNode(study), breadcrumbs(crumbs), ...(video ? [videoNode(video, `/work/${study.slug}`)] : []))}
       />
@@ -98,7 +111,7 @@ export default async function CaseStudyPage({ params }: Props) {
       )}
 
       <Container className="mt-20 grid gap-14 lg:grid-cols-[1fr_18rem] lg:gap-20">
-        <article className="max-w-2xl">
+        <article className="reading max-w-2xl">
           {story ? (
             <>
               {study.summary && (
@@ -108,14 +121,14 @@ export default async function CaseStudyPage({ params }: Props) {
                 </>
               )}
 
-              <h2 className={study.summary ? BODY_H2 : BODY_H2.replace("mt-20 ", "")}>The situation</h2>
+              <h2 id="situation" className={study.summary ? BODY_H2 : BODY_H2.replace("mt-20 ", "")}>The situation</h2>
               <div className="mt-4 space-y-4 text-lg leading-relaxed text-muted">
                 {(study.situation ?? [study.challenge]).map((para) => (
                   <p key={para}>{para}</p>
                 ))}
               </div>
 
-              <h2 className={BODY_H2}>What we did, step by step</h2>
+              <h2 id="steps" className={BODY_H2}>What we did, step by step</h2>
               <div className="relative mt-10">
                 <span aria-hidden="true" className="absolute top-3 bottom-3 left-[7px] w-0.5 bg-line" />
                 <span aria-hidden="true" className="draw-spine absolute top-3 bottom-3 left-[7px] w-0.5 bg-accent" />
@@ -147,7 +160,7 @@ export default async function CaseStudyPage({ params }: Props) {
 
               {study.results && (
                 <>
-                  <h2 className={BODY_H2}>Results</h2>
+                  <h2 id="results" className={BODY_H2}>Results</h2>
                   <dl className="mt-6 divide-y divide-line border-y border-line">
                     {study.results.map((r) => (
                       <div key={r.label} className="grid gap-1 py-7 sm:grid-cols-[13rem_1fr] sm:gap-8">
@@ -164,10 +177,10 @@ export default async function CaseStudyPage({ params }: Props) {
             </>
           ) : (
             <>
-              <h2 className={BODY_H2.replace("mt-20 ", "")}>The problem</h2>
+              <h2 id="problem" className={BODY_H2.replace("mt-20 ", "")}>The problem</h2>
               <p className="mt-4 text-lg leading-relaxed text-muted">{study.challenge}</p>
 
-              <h2 className={BODY_H2}>What I built</h2>
+              <h2 id="built" className={BODY_H2}>What I built</h2>
               <ol className="mt-6 space-y-5">
                 {study.approach.map((step, i) => (
                   <li key={step} className="flex gap-4 text-lg leading-relaxed">
@@ -181,7 +194,7 @@ export default async function CaseStudyPage({ params }: Props) {
 
           {study.hardParts && (
             <>
-              <h2 className={BODY_H2}>The hard parts</h2>
+              <h2 id="hard-parts" className={BODY_H2}>The hard parts</h2>
               <div className="mt-8 space-y-12">
                 {study.hardParts.map((h) => (
                   <div key={h.title}>
@@ -212,7 +225,7 @@ export default async function CaseStudyPage({ params }: Props) {
 
           {study.continued && (
             <>
-              <h2 className={BODY_H2}>How it continued</h2>
+              <h2 id="continued" className={BODY_H2}>How it continued</h2>
               <p className="mt-4 text-lg leading-relaxed text-muted">{study.continued}</p>
             </>
           )}
@@ -229,7 +242,7 @@ export default async function CaseStudyPage({ params }: Props) {
 
           {video && (
             <>
-              <h2 className={BODY_H2}>Watch the walkthrough</h2>
+              <h2 id="walkthrough" className={BODY_H2}>Watch the walkthrough</h2>
               <p className="mt-3 text-muted">
                 Starts at {fmt(study.video!.start)} in &ldquo;{video.title}&rdquo;.
               </p>
@@ -241,7 +254,7 @@ export default async function CaseStudyPage({ params }: Props) {
 
           {study.shots.length > 0 && (
             <>
-              <h2 className={BODY_H2}>Screens</h2>
+              <h2 id="screens" className={BODY_H2}>Screens</h2>
               <div className={`mt-6 grid gap-5 ${portrait ? "grid-cols-2" : ""}`}>
                 {study.shots.map((shot) => (
                   <figure key={shot.src}>
@@ -261,7 +274,7 @@ export default async function CaseStudyPage({ params }: Props) {
           )}
         </article>
 
-        <aside className="lg:sticky lg:top-24 lg:self-start">
+        <aside>
           <dl className="space-y-5 rounded-3xl border border-line p-6 text-sm">
             <div>
               <dt className="text-muted">{study.own ? "My own brand" : "Client"}</dt>
@@ -309,6 +322,7 @@ export default async function CaseStudyPage({ params }: Props) {
               </dd>
             </div>
           </dl>
+          <OnThisPage items={sections} className="mt-5 hidden lg:sticky lg:top-24 lg:block" />
         </aside>
       </Container>
 
