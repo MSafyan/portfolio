@@ -708,6 +708,116 @@ export const WORK: CaseStudy[] = [
     ],
   },
   {
+    slug: "ai-content-pipeline",
+    charts: [
+      {
+        type: "beforeAfter",
+        title: "Writing quality, blind test (out of 175)",
+        before: { value: 123, display: "123" },
+        after: { value: 155, display: "155" },
+        change: "+32 points",
+        source: "October 2026: seven real pages, each scored on accuracy, usefulness, readability, local relevance and structure by a separate AI reviewer that was not told which model wrote what.",
+      },
+      {
+        type: "beforeAfter",
+        title: "AI cost of writing the same three pages",
+        before: { value: 32, display: "$0.32" },
+        after: { value: 1.2, display: "$0.012" },
+        change: "about 27x cheaper",
+        source: "Measured in the first round of the same test: a blog post, a coverage page and an area page.",
+      },
+    ],
+    client: "US marketing agency",
+    name: "AI writers that cost less and get more right",
+    title: "AI Content Pipeline: Blind Model Test and Quality Checks",
+    description:
+      "An AI content pipeline for a US agency's insurance websites: every page checked before it is saved, and a blind test that found a better, far cheaper model.",
+    service: "ai-integration",
+    role: "Full-stack and AI engineer",
+    region: "United States",
+    published: "2027-01-02",
+    period: "2026 – present",
+    metrics: [
+      { value: "123 → 155", label: "blind quality score, out of 175" },
+      { value: "$0.24–0.36", label: "AI text cost per site, from about $1–7" },
+      { value: "21", label: "AI writers moved to the better model" },
+    ],
+    challenge:
+      "A US marketing agency uses AI to write pages for its insurance websites. Some saved pages had sections that never appeared on the site, the real cost of the writing had not been measured, and newer, cheaper models had not been tried.",
+    approach: [
+      "Split page writing into one AI writer per section, each with a fixed format and its own limits.",
+      "Checked every answer before saving it, and sent mistakes back to the model with the exact fault named.",
+      "Measured the real cost per page, then tested three models blind on seven real pages.",
+      "Moved 21 writers to the winning model, and kept a different model to repair its mistakes.",
+    ],
+    summary:
+      "A US marketing agency uses AI to write the pages of its insurance websites. I rebuilt how those pages are checked, measured what they cost, and ran a blind test between three models. The cheapest one also wrote best, so a site's text now costs cents instead of dollars.",
+    team: "Part of the agency's small development team",
+    situation: [
+      "The agency runs 19 lead-generation sites and also builds websites for its clients. AI writes most of the pages: home pages, locations, policies, glossaries and articles. Insurance is a subject where a wrong sentence matters, and there are far too many pages for someone to read every word.",
+      "The model in use had not been compared with newer, cheaper ones on this kind of page. And my first estimate for rewriting 18 sites, $38 to $63, was wrong: measured on a real site, it came to about twice that.",
+    ],
+    steps: [
+      {
+        when: "Sep 2026",
+        title: "One writer per section",
+        body: "Home, location and About pages were each written in one large request. I split them into one writer per section: 6 for the home page, 7 for a location, 10 for About. Each has a set format, length limits and a ban on filler such as \"Since 20XX\". A failed section goes back to the model with the fault named, and if it still fails, nothing is saved.",
+        result: "A bad section is caught before it reaches a page, instead of by a visitor.",
+        post: "location-pages-seo-ai",
+      },
+      {
+        when: "Oct 2026",
+        title: "Checks as strict as the website",
+        body: "About 250 saved pages held sections the website silently left out, because the check before saving was looser than the page that displayed them. We narrowed the allowed formats to exactly what the site can show, and compared the two rules on about 25,700 saved sections.",
+        result: "The two rules agreed on every one of them.",
+      },
+      {
+        when: "Oct 2026",
+        title: "A blind test instead of an opinion",
+        body: "Three models wrote the same seven real pages from the live instructions, with saving switched off. A separate AI reviewer scored the drafts for accuracy, usefulness, readability, local relevance and structure, without knowing which model wrote which.",
+        result: "The model in use came last with 123 of 175, and made up the most local details. The cheapest one came first with 155.",
+      },
+      {
+        when: "Oct 2026",
+        title: "Switching 21 writers",
+        body: "The page and article writers moved to the winning model while the sites were being rewritten. The step that repairs broken answers stayed on the old model on purpose, so one model checks the other.",
+        result: "Text for a site went from about $1–7 to $0.24–0.36, in the same running time.",
+      },
+    ],
+    results: [
+      {
+        value: "123 → 155",
+        label: "Blind quality score, out of 175",
+        meaning: "Seven real pages, five criteria each. The model in use came last; the cheapest one came first.",
+      },
+      {
+        value: "$0.24–0.36",
+        label: "AI text cost per site",
+        meaning: "Rewriting a whole site is no longer a cost decision. Before, it was about $1 to $7 each time.",
+      },
+      {
+        value: "3 → 0",
+        label: "Repair calls on the 21 test drafts",
+        meaning: "Sending the required format with the request, and not only checking it afterwards, removed the failed answers.",
+      },
+    ],
+    hardParts: [
+      {
+        title: "A check that broke a different model",
+        body: "Sending the required format with every request fixed the main models. The backup model reacted differently: it answered every text field with the single letter \"V\", in 6 of 6 calls, and the check let it through. The format now goes only to models tested with it, and short answers are rejected.",
+      },
+      {
+        title: "Checks that don't reject good work",
+        body: "A check that is too strict costs money and blocks good pages. So each new one runs on real past answers first. The rule for image instructions, for example, was tried on 11,440 stored ones before it went live, to be sure it turned down none that were fine.",
+      },
+    ],
+    continued:
+      "The work is ongoing. Cheaper, more accurate pages don't rank on Google by themselves, so newer articles are researched one real search at a time.",
+    fit: "If AI already writes for your business and you can't say what a page costs or how often it is wrong, that's the first thing I would measure.",
+    stack: ["OpenAI", "OpenRouter", "JSON Schema", "Ajv", "TypeScript", "Express", "Supabase", "Next.js"],
+    shots: [],
+  },
+  {
     slug: "mechanical-contractor-data-warehouse",
     charts: [
       {

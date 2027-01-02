@@ -118,9 +118,39 @@ function Pitch() {
   );
 }
 
+/** A page written section by section: each one is checked, and a faulty one goes back before it is saved. */
+function Checked() {
+  const rows = [58, 110, 162, 214];
+  const redo = 2;
+  return (
+    <div aria-hidden="true" className="draw-scope flex h-full items-center p-4">
+      <svg viewBox="0 0 480 300" className="h-full w-full">
+        <rect x="70" y="26" width="200" height="248" rx="14" strokeWidth="2" className="fill-surface stroke-accent" />
+        {rows.map((y, i) => (
+          <g key={y}>
+            <rect x="88" y={y - 14} width="164" height="40" rx="7" className={i === redo ? "fill-none stroke-accent" : "fill-accent/20"} strokeWidth="2" strokeDasharray={i === redo ? "5 5" : undefined} />
+            <rect x="100" y={y - 4} width={[92, 120, 76, 108][i]} height="6" rx="3" className="fill-accent" />
+            <rect x="100" y={y + 9} width={[128, 84, 112, 70][i]} height="5" rx="2.5" className="fill-accent/45" />
+            <path d={`M252 ${y + 6}H352`} pathLength={1} className="draw-line stroke-accent" strokeWidth="2" />
+            <circle cx="370" cy={y + 6} r="17" strokeWidth="2" className={i === redo ? "fill-surface stroke-accent" : "fill-accent stroke-accent"} />
+            {i === redo ? (
+              <path d={`M364 ${y}l12 12m0-12-12 12`} strokeWidth="3" strokeLinecap="round" className="stroke-accent" />
+            ) : (
+              <path d={`m362 ${y + 6} 6 6 10-12`} fill="none" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="stroke-accent-ink" />
+            )}
+          </g>
+        ))}
+        <path d="M387 168C430 168 430 194 400 194H268" fill="none" strokeWidth="2" strokeDasharray="5 5" className="stroke-accent" />
+        <path d="m276 187-9 7 9 7" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="stroke-accent" />
+      </svg>
+    </div>
+  );
+}
+
 const DRAWN: Record<string, () => React.ReactNode> = {
   "insurance-lead-gen-sites": Sites,
   "wesion-ai-matching": Matching,
+  "ai-content-pipeline": Checked,
   "mechanical-contractor-data-warehouse": Tables,
   "shopify-retail-data-warehouse": Stores,
   "ecommerce-intelligence-etl": Coverage,
