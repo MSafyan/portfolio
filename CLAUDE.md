@@ -20,7 +20,8 @@ Start at [knowledge-base/MASTER-INDEX.md](knowledge-base/MASTER-INDEX.md).
 ## Stack
 
 Next.js 16 (App Router, every page statically generated), React 19, TypeScript,
-Tailwind CSS 4, pnpm. Deployed on Vercel. No client JS beyond the theme toggle.
+Tailwind CSS 4, pnpm. Deployed on Vercel. Client JS only for the theme toggle, the current-page mark in the
+menu, the contact form, videos and analytics; switches and motion are CSS.
 
 ```bash
 pnpm install

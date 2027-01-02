@@ -17,6 +17,7 @@ Safyan:
 
 Claude:
 
+- [ ] Check the 2 Jan interaction layer in Safari (Mac and iPhone) and Firefox; only Chrome was tested.
 - [ ] Run Lighthouse on production for the eight pages measured locally, and record it in `seo-and-analytics.md`.
 - [ ] Open all 41 sitemap pages on production once (8 were checked after publishing).
 - [ ] Around 15 Jan: compare `cta_click`, `generate_lead` and time on page with December in GA, and watch Clarity

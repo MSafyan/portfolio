@@ -1,5 +1,9 @@
 # Logs index — newest first
 
+## 2027-01-02 — [session_2027-01-02.md](session_2027-01-02.md)
+
+- 🧭 Interaction layer: hero system picker, work filter and index, card-to-page picture, reading progress.
+
 ## 2027-01-01 — [session_2027-01-01.md](session_2027-01-01.md)
 
 - 🎨 Homepage redesign published: dark animated hero, live-data visuals, CSS-only motion.

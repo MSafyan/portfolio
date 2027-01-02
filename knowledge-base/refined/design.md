@@ -1,6 +1,6 @@
 # Design — how the site looks and why
 
-Current since 2027-01-01. Story of the change: [../logs/session_2027-01-01.md](../logs/session_2027-01-01.md).
+Current since 2027-01-02. Story: [redesign](../logs/session_2027-01-01.md), then [interaction](../logs/session_2027-01-02.md).
 
 ## The idea
 
@@ -41,6 +41,20 @@ Wesion is drawn because its public site now sells something else and the app is 
 - Browsers without support, and visitors with reduced motion, see the finished state.
 - Anything already on screen at load goes inside `.drawn` (`PageHeader` does this), or it would sit half-drawn.
 - A loop longer than five seconds needs a pause control, like the home hero's.
+
+## Interaction
+
+All CSS unless noted; unsupported browsers get the plain version.
+
+| Part | Where | Notes |
+|---|---|---|
+| Switches | `.switch` in `app/globals.css` | Radio buttons read with `:has()`. Used by the hero and `/work` |
+| Hero systems | `components/home/SystemDiagram.tsx` | Three case studies; every label must be a fact from `lib/work.ts`. A fourth needs its own CSS rule |
+| Work filter and index | `app/work/page.tsx`, `WorkIndex.tsx` | A new service needs a filter rule in the CSS and a short name in `FILTER_LABEL` |
+| Header colour | `.opening` on the first dark section | Dark while that section is behind it |
+| Current page in the menu | `NavLink.tsx` | Small client component |
+| Card to case study | `ViewTransition` named `study-<slug>` | A name may appear only once per page, so never show the same card twice on one page |
+| Progress line, section list | `components/Reading.tsx` | Mark the article with `reading`. Section ids on case studies mirror `sections` in the page |
 
 ## Claims on the page
 
