@@ -277,7 +277,7 @@ export const SERVICES: Service[] = [
       },
     ],
     stack: ["OpenAI", "LangChain", "Pinecone", "Embeddings", "RAG", "AI agents", "NestJS", "Python", "PostgreSQL"],
-    work: ["wesion-ai-matching", "insurance-lead-gen-sites", "helpicon-marketplace"],
+    work: ["wesion-ai-matching", "ai-content-pipeline", "helpicon-marketplace", "insurance-lead-gen-sites"],
     faqs: [
       {
         q: "Which AI models do you work with?",
